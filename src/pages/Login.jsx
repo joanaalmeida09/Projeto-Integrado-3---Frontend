@@ -34,7 +34,12 @@ const Login = () => {
 
         <div className="d-flex justify-content-between align-items-center mb-3">
           <button className="btn btn-link text-blue p-0">Repor Senha</button>
-          <button className="btn btn-primary-custom px-4">Entrar</button>
+          <button
+            className="btn btn-primary-custom px-4"
+            onClick={() => navigate('/admin')}
+          >
+            Entrar
+          </button>
         </div>
 
         <div className="text-center">

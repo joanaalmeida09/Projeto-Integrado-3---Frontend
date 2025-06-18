@@ -9,6 +9,7 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 // Páginas
 import PaginaInicial from './pages/PaginaInicial';
 import Login from './pages/Login';
+import PaginaAdministrador from './pages/PaginaAdministrador';
 
 const App = () => {
   return (
@@ -20,11 +21,21 @@ const App = () => {
 
 const MainRouter = () => {
   const location = useLocation();
+
   const isLogin = location.pathname === '/login';
 
   return (
     <>
-      <PaginaInicial />
+      <Routes>
+        {/* Página Inicial em / e /login */}
+        <Route path="/" element={<PaginaInicial />} />
+        <Route path="/login" element={<PaginaInicial />} />
+
+        {/* Página do Administrador em /admin */}
+        <Route path="/admin" element={<PaginaAdministrador />} />
+      </Routes>
+
+      {/* Modal de Login apenas sobre /login */}
       {isLogin && <Login />}
     </>
   );

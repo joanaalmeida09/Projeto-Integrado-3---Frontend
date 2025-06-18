@@ -1,3 +1,7 @@
+* {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
 .login-overlay {
   position: fixed;
   top: 0;

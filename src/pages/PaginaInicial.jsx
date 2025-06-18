@@ -44,6 +44,13 @@ const PaginaInicial = () => {
         data-bs-ride="carousel"
         data-bs-interval="5000"
       >
+        {/* Indicadores (bolinhas) */}
+        <div className="carousel-indicators">
+          <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
         <div className="carousel-inner banner-container">
           <div className="carousel-item active">
             <img
@@ -61,31 +68,12 @@ const PaginaInicial = () => {
           </div>
           <div className="carousel-item">
             <img
-              src="https://www.estgv.ipv.pt/userfiles/Campus-Aeria.jpg"
+              src="https://z-m-scontent-lis1-1.xx.fbcdn.net/v/t39.30808-6/505590883_9918865018201454_4177498918714889469_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=JtxcP0JsmRoQ7kNvwERJF2C&_nc_oc=AdmSjE61eFy--uU2uJn29hs1unge7mqBdds0twiDv7BynELJhkI9artT-7Bkz1CJqyg&_nc_ad=z-m&_nc_cid=1272&_nc_zt=23&_nc_ht=z-m-scontent-lis1-1.xx&_nc_gid=0krwys_Vf908v5VKKgUdTw&oh=00_AfPx2M3Ud9DenCdKmpAQWhGXoc78CFldIF1RUwZdAMPmPQ&oe=68589F40"
               className="d-block w-100"
               alt="Slide 3"
             />
           </div>
         </div>
-
-        <button
-          className="carousel-control-prev custom-arrow"
-          type="button"
-          data-bs-target="#mainCarousel"
-          data-bs-slide="prev"
-        >
-          <span className="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span className="visually-hidden">Anterior</span>
-        </button>
-        <button
-          className="carousel-control-next custom-arrow"
-          type="button"
-          data-bs-target="#mainCarousel"
-          data-bs-slide="next"
-        >
-          <span className="carousel-control-next-icon" aria-hidden="true"></span>
-          <span className="visually-hidden">Próximo</span>
-        </button>
       </div>
 
       {/* Mensagem de boas-vindas */}
