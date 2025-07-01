@@ -68,7 +68,7 @@ const PaginaInicial = () => {
           </div>
           <div className="carousel-item">
             <img
-              src="https://z-m-scontent-lis1-1.xx.fbcdn.net/v/t39.30808-6/505590883_9918865018201454_4177498918714889469_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=JtxcP0JsmRoQ7kNvwERJF2C&_nc_oc=AdmSjE61eFy--uU2uJn29hs1unge7mqBdds0twiDv7BynELJhkI9artT-7Bkz1CJqyg&_nc_ad=z-m&_nc_cid=1272&_nc_zt=23&_nc_ht=z-m-scontent-lis1-1.xx&_nc_gid=0krwys_Vf908v5VKKgUdTw&oh=00_AfPx2M3Ud9DenCdKmpAQWhGXoc78CFldIF1RUwZdAMPmPQ&oe=68589F40"
+              src="https://z-m-scontent-lis1-1.xx.fbcdn.net/v/t39.30808-6/505590883_9918865018201454_4177498918714889469_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=8imlG8ua9psQ7kNvwEowAp6&_nc_oc=AdlZ-9nhr-KUi-RRJGGGefZrq9Cg6uVyGdLWkqo9HvC8d68Qn65QF0zA5NRPn0ukwc8&_nc_ad=z-m&_nc_cid=1272&_nc_zt=23&_nc_ht=z-m-scontent-lis1-1.xx&_nc_gid=xfzuu8ALGKJum5MN2QMYdw&oh=00_AfNFuNb5r21LMRF9Korw8QDBwMHbwtBgwlqqlU3Sv8d7jA&oe=6869C2C0"
               className="d-block w-100"
               alt="Slide 3"
             />

@@ -1,27 +1,31 @@
 * {
   font-family: 'Plus Jakarta Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
 }
 
 .admin-page {
   background-color: #f6f7f9;
   min-height: 100vh;
-  width: 100vw;
-  display: block;
-  padding-top: 90px; /* Garante espaço abaixo da navbar fixa */
+  display: flex;
 }
 
-/* Navbar */
+/* Navbar fixa no topo */
 .admin-navbar {
-  background-color: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.2rem 2rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   position: fixed;
   top: 0;
+  left: 0;
   width: 100%;
+  background-color: white;
   z-index: 1000;
+  padding: 1.2rem 2rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .admin-navbar-left {
@@ -103,26 +107,101 @@
   object-fit: cover;
 }
 
-/* Título */
+/* Sidebar de navegação */
+.sidebar-static-buttons {
+  width: 254px;
+  background-color: white;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+  position: fixed;
+  top: 90px;
+  bottom: 0;
+  left: 0;
+}
+
+.sidebar-static-buttons .btn {
+  width: 100%;
+  height: 56px;
+  text-align: left;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  border: none;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Botões inativos */
+.sidebar-static-buttons .btn:not(.active) {
+  background-color: rgba(61, 82, 120, 0.2);
+  color: #90A3BF;
+}
+
+/* Botão ativo */
+.sidebar-static-buttons .btn.active {
+  background-color: #3D5278;
+  color: white;
+}
+
+/* Botão "Propostas Ocultas" */
+.propostas-ocultas-btn {
+  margin-left: 1rem;
+  margin-top: -0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  color: #3D5278;
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 0.3rem 0;
+}
+
+.propostas-ocultas-btn:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Conteúdo principal */
+.main-content {
+  margin-left: 254px;
+  margin-top: 90px;
+  padding: 2rem 3rem;
+  flex: 1;
+}
+
+/* Título + botões */
+.topo-propostas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  width: 100%; /* Adicionado */
+}
+
 .titulo-propostas {
   color: #3D5278;
   font-weight: 600;
   font-size: 1.5rem;
-  margin-top: 2rem;
-  padding: 0 2rem;
+  margin: 0;
 }
 
-/* Botões */
 .botoes-propostas {
-  padding: 0 2rem;
-  margin-top: 1rem;
   display: flex;
+  gap: 0.10rem;
+  justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  padding-right: 1rem;
 }
 
 .admin-btn {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
   padding: 0.5rem 1rem;
   display: flex;
@@ -131,8 +210,16 @@
   border: 1px solid #3D5278;
   background-color: transparent;
   transition: all 0.2s ease-in-out;
+  border-radius: 5px;
 }
 
 .admin-btn:hover {
   background-color: rgba(61, 82, 120, 0.08);
+}
+
+/* Cards */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
 }

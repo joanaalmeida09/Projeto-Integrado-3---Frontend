@@ -1,7 +1,9 @@
+/* Fonte base */
 * {
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
+/* Overlay escuro por trás do modal */
 .login-overlay {
   position: fixed;
   top: 0;
@@ -15,6 +17,7 @@
   z-index: 9999;
 }
 
+/* Modal de login */
 .login-modal {
   background-color: white;
   padding: 2rem;
@@ -24,7 +27,7 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
-/* Azul do site */
+/* Botão azul personalizado */
 .btn-primary-custom {
   background-color: #3D5278;
   border-color: #3D5278;
@@ -57,4 +60,34 @@
 .login-modal p,
 .login-modal label {
   color: #3D5278;
+}
+
+/* Dropdown de Perfil - visual moderno */
+.form-select {
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+  padding: 0.5rem 1rem;
+  background-color: #f9f9f9;
+  color: #3D5278;
+  font-weight: 500;
+  transition: border 0.3s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg fill='%233D5278' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+.form-select:focus {
+  border-color: #3D5278;
+  box-shadow: 0 0 0 2px rgba(61, 82, 120, 0.2);
+  outline: none;
+  background-color: white;
+}
+
+/* Opcional: estiliza as opções (depende do sistema) */
+select option {
+  color: #3D5278;
+  font-weight: 500;
 }
