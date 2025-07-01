@@ -1,0 +1,74 @@
+.formulario-proposta {
+  background-color: white;
+  padding: 2rem 3rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-width: 100%;
+}
+
+.form-foto {
+  background-color: #d9d9d9;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.foto-placeholder {
+  text-align: center;
+  color: #3d5278;
+}
+
+.foto-placeholder i {
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.form-linha {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-linha label {
+  flex: 1;
+  color: #3d5278;
+  font-weight: 600;
+}
+
+.form-linha input,
+.form-linha textarea {
+  flex: 3;
+  background-color: #f0f2f5;
+  border: none;
+  border-radius: 5px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+}
+
+.form-linha textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.botoes-form {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+}
+
+.botoes-form button {
+  background-color: #3d5278;
+  color: white;
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

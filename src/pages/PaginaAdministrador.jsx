@@ -4,14 +4,19 @@ import {
   FiSearch,
   FiBell,
   FiChevronDown,
-  FiChevronUp
+  FiChevronUp,
+  FiEyeOff,
+  FiPlus,
+  FiEdit
 } from "react-icons/fi";
 import BootstrapCard from "../components/card";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const PaginaAdministrador = () => {
   const [proposta, setProposta] = useState([]);
   const [mostrarOcultas, setMostrarOcultas] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchPropostas = async () => {
@@ -71,24 +76,26 @@ const PaginaAdministrador = () => {
         <button type="button" className="btn">Pedidos de Remoção</button>
       </div>
 
+      {/* Botões topo direito */}
+      <div className="action-buttons">
+        <button className="action-btn">
+          <FiEyeOff />
+          Ocultar Proposta
+        </button>
+        <button className="action-btn" onClick={() => navigate("/adicionar-proposta")}>
+          <FiPlus />
+          Adicionar Proposta
+        </button>
+        <button className="action-btn">
+          <FiEdit />
+          Editar Página
+        </button>
+      </div>
+
       {/* Conteúdo principal */}
       <div className="main-content">
         <div className="topo-propostas">
           <h3 className="titulo-propostas">Gestão de Propostas</h3>
-          <div className="botoes-propostas">
-            <button className="admin-btn">
-              <i className="bi bi-eye-slash me-2"></i>
-              Ocultar Proposta
-            </button>
-            <button className="admin-btn">
-              <i className="bi bi-plus-lg me-2"></i>
-              Adicionar Proposta
-            </button>
-            <button className="admin-btn">
-              <i className="bi bi-pencil-square me-2"></i>
-              Editar Página
-            </button>
-          </div>
         </div>
 
         {/* Cards */}

@@ -18,4 +18,6 @@ const BootstrapCard = ({ photoUrl, title, description, id = '' }) => {
   );
 };
 
+
+
 export default BootstrapCard;

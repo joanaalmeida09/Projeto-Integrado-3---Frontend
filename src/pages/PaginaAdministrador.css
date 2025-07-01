@@ -223,3 +223,35 @@ body {
   flex-wrap: wrap;
   gap: 2rem;
 }
+
+/* Botões fixos no topo direito (Ocultar, Adicionar, Editar) */
+.action-buttons {
+  position: absolute;
+  top: 120px;
+  right: 3rem;
+  display: flex;
+  gap: 0,8rem;
+  z-index: 10;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: transparent;
+  color: #3D5278;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.action-btn svg {
+  font-size: 1rem;
+  color: #3D5278;
+}
+
+.action-btn:hover {
+  opacity: 0.8;
+}

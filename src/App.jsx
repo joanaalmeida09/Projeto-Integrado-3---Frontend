@@ -1,5 +1,10 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation
+} from 'react-router-dom';
 
 // Bootstrap e ícones
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -10,6 +15,7 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 import PaginaInicial from './pages/PaginaInicial';
 import Login from './pages/Login';
 import PaginaAdministrador from './pages/PaginaAdministrador';
+import AdicionarProposta from './pages/AdicionarProposta'; // 🆕 Nova página
 
 const App = () => {
   return (
@@ -31,8 +37,11 @@ const MainRouter = () => {
         <Route path="/" element={<PaginaInicial />} />
         <Route path="/login" element={<PaginaInicial />} />
 
-        {/* Página do Administrador em /admin */}
+        {/* Página do Administrador */}
         <Route path="/admin" element={<PaginaAdministrador />} />
+
+        {/* 🆕 Página de Adicionar Proposta */}
+        <Route path="/adicionar-proposta" element={<AdicionarProposta />} />
       </Routes>
 
       {/* Modal de Login apenas sobre /login */}
