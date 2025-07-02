@@ -3,19 +3,17 @@ import "./PaginaAdministrador.css";
 import {
   FiSearch,
   FiBell,
-  FiChevronDown,
-  FiChevronUp,
   FiEyeOff,
   FiPlus,
   FiEdit
 } from "react-icons/fi";
 import BootstrapCard from "../components/card";
+import SidebarAdmin from "../components/SidebarAdmin";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 const PaginaAdministrador = () => {
   const [proposta, setProposta] = useState([]);
-  const [mostrarOcultas, setMostrarOcultas] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -58,23 +56,7 @@ const PaginaAdministrador = () => {
       </nav>
 
       {/* Sidebar */}
-      <div className="sidebar-static-buttons">
-        <button
-          type="button"
-          className="btn active"
-          onClick={() => setMostrarOcultas(!mostrarOcultas)}
-        >
-          Gestão de Propostas{" "}
-          {mostrarOcultas ? <FiChevronUp /> : <FiChevronDown />}
-        </button>
-        {mostrarOcultas && (
-          <button className="propostas-ocultas-btn">Propostas Ocultas</button>
-        )}
-        <button type="button" className="btn">Gestão de Utilizadores</button>
-        <button type="button" className="btn">Gestão de Empresas</button>
-        <button type="button" className="btn">Gestão de Gestores</button>
-        <button type="button" className="btn">Pedidos de Remoção</button>
-      </div>
+      <SidebarAdmin activePage="admin" />
 
       {/* Botões topo direito */}
       <div className="action-buttons">
@@ -82,7 +64,10 @@ const PaginaAdministrador = () => {
           <FiEyeOff />
           Ocultar Proposta
         </button>
-        <button className="action-btn" onClick={() => navigate("/adicionar-proposta")}>
+        <button
+          className="action-btn"
+          onClick={() => navigate("/adicionar-proposta")}
+        >
           <FiPlus />
           Adicionar Proposta
         </button>

@@ -15,7 +15,8 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 import PaginaInicial from './pages/PaginaInicial';
 import Login from './pages/Login';
 import PaginaAdministrador from './pages/PaginaAdministrador';
-import AdicionarProposta from './pages/AdicionarProposta'; // 🆕 Nova página
+import AdicionarProposta from './pages/AdicionarProposta';
+import GestaoUtilizadores from './pages/GestaoUtilizadores'; // 🆕 Nova importação
 
 const App = () => {
   return (
@@ -27,7 +28,6 @@ const App = () => {
 
 const MainRouter = () => {
   const location = useLocation();
-
   const isLogin = location.pathname === '/login';
 
   return (
@@ -42,6 +42,9 @@ const MainRouter = () => {
 
         {/* 🆕 Página de Adicionar Proposta */}
         <Route path="/adicionar-proposta" element={<AdicionarProposta />} />
+
+        {/* 🆕 Página de Gestão de Utilizadores */}
+        <Route path="/gestao-utilizadores" element={<GestaoUtilizadores />} />
       </Routes>
 
       {/* Modal de Login apenas sobre /login */}
