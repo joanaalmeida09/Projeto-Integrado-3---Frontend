@@ -16,7 +16,10 @@ import PaginaInicial from './pages/PaginaInicial';
 import Login from './pages/Login';
 import PaginaAdministrador from './pages/PaginaAdministrador';
 import AdicionarProposta from './pages/AdicionarProposta';
-import GestaoUtilizadores from './pages/GestaoUtilizadores'; // 🆕 Nova importação
+import GestaoUtilizadores from './pages/GestaoUtilizadores';
+import GestaoEmpresas from './pages/GestaoEmpresas';
+import GestaoGestores from './pages/GestaoGestores';
+import PedidosRemocao from './pages/PedidosRemocao'; // ✅ Nova importação
 
 const App = () => {
   return (
@@ -40,11 +43,20 @@ const MainRouter = () => {
         {/* Página do Administrador */}
         <Route path="/admin" element={<PaginaAdministrador />} />
 
-        {/* 🆕 Página de Adicionar Proposta */}
+        {/* Página de Adicionar Proposta */}
         <Route path="/adicionar-proposta" element={<AdicionarProposta />} />
 
-        {/* 🆕 Página de Gestão de Utilizadores */}
+        {/* Gestão de Utilizadores */}
         <Route path="/gestao-utilizadores" element={<GestaoUtilizadores />} />
+
+        {/* Gestão de Empresas */}
+        <Route path="/gestao-empresas" element={<GestaoEmpresas />} />
+
+        {/* Gestão de Gestores */}
+        <Route path="/gestao-gestores" element={<GestaoGestores />} />
+
+        {/* ✅ Pedidos de Remoção */}
+        <Route path="/pedidos-remocao" element={<PedidosRemocao />} />
       </Routes>
 
       {/* Modal de Login apenas sobre /login */}

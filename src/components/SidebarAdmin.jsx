@@ -13,6 +13,7 @@ const SidebarAdmin = () => {
 
   return (
     <div className="sidebar-static-buttons">
+      {/* Gestão de Propostas (com toggle) */}
       <div className={`btn ${isActive("/admin") ? "active" : ""}`}>
         <div
           className="btn-label"
@@ -26,10 +27,12 @@ const SidebarAdmin = () => {
         </div>
       </div>
 
+      {/* Propostas Ocultas */}
       {mostrarOcultas && (
         <button className="propostas-ocultas-btn">Propostas Ocultas</button>
       )}
 
+      {/* Gestão de Utilizadores */}
       <button
         type="button"
         className={`btn ${isActive("/gestao-utilizadores") ? "active" : ""}`}
@@ -38,9 +41,32 @@ const SidebarAdmin = () => {
         Gestão de Utilizadores
       </button>
 
-      <button type="button" className="btn">Gestão de Empresas</button>
-      <button type="button" className="btn">Gestão de Gestores</button>
-      <button type="button" className="btn">Pedidos de Remoção</button>
+      {/* Gestão de Empresas */}
+      <button
+        type="button"
+        className={`btn ${isActive("/gestao-empresas") ? "active" : ""}`}
+        onClick={() => navigate("/gestao-empresas")}
+      >
+        Gestão de Empresas
+      </button>
+
+      {/* Gestão de Gestores */}
+      <button
+        type="button"
+        className={`btn ${isActive("/gestao-gestores") ? "active" : ""}`}
+        onClick={() => navigate("/gestao-gestores")}
+      >
+        Gestão de Gestores
+      </button>
+
+      {/* Pedidos de Remoção */}
+      <button
+        type="button"
+        className={`btn ${isActive("/pedidos-remocao") ? "active" : ""}`}
+        onClick={() => navigate("/pedidos-remocao")}
+      >
+        Pedidos de Remoção
+      </button>
     </div>
   );
 };

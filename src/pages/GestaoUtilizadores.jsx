@@ -65,8 +65,12 @@ const GestaoUtilizadores = () => {
             />
           </div>
 
+          {/* Botão com texto dinâmico */}
           <button className="btn-criar-conta-utilizador">
-            <FiPlus /> Criar Conta Aluno
+            <FiPlus />
+            {activeTab === "alunos" && " Criar Conta Aluno"}
+            {activeTab === "empresas" && " Criar Conta Empresa"}
+            {activeTab === "gestores" && " Criar Conta Gestor"}
           </button>
         </div>
 

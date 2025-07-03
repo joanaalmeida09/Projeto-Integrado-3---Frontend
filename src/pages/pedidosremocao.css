@@ -1,0 +1,16 @@
+/* Título da página */
+.titulo-remocao {
+  color: #3D5278;
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 0;
+  padding-left: 30px;
+  margin-top: 50px;
+}
+
+/* Conteúdo da página */
+.conteudo-remocao {
+  padding: 30px;
+  background-color: #F6F7F9;
+  min-height: 400px;
+}
