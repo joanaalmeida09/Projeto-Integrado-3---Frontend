@@ -1,0 +1,16 @@
+.btn-card-footer {
+  background-color: #3E5379;
+  padding: 12px 0;
+  font-weight: 500;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  border-top: 1px solid #e6e6e6;
+  transition: background-color 0.3s ease;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.btn-card-footer:hover {
+  background-color: #2f4061;
+}
