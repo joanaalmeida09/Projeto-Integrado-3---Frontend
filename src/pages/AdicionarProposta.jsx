@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./addproposta.css";
 import SidebarAdmin from "../components/SidebarAdmin";
@@ -21,6 +21,7 @@ const AdicionarProposta = () => {
   const [nomeentrevista, setnomentrevista] = useState ("");
   const [email, setemail] = useState ("");
   const [Softskillsescolhida, setSoftskillsescolhida] = useState("");
+  const fileinputref = useRef(null);
 
   const navigate = useNavigate();
 
@@ -39,7 +40,18 @@ const AdicionarProposta = () => {
     navigate(-1);
   };
   const handleAdicionar = async () => {
-    const res = await axios.post ("http://localhost:8000/propostas", USER_ID, ID_GESTOR_ADMIN,ID_EMPRESA,ID_TIPOPROPOSTA,  ID_TIPOCONTRATO, TITULO, LOCALTRABALHO, DESCRICAO, CONTACTOENTREVISTA, VALIDADA)
+    try {
+      const foto = new FormData()
+      foto.append ("image", fileinputref.current.files[0]);
+      const upload = axios.post ("http://localhost:8000/upload/upload", foto , {
+        headers:{
+          "Content-Type": "multipart/form-data"
+        }
+      })
+    }
+    catch (error) {
+      console.error
+    }
   };
 
   useEffect (() => {
@@ -87,11 +99,11 @@ const AdicionarProposta = () => {
           className="foto-preview"
           onClick={() => document.getElementById('input-foto').click()}
           style={{
-            backgroundImage: fotoPreview ? `url("${fotoPreview}")` : "none",
             backgroundColor: fotoPreview ? "transparent" : "#b3b3b3"
           }}
         >
-          <input
+          <input 
+            ref={fileinputref}
             id="input-foto"
             type="file"
             accept="image/*"
