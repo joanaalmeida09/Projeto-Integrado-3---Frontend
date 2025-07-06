@@ -20,6 +20,7 @@ import GestaoUtilizadores from './pages/GestaoUtilizadores';
 import GestaoEmpresas from './pages/GestaoEmpresas';
 import GestaoGestores from './pages/GestaoGestores';
 import PedidosRemocao from './pages/PedidosRemocao'; // ✅ Nova importação
+import EditarProposta from './pages/EditarProposta';
 
 const App = () => {
   return (
@@ -57,6 +58,8 @@ const MainRouter = () => {
 
         {/* ✅ Pedidos de Remoção */}
         <Route path="/pedidos-remocao" element={<PedidosRemocao />} />
+
+        <Route path="/editarProposta/:id" element={<EditarProposta/>} />
       </Routes>
 
       {/* Modal de Login apenas sobre /login */}

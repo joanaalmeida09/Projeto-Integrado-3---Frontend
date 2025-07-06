@@ -10,18 +10,28 @@ import {
 
 const AdicionarProposta = () => {
   const [fotoPreview, setFotoPreview] = useState(null);
-  const [nomeproposta, setnomeproposta] = useState ("");
-  const [descricao, setdescricao] = useState ("");
-  const [perfilcandidato, setperfilcandidato] = useState ("");
-  const [tipocontrato, settipocontrato] = useState ("");
-  const [localtrabalho, setlocaltrabalho] = useState ("");
-  const [prazocandidaturas, setprazocandidaturas] = useState ("");
-  const [competenciastecnicas, setcompetenciastecnicas] = useState ("");
-  const [Softskills, setSoftskills] = useState ([]);
-  const [nomeentrevista, setnomentrevista] = useState ("");
-  const [email, setemail] = useState ("");
+  const [nomeproposta, setnomeproposta] = useState("");
+  const [descricao, setdescricao] = useState("");
+  const [perfilcandidato, setperfilcandidato] = useState("");
+  const [tipocontrato, settipocontrato] = useState("");
+  const [localtrabalho, setlocaltrabalho] = useState("");
+  const [prazocandidaturas, setprazocandidaturas] = useState("");
+  const [competenciastecnicas, setcompetenciastecnicas] = useState("");
+  const [Softskills, setSoftskills] = useState([]);
+  const [nomeentrevista, setnomentrevista] = useState("");
+  const [email, setemail] = useState("");
   const [Softskillsescolhida, setSoftskillsescolhida] = useState("");
   const fileinputref = useRef(null);
+  const [tiposContrato, settiposContrato] = useState([]);
+
+  useEffect (() => {
+    const fetchcontrato = async () => {
+      const res = await axios.get ("http://localhost:8000/tipo_contrato")
+      console.log (res.data)
+      settiposContrato (res.data)
+    }
+    fetchcontrato ();
+  },[]);
 
   const navigate = useNavigate();
 
@@ -40,28 +50,74 @@ const AdicionarProposta = () => {
     navigate(-1);
   };
   const handleAdicionar = async () => {
+    // Validação dos campos obrigatórios
+    if (!nomeproposta || !descricao || !tipocontrato || !localtrabalho || !nomeentrevista) {
+      alert("Por favor, preencha todos os campos obrigatórios.");
+      return;
+    }
+
     try {
-      const foto = new FormData()
-      foto.append ("image", fileinputref.current.files[0]);
-      const upload = axios.post ("http://localhost:8000/upload/upload", foto , {
-        headers:{
+      const file = fileinputref.current?.files?.[0];
+      if (!file) {
+        alert("Por favor, selecione uma imagem antes de continuar.");
+        return;
+      }
+
+      // Upload da imagem
+      const formData = new FormData();
+      formData.append("image", file);
+
+      const uploadRes = await axios.post("http://localhost:8000/upload/upload", formData, {
+        headers: {
           "Content-Type": "multipart/form-data"
         }
-      })
-    }
-    catch (error) {
-      console.error
+      });
+
+      const filename = uploadRes.data?.file?.filename;
+      if (!filename) {
+        alert("O upload da imagem falhou.");
+        return;
+      }
+
+      console.log("Upload bem-sucedido:", filename);
+
+      // Criação da proposta
+      const propostaRes = await axios.post("http://localhost:8000/propostas", {
+        USER_ID: 1,
+        USE_USER_ID: 1,
+        ID_TIPOPROPOSTA: 1,
+        ID_TIPOCONTRATO: tipocontrato,
+        TITULO: nomeproposta,
+        LOCALTRABALHO: localtrabalho,
+        DESCRICAO: descricao,
+        CONTACTOENTREVISTA: nomeentrevista,
+        VALIDADA: true,
+        PHOTO_PATH: filename
+      });
+
+      console.log("Proposta criada com sucesso:", propostaRes.data);
+      alert("Proposta criada com sucesso!");
+      // Redirecionar para a página de propostas
+      navigate("/admin");
+
+      // Aqui podes limpar os campos se quiseres
+      // Ex: setNomeProposta(""); setDescricao(""); ...
+    } catch (error) {
+      console.error("Erro ao adicionar proposta:", error);
+      alert("Ocorreu um erro ao adicionar a proposta.");
     }
   };
 
-  useEffect (() => {
+
+
+  useEffect(() => {
     const fetchskills = async () => {
-      const res = await axios.get ("http://localhost:8000/competencias_soft_skills")
+      const res = await axios.get("http://localhost:8000/competencias_soft_skills")
       console.log(res.data)
-      setSoftskills (res.data)
+      setSoftskills(res.data)
     }
     fetchskills()
-  },[])
+  }, [])
 
   return (
     <div className="admin-page">
@@ -102,7 +158,7 @@ const AdicionarProposta = () => {
             backgroundColor: fotoPreview ? "transparent" : "#b3b3b3"
           }}
         >
-          <input 
+          <input
             ref={fileinputref}
             id="input-foto"
             type="file"
@@ -122,44 +178,52 @@ const AdicionarProposta = () => {
         <div className="formulario-proposta">
           <div className="form-linha">
             <label>Nome da Proposta</label>
-            <input type="text" placeholder="Escreva algo..." value={nomeproposta}onChange={(e) => setnomeproposta(e.target.value)} />
+            <input type="text" placeholder="Escreva algo..." value={nomeproposta} onChange={(e) => setnomeproposta(e.target.value)} />
           </div>
 
           <div className="form-linha">
             <label>Descrição</label>
-            <textarea placeholder="Escreva algo..." value={descricao}onChange={(e) => setdescricao(e.target.value)}/>
+            <textarea placeholder="Escreva algo..." value={descricao} onChange={(e) => setdescricao(e.target.value)} />
           </div>
 
           <div className="form-linha">
             <label>Perfil do Candidato</label>
-            <input type="text" placeholder="Escreva algo..." value={perfilcandidato}onChange={(e) => setperfilcandidato(e.target.value)}/>
+            <input type="text" placeholder="Escreva algo..." value={perfilcandidato} onChange={(e) => setperfilcandidato(e.target.value)} />
           </div>
 
           <div className="form-linha">
             <label>Tipo de Contrato</label>
-            <input type="text" placeholder="Escreva algo..." value={tipocontrato}onChange={(e) => settipocontrato(e.target.value)}/>
+            <select value={tipocontrato} onChange={(e) => settipocontrato(e.target.value)}>
+              <option value="">Selecione um tipo de contrato</option>
+              {tiposContrato.map((tipo, index) => (
+                <option key={index} value={tipo.id_tipocontrato}>
+                  {tipo.tipocontrato}
+                </option>
+              ))}
+            </select>
           </div>
+
 
           <div className="form-linha">
             <label>Local de Trabalho</label>
-            <input type="text" placeholder="Escreva algo..." value={localtrabalho}onChange={(e) => setlocaltrabalho(e.target.value)}/>
+            <input type="text" placeholder="Escreva algo..." value={localtrabalho} onChange={(e) => setlocaltrabalho(e.target.value)} />
           </div>
 
           <div className="form-linha">
             <label>Prazo para Candidaturas</label>
-            <input type="text" placeholder="Escreva algo..." value={prazocandidaturas}onChange={(e) => setprazocandidaturas(e.target.value)}/>
+            <input type="date" placeholder="Escreva algo..." value={prazocandidaturas} onChange={(e) => setprazocandidaturas(e.target.value)} />
           </div>
 
           <div className="form-linha">
             <label>Competências Técnicas</label>
-            <textarea placeholder="Escreva algo..." value={competenciastecnicas}onChange={(e) => setcompetenciastecnicas(e.target.value)}/>
+            <textarea placeholder="Escreva algo..." value={competenciastecnicas} onChange={(e) => setcompetenciastecnicas(e.target.value)} />
           </div>
 
           <div className="form-linha">
             <label>Competências Softskills</label>
-            <select value={Softskillsescolhida}onChange={(e) => setSoftskillsescolhida(e.target.value)}>
+            <select value={Softskillsescolhida} onChange={(e) => setSoftskillsescolhida(e.target.value)}>
               <option value="">Selecione uma opção</option>
-              {Softskills.map( (skills, index) => (
+              {Softskills.map((skills, index) => (
                 <option value={skills.id_competencia_skill}>{skills.nome_competencia_skill}</option>
               ))}
             </select>
@@ -171,12 +235,12 @@ const AdicionarProposta = () => {
 
           <div className="form-linha">
             <label>Nome</label>
-            <input type="text" placeholder="Escreva algo..." value={nomeentrevista}onChange={(e) => setnomentrevista(e.target.value)}/>
+            <input type="text" placeholder="Escreva algo..." value={nomeentrevista} onChange={(e) => setnomentrevista(e.target.value)} />
           </div>
 
           <div className="form-linha">
             <label>Email</label>
-            <input type="email" placeholder="Escreva algo..." value={email}onChange={(e) => setemail(e.target.value)}/>
+            <input type="email" placeholder="Escreva algo..." value={email} onChange={(e) => setemail(e.target.value)} />
           </div>
 
           <div className="botoes-form">

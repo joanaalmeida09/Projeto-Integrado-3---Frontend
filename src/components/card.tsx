@@ -2,8 +2,11 @@ import React from 'react';
 import './BootstrapCard.css';
 
 const BootstrapCard = ({ photoUrl, title, description, id = '' }) => {
+  console.log("URL da foto:", photoUrl);
   if (!photoUrl) {
     photoUrl = '/assets/img/imagem_proposta.png';
+  }else{
+     photoUrl = 'http://localhost:8000/uploads/' + photoUrl;
   }
 
   return (

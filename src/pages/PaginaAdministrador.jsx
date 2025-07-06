@@ -88,7 +88,7 @@ const PaginaAdministrador = () => {
           {proposta.map((p, index) => (
             <BootstrapCard
               key={index}
-              photoUrl={p.photoUrl}
+              photoUrl={p.photo_path}
               title={p.titulo}
               description={p.descricao}
             />
