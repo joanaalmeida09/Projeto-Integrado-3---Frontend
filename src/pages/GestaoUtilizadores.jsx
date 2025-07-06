@@ -1,14 +1,26 @@
-import React, { useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./gestaoutilizadores.css";
-import {
-  FiSearch,
-  FiBell,
-  FiPlus
-} from "react-icons/fi";
+import { FiSearch, FiBell, FiPlus } from "react-icons/fi";
+import axios from "axios";
 import SidebarAdmin from "../components/SidebarAdmin";
+import AlunoCard from "../components/AlunoCard";
 
 const GestaoUtilizadores = () => {
   const [activeTab, setActiveTab] = useState("alunos");
+  const [utilizadores, setUtilizadores] = useState([]);
+
+  useEffect(() => {
+    const fetchUtilizadores = async () => {
+      try {
+        const response = await axios.get("http://localhost:8000/users");
+        setUtilizadores(response.data);
+      } catch (error) {
+        console.error("Erro ao buscar utilizadores:", error);
+      }
+    };
+
+    fetchUtilizadores();
+  }, []);
 
   return (
     <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
@@ -53,7 +65,9 @@ const GestaoUtilizadores = () => {
             ].map((tab) => (
               <div
                 key={tab.id}
-                className={`tab-utilizadores-item ${activeTab === tab.id ? "active" : ""}`}
+                className={`tab-utilizadores-item ${
+                  activeTab === tab.id ? "active" : ""
+                }`}
                 onClick={() => setActiveTab(tab.id)}
               >
                 {tab.label}
@@ -61,7 +75,11 @@ const GestaoUtilizadores = () => {
             ))}
             <div
               className="tab-utilizadores-indicator"
-              style={{ left: `${["alunos", "empresas", "gestores"].indexOf(activeTab) * 160}px` }}
+              style={{
+                left: `${
+                  ["alunos", "empresas", "gestores"].indexOf(activeTab) * 160
+                }px`,
+              }}
             />
           </div>
 
@@ -76,9 +94,59 @@ const GestaoUtilizadores = () => {
 
         {/* Conteúdo dinâmico por aba */}
         <div className="conteudo-utilizadores">
-          {activeTab === "alunos" && <></>}
-          {activeTab === "empresas" && <></>}
-          {activeTab === "gestores" && <></>}
+          {activeTab === "alunos" && (
+            <>
+              {utilizadores
+                .filter(user => user.roleid === 2)
+                .map(user => (
+                  <AlunoCard
+                    key={user.user_id}
+                    nome={user.nome_user}
+                    curso="Curso não definido"
+                    papel="Estudante"
+                    imagem="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
+                    onEditar={() => console.log("Editar", user.user_id)}
+                    onVisualizar={() => console.log("Visualizar", user.user_id)}
+                  />
+                ))}
+            </>
+          )}
+
+          {activeTab === "empresas" && (
+            <>
+              {utilizadores
+                .filter(user => user.roleid === 1)
+                .map(user => (
+                  <AlunoCard
+                    key={user.user_id}
+                    nome={user.nome_user}
+                    curso="Empresa"
+                    papel="Empresa"
+                    imagem="https://cdn-icons-png.flaticon.com/512/1465/1465553.png"
+                    onEditar={() => console.log("Editar", user.user_id)}
+                    onVisualizar={() => console.log("Visualizar", user.user_id)}
+                  />
+                ))}
+            </>
+          )}
+
+          {activeTab === "gestores" && (
+            <>
+              {utilizadores
+                .filter(user => user.roleid === 3)
+                .map(user => (
+                  <AlunoCard
+                    key={user.user_id}
+                    nome={user.nome_user}
+                    curso="Departamento"
+                    papel="Gestor de Departamento"
+                    imagem="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                    onEditar={() => console.log("Editar", user.user_id)}
+                    onVisualizar={() => console.log("Visualizar", user.user_id)}
+                  />
+                ))}
+            </>
+          )}
         </div>
       </div>
     </div>

@@ -1,0 +1,62 @@
+.aluno-card {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  justify-content: space-between;
+}
+
+.aluno-foto {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 20px;
+}
+
+.aluno-info {
+  flex: 1;
+}
+
+.aluno-nome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.aluno-papel {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.aluno-curso {
+  flex: 1;
+  text-align: center;
+  color: #374151;
+  font-size: 16px;
+}
+
+.aluno-botoes {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-remover {
+  background-color: #932525;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.btn-remover:hover {
+  background-color: #721c1c;
+}
