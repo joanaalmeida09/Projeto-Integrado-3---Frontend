@@ -18,6 +18,18 @@ const AlunoCard: React.FC<AlunoCardProps> = ({
   onEditar,
   onVisualizar,
 }) => {
+  // Function to determine the edit button text based on the role
+  const getEditButtonText = () => {
+    if (papel === "Estudante") {
+      return "Editar Aluno";
+    } else if (papel === "Empresa") {
+      return "Editar Empresa";
+    } else if (papel === "Gestor de Departamento") {
+      return "Editar Gestor";
+    }
+    return "Editar";
+  };
+
   return (
     <div className="aluno-card">
       <img src={imagem} alt="Foto de perfil" className="aluno-foto" />
@@ -28,7 +40,7 @@ const AlunoCard: React.FC<AlunoCardProps> = ({
       <div className="aluno-curso">{curso}</div>
       <div className="aluno-botoes">
         <button className="btn-editar" onClick={onEditar}>
-          Editar Aluno
+          {getEditButtonText()}
         </button>
         <button className="btn-visualizar" onClick={onVisualizar}>
           Visualizar Perfil

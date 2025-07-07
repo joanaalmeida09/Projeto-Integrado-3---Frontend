@@ -19,8 +19,11 @@ import AdicionarProposta from './pages/AdicionarProposta';
 import GestaoUtilizadores from './pages/GestaoUtilizadores';
 import GestaoEmpresas from './pages/GestaoEmpresas';
 import GestaoGestores from './pages/GestaoGestores';
-import PedidosRemocao from './pages/PedidosRemocao'; // ✅ Nova importação
+import PedidosRemocao from './pages/PedidosRemocao'; 
 import EditarProposta from './pages/EditarProposta';
+import VerPerfilAluno from './pages/VerPerfil';
+import VisualizarPerfil from './pages/VisualizarPerfil'
+
 
 const App = () => {
   return (
@@ -60,6 +63,10 @@ const MainRouter = () => {
         <Route path="/pedidos-remocao" element={<PedidosRemocao />} />
 
         <Route path="/editarProposta/:id" element={<EditarProposta/>} />
+
+        <Route path="/verAluno" element={<VerPerfilAluno/>} />
+
+        <Route path="/verPerfil/:id" element={<VisualizarPerfil/>} />
       </Routes>
 
       {/* Modal de Login apenas sobre /login */}

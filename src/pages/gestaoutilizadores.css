@@ -78,3 +78,27 @@
   background-color: #F6F7F9;
   min-height: 400px;
 }
+
+/* Additional CSS to add to your gestaoutilizadores.css file */
+
+.main-content.full-height {
+  margin-left: 280px; /* Adjust based on your sidebar width */
+  margin-top: 80px; /* Adjust based on your navbar height */
+  padding: 0;
+  height: calc(100vh - 80px);
+  width: calc(100% - 280px);
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+/* Remove any existing padding/margin from admin-page when showing profile */
+.admin-page {
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure the profile container takes full available space */
+.perfil-container {
+  margin-left: 0 !important;
+  margin-top: 0 !important;
+}

@@ -1,13 +1,42 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "./gestaoutilizadores.css";
 import { FiSearch, FiBell, FiPlus } from "react-icons/fi";
 import axios from "axios";
 import SidebarAdmin from "../components/SidebarAdmin";
 import AlunoCard from "../components/AlunoCard";
+import Navbar from "../components/navbar";
 
 const GestaoUtilizadores = () => {
   const [activeTab, setActiveTab] = useState("alunos");
   const [utilizadores, setUtilizadores] = useState([]);
+  const [AlunosCursos, setAlunosCursos] = useState([]);
+  const [cursos, setCursos] = useState([]);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchCursos = async () => {
+      try {
+        const response = await axios.get("http://localhost:8000/cursos");
+        setCursos(response.data);
+      } catch (error) {
+        console.error("Erro ao buscar cursos:", error);
+      }
+    };
+    fetchCursos();
+  }, []);
+
+  useEffect(() => {
+    const fetchAlunosCursos = async () => {
+      try {
+        const response = await axios.get("http://localhost:8000/aluno_curso");
+        setAlunosCursos(response.data);
+      } catch (error) {
+        console.error("Erro ao buscar alunos e cursos:", error);
+      }
+    };
+    fetchAlunosCursos();
+  }, []);
 
   useEffect(() => {
     const fetchUtilizadores = async () => {
@@ -22,32 +51,29 @@ const GestaoUtilizadores = () => {
     fetchUtilizadores();
   }, []);
 
+  const handleCreateAccount = () => {
+    if (activeTab === "alunos") {
+      navigate('/verAluno');
+    } else if (activeTab === "empresas") {
+      navigate('/verEmpresa');
+    } else if (activeTab === "gestores") {
+      navigate('/verGestor');
+    }
+  };
+
+  // Function to get course name for a user
+  const getCursoNome = (userId) => {
+    const alunoCurso = AlunosCursos.find(ac => ac.user_id === userId);
+    if (alunoCurso) {
+      const curso = cursos.find(c => c.id_curso === alunoCurso.id_curso);
+      return curso?.nome_curso || "Curso não encontrado";
+    }
+    return "Sem curso";
+  };
+
   return (
     <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
-      {/* Navbar */}
-      <nav className="admin-navbar">
-        <div className="admin-navbar-left">
-          <img
-            src="/assets/img/logo.png"
-            alt="FinderJob Logo"
-            className="admin-logo"
-          />
-          <div className="search-bar">
-            <FiSearch className="search-icon" />
-            <input type="text" placeholder="Procura algo..." disabled />
-          </div>
-        </div>
-        <div className="admin-navbar-right">
-          <button className="icon-button">
-            <FiBell className="notification-icon" />
-          </button>
-          <img
-            src="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
-            alt="Utilizador"
-            className="avatar-img"
-          />
-        </div>
-      </nav>
+      <Navbar/>
 
       {/* Sidebar */}
       <SidebarAdmin activePage="gestao-utilizadores" />
@@ -84,7 +110,7 @@ const GestaoUtilizadores = () => {
           </div>
 
           {/* Botão com texto dinâmico */}
-          <button className="btn-criar-conta-utilizador">
+          <button className="btn-criar-conta-utilizador" onClick={handleCreateAccount}>
             <FiPlus />
             {activeTab === "alunos" && " Criar Conta Aluno"}
             {activeTab === "empresas" && " Criar Conta Empresa"}
@@ -102,11 +128,11 @@ const GestaoUtilizadores = () => {
                   <AlunoCard
                     key={user.user_id}
                     nome={user.nome_user}
-                    curso="Curso não definido"
+                    curso={getCursoNome(user.user_id)}
                     papel="Estudante"
                     imagem="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
-                    onEditar={() => console.log("Editar", user.user_id)}
-                    onVisualizar={() => console.log("Visualizar", user.user_id)}
+                    onEditar={() => navigate(`/editarPerfil/${user.user_id}`)}
+                    onVisualizar={() => navigate(`/verPerfil/${user.user_id}`)}
                   />
                 ))}
             </>
@@ -122,7 +148,7 @@ const GestaoUtilizadores = () => {
                     nome={user.nome_user}
                     curso="Empresa"
                     papel="Empresa"
-                    imagem="https://cdn-icons-png.flaticon.com/512/1465/1465553.png"
+                    imagem="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
                     onEditar={() => console.log("Editar", user.user_id)}
                     onVisualizar={() => console.log("Visualizar", user.user_id)}
                   />
@@ -140,7 +166,7 @@ const GestaoUtilizadores = () => {
                     nome={user.nome_user}
                     curso="Departamento"
                     papel="Gestor de Departamento"
-                    imagem="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                    imagem="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
                     onEditar={() => console.log("Editar", user.user_id)}
                     onVisualizar={() => console.log("Visualizar", user.user_id)}
                   />

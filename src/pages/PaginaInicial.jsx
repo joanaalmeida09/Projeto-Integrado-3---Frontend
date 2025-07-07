@@ -7,6 +7,20 @@ const PaginaInicial = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Check if userData exists in localStorage
+    const userData = localStorage.getItem('userData');
+    if (userData) {
+      try {
+        const parsedUserData = JSON.parse(userData);
+        if (parsedUserData && parsedUserData.nome_user && parsedUserData.roleid && parsedUserData.user_id) {
+          navigate('/admin');
+          return;
+        }
+      } catch (error) {
+        console.error('Error parsing userData from localStorage:', error);
+      }
+    }
+
     const checkScrollTop = () => {
       if (window.scrollY > 100) {
         setShowScroll(true);
@@ -17,7 +31,7 @@ const PaginaInicial = () => {
 
     window.addEventListener('scroll', checkScrollTop);
     return () => window.removeEventListener('scroll', checkScrollTop);
-  }, []);
+  }, [navigate]);
 
   return (
     <div id="top" className="home-container">
