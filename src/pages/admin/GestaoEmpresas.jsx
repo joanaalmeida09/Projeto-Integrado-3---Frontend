@@ -1,7 +1,7 @@
 import React from "react";
 import "./gestaoempresas.css";
 import { FiSearch, FiBell } from "react-icons/fi";
-import SidebarAdmin from "../components/SidebarAdmin";
+import SidebarAdmin from "../../components/SidebarAdmin";
 
 const GestaoEmpresas = () => {
   return (

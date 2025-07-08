@@ -3,9 +3,9 @@ import { useNavigate } from "react-router-dom";
 import "./gestaoutilizadores.css";
 import { FiSearch, FiBell, FiPlus } from "react-icons/fi";
 import axios from "axios";
-import SidebarAdmin from "../components/SidebarAdmin";
-import AlunoCard from "../components/AlunoCard";
-import Navbar from "../components/navbar";
+import SidebarAdmin from "../../components/SidebarAdmin";
+import AlunoCard from "../../components/AlunoCard";
+import Navbar from "../../components/navbar";
 
 const GestaoUtilizadores = () => {
   const [activeTab, setActiveTab] = useState("alunos");

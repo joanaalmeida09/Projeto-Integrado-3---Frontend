@@ -1,13 +1,28 @@
 import React from 'react';
 import './BootstrapCard.css';
+import { useNavigate } from 'react-router-dom';
 
 const BootstrapCard = ({ photoUrl, title, description, id = '' }) => {
-  console.log("URL da foto:", photoUrl);
+  const navigate = useNavigate();
+
   if (!photoUrl) {
     photoUrl = '/assets/img/imagem_proposta.png';
-  }else{
-     photoUrl = 'http://localhost:8000/uploads/' + photoUrl;
+  } else {
+    photoUrl = 'http://localhost:8000/uploads/' + photoUrl;
   }
+
+  const handleClick = () => {
+    const userData = JSON.parse(localStorage.getItem('userData'));
+    const role = userData?.nome_role?.toLowerCase();
+
+    if (role === 'administrador') {
+      navigate(`/proposta/${id}`);
+    } else if (role === 'aluno/ex-aluno') {
+      navigate(`/proposta-estudante/${id}`);
+    } else {
+      alert('Tipo de utilizador não autorizado a ver propostas.');
+    }
+  };
 
   return (
     <div
@@ -16,7 +31,7 @@ const BootstrapCard = ({ photoUrl, title, description, id = '' }) => {
         width: '20rem',
         borderRadius: '12px',
         overflow: 'hidden',
-        minHeight: '100%', // Garante altura estável
+        minHeight: '100%',
       }}
     >
       <img
@@ -35,13 +50,12 @@ const BootstrapCard = ({ photoUrl, title, description, id = '' }) => {
         </div>
       </div>
 
-      {/* Botão tipo rodapé */}
-      <a
-        href={`/proposta/${id}`}
+      <button
+        onClick={handleClick}
         className="btn-card-footer text-white text-center"
       >
         Ver Proposta
-      </a>
+      </button>
     </div>
   );
 };

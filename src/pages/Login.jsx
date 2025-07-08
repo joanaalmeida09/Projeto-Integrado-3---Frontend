@@ -1,67 +1,83 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
 import axios from "axios";
-import { useState } from "react";
 
 const Login = () => {
   const [roles, setRoles] = useState([]);
+  const [selectedRole, setSelectedRole] = useState(""); // roleid do dropdown
   const [user, setUser] = useState("");
   const [passwd, setPasswd] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchRoles = async () => {
       try {
         const res = await axios.get("http://localhost:8000/roles");
-        console.log(res.data);
         setRoles(res.data);
       } catch (error) {
         console.error("Erro ao buscar roles:", error);
       }
     };
-
     fetchRoles();
   }, []);
 
   async function login() {
     try {
       const res = await axios.post("http://localhost:8000/users/login", {
-        email: user,
-        password_hash: passwd,
+        email: user.trim(),
+        password_hash: passwd.trim(),
       });
 
-      console.log(res.data);
-
       if (res.data) {
-        alert("Login successful!");
+        const userRoleId = parseInt(res.data.roleid);
+        const selectedRoleId = parseInt(selectedRole);
+
+        if (userRoleId !== selectedRoleId) {
+          alert("Perfil selecionado não corresponde ao do utilizador.");
+          return;
+        }
+
+        const roleInfo = roles.find((r) => r.roleid === selectedRoleId);
+        const roleName = roleInfo?.nome_role?.toLowerCase() || "";
+
         const userData = {
           user_id: res.data.user_id,
-          roleid: res.data.roleid,
+          roleid: userRoleId,
           nome_user: res.data.nome_user,
+          nome_role: roleInfo?.nome_role,
         };
+
         localStorage.setItem("userData", JSON.stringify(userData));
-        navigate("/admin");
+
+        // Redirecionar com base no nome_role
+        if (roleName === "administrador") {
+          navigate("/admin");
+        } else if (roleName === "aluno/ex-aluno") {
+          navigate("/estudante");
+        } else if (roleName === "empresa") {
+          navigate("/empresa");
+        } else if (roleName === "gestor de departamento") {
+          navigate("/gestor");
+        } else {
+          alert("Redirecionamento ainda não implementado para este perfil.");
+        }
       } else {
-        alert("Login failed - no data received");
+        alert("Login falhou - nenhum dado recebido.");
       }
     } catch (error) {
-      console.error("Login error:", error);
+      console.error("Erro no login:", error);
 
       if (error.response) {
         alert(
-          `Login failed: ${error.response.status} - ${
-            error.response.data?.message || "Invalid credentials"
+          `Erro: ${error.response.status} - ${error.response.data?.message || "Credenciais inválidas"
           }`
         );
-      } else if (error.request) {
-        alert("Network error - please check your connection");
       } else {
-        alert("An unexpected error occurred");
+        alert("Erro inesperado ao tentar iniciar sessão.");
       }
     }
   }
-
-  const navigate = useNavigate();
 
   return (
     <div className="login-overlay">
@@ -71,37 +87,44 @@ const Login = () => {
           Insira o seu Email e a Palavra-Passe para continuar
         </p>
 
+        {/* Dropdown de perfil */}
         <div className="mb-3">
           <label className="form-label">Perfil</label>
-          <select className="form-select">
-            <option selected disabled>
+          <select
+            className="form-select"
+            value={selectedRole}
+            onChange={(e) => setSelectedRole(e.target.value)}
+          >
+            <option value="" disabled>
               Escolher...
             </option>
-            {roles.map((role, index) => (
-              <option key={index} value={role.id}>
+            {roles.map((role) => (
+              <option key={role.roleid} value={role.roleid}>
                 {role.nome_role}
               </option>
             ))}
           </select>
         </div>
 
+        {/* Campo de utilizador */}
         <div className="mb-3">
           <label className="form-label">Utilizador</label>
           <input
             type="text"
             className="form-control input-gray"
-            placeholder="Escreva algo..."
+            placeholder="Escreva o seu email..."
             value={user}
             onChange={(e) => setUser(e.target.value)}
           />
         </div>
 
+        {/* Campo de password */}
         <div className="mb-3">
           <label className="form-label">Password</label>
           <input
             type="password"
             className="form-control input-gray"
-            placeholder="Escreva algo..."
+            placeholder="Escreva a sua palavra-passe..."
             value={passwd}
             onChange={(e) => setPasswd(e.target.value)}
           />
@@ -113,12 +136,6 @@ const Login = () => {
             Entrar
           </button>
         </div>
-
-        {/* <div className="text-center">
-          <button className="btn btn-secondary" onClick={}>
-            Voltar à Página Inicial
-          </button>
-        </div> */}
       </div>
     </div>
   );

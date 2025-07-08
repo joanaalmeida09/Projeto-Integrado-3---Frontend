@@ -1,7 +1,7 @@
 import React from "react";
 import "./gestaogestores.css";
 import { FiSearch, FiBell } from "react-icons/fi";
-import SidebarAdmin from "../components/SidebarAdmin";
+import SidebarAdmin from "../../components/SidebarAdmin";
 
 const GestaoGestores = () => {
   return (

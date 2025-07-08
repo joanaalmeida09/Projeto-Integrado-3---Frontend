@@ -14,16 +14,21 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 // Páginas
 import PaginaInicial from './pages/PaginaInicial';
 import Login from './pages/Login';
-import PaginaAdministrador from './pages/PaginaAdministrador';
-import AdicionarProposta from './pages/AdicionarProposta';
-import GestaoUtilizadores from './pages/GestaoUtilizadores';
-import GestaoEmpresas from './pages/GestaoEmpresas';
-import GestaoGestores from './pages/GestaoGestores';
-import PedidosRemocao from './pages/PedidosRemocao';
-import EditarProposta from './pages/EditarProposta';
-import VerPerfilAluno from './pages/VerPerfil';
-import VisualizarPerfil from './pages/VisualizarPerfil';
-import VerProposta from './pages/VerProposta'; 
+import PaginaAdministrador from './pages/admin/PaginaAdministrador';
+import AdicionarProposta from './pages/admin/AdicionarProposta';
+import GestaoUtilizadores from './pages/admin/GestaoUtilizadores';
+import GestaoEmpresas from './pages/admin/GestaoEmpresas';
+import GestaoGestores from './pages/admin/GestaoGestores';
+import PedidosRemocao from './pages/admin/PedidosRemocao';
+import EditarProposta from './pages/admin/EditarProposta';
+import VerPerfilAluno from './pages/admin/VerPerfil';
+import VisualizarPerfil from './pages/admin/VisualizarPerfil';
+import VerProposta from './pages/admin/VerProposta'; 
+import PaginaEstudante from './pages/student/PaginaEstudante';
+import PaginaCompany from './pages/company/PaginaCompany';
+import PaginaManager from './pages/manager/PaginaManager';
+import VerPropostaEstudante from './pages/student/verPropostaEstudante';
+
 
 const App = () => {
   return (
@@ -73,6 +78,14 @@ const MainRouter = () => {
 
         {/* Ver Proposta com ID */}
         <Route path="/proposta/:id" element={<VerProposta />} />
+
+        <Route path="/estudante" element={<PaginaEstudante />} />
+        <Route path="/empresa" element={<PaginaCompany />} />
+        <Route path="/gestor" element={<PaginaManager />} />
+        <Route path="/proposta-estudante/:id" element={<VerPropostaEstudante />} />
+
+
+
       </Routes>
 
       {/* Modal de Login apenas sobre /login */}

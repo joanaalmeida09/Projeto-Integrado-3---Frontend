@@ -7,14 +7,21 @@ import {
   FiPlus,
   FiEdit
 } from "react-icons/fi";
-import BootstrapCard from "../components/card";
-import SidebarAdmin from "../components/SidebarAdmin";
+import BootstrapCard from "../../components/card";
+import SidebarAdmin from "../../components/SidebarAdmin";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 const PaginaAdministrador = () => {
   const [proposta, setProposta] = useState([]);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const userData = JSON.parse(localStorage.getItem("userData"));
+    if (!userData?.nome_role || userData.nome_role !== "Administrador") {
+      navigate("/login");
+    }
+  }, []);
 
   useEffect(() => {
     const fetchPropostas = async () => {
