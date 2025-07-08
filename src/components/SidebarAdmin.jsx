@@ -1,10 +1,22 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 
-const SidebarAdmin = ({ activePage }) => {
+const SidebarAdmin = () => {
   const [mostrarOcultas, setMostrarOcultas] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Função para obter página ativa com base no pathname
+  const getActivePage = () => {
+    if (location.pathname.startsWith("/gestao-utilizadores")) return "gestao-utilizadores";
+    if (location.pathname.startsWith("/gestao-empresas")) return "gestao-empresas";
+    if (location.pathname.startsWith("/gestao-gestores")) return "gestao-gestores";
+    if (location.pathname.startsWith("/pedidos-remocao")) return "pedidos-remocao";
+    return "gestao-propostas";
+  };
+
+  const activePage = getActivePage();
 
   const isActive = (pageKey) => activePage === pageKey;
 
@@ -15,11 +27,11 @@ const SidebarAdmin = ({ activePage }) => {
         <div
           className="btn-label"
           onClick={() => navigate("/admin")}
-          style={{ flex: 1 }}
+          style={{ flex: 1, cursor: "pointer" }}
         >
           Gestão de Propostas
         </div>
-        <div onClick={() => setMostrarOcultas(!mostrarOcultas)}>
+        <div onClick={() => setMostrarOcultas(!mostrarOcultas)} style={{ cursor: "pointer" }}>
           {mostrarOcultas ? <FiChevronUp /> : <FiChevronDown />}
         </div>
       </div>
@@ -31,7 +43,6 @@ const SidebarAdmin = ({ activePage }) => {
 
       {/* Gestão de Utilizadores */}
       <button
-        type="button"
         className={`btn ${isActive("gestao-utilizadores") ? "active" : ""}`}
         onClick={() => navigate("/gestao-utilizadores")}
       >
@@ -40,7 +51,6 @@ const SidebarAdmin = ({ activePage }) => {
 
       {/* Gestão de Empresas */}
       <button
-        type="button"
         className={`btn ${isActive("gestao-empresas") ? "active" : ""}`}
         onClick={() => navigate("/gestao-empresas")}
       >
@@ -49,7 +59,6 @@ const SidebarAdmin = ({ activePage }) => {
 
       {/* Gestão de Gestores */}
       <button
-        type="button"
         className={`btn ${isActive("gestao-gestores") ? "active" : ""}`}
         onClick={() => navigate("/gestao-gestores")}
       >
@@ -58,7 +67,6 @@ const SidebarAdmin = ({ activePage }) => {
 
       {/* Pedidos de Remoção */}
       <button
-        type="button"
         className={`btn ${isActive("pedidos-remocao") ? "active" : ""}`}
         onClick={() => navigate("/pedidos-remocao")}
       >

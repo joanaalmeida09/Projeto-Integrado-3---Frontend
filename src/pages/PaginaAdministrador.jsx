@@ -87,7 +87,8 @@ const PaginaAdministrador = () => {
         <div className="cards-container">
           {proposta.map((p, index) => (
             <BootstrapCard
-              key={index}
+              key={p.id_proposta}
+              id={p.id_proposta}
               photoUrl={p.photo_path}
               title={p.titulo}
               description={p.descricao}

@@ -19,11 +19,11 @@ import AdicionarProposta from './pages/AdicionarProposta';
 import GestaoUtilizadores from './pages/GestaoUtilizadores';
 import GestaoEmpresas from './pages/GestaoEmpresas';
 import GestaoGestores from './pages/GestaoGestores';
-import PedidosRemocao from './pages/PedidosRemocao'; 
+import PedidosRemocao from './pages/PedidosRemocao';
 import EditarProposta from './pages/EditarProposta';
 import VerPerfilAluno from './pages/VerPerfil';
-import VisualizarPerfil from './pages/VisualizarPerfil'
-
+import VisualizarPerfil from './pages/VisualizarPerfil';
+import VerProposta from './pages/VerProposta'; 
 
 const App = () => {
   return (
@@ -59,14 +59,20 @@ const MainRouter = () => {
         {/* Gestão de Gestores */}
         <Route path="/gestao-gestores" element={<GestaoGestores />} />
 
-        {/* ✅ Pedidos de Remoção */}
+        {/* Pedidos de Remoção */}
         <Route path="/pedidos-remocao" element={<PedidosRemocao />} />
 
-        <Route path="/editarProposta/:id" element={<EditarProposta/>} />
+        {/* Editar Proposta */}
+        <Route path="/editarProposta/:id" element={<EditarProposta />} />
 
-        <Route path="/verAluno" element={<VerPerfilAluno/>} />
+        {/* Ver Perfil do Aluno */}
+        <Route path="/verAluno" element={<VerPerfilAluno />} />
 
-        <Route path="/verPerfil/:id" element={<VisualizarPerfil/>} />
+        {/* Ver Perfil com ID */}
+        <Route path="/verPerfil/:id" element={<VisualizarPerfil />} />
+
+        {/* Ver Proposta com ID */}
+        <Route path="/proposta/:id" element={<VerProposta />} />
       </Routes>
 
       {/* Modal de Login apenas sobre /login */}
