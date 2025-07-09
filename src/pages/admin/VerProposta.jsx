@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import './addproposta.css';
 import SidebarAdmin from '../../components/SidebarAdmin';
@@ -11,7 +11,6 @@ const VerProposta = () => {
   const [fotoPreview, setFotoPreview] = useState(null);
   const [nomeproposta, setnomeproposta] = useState('');
   const [descricao, setdescricao] = useState('');
-  const [perfilcandidato, setperfilcandidato] = useState('');
   const [tipocontrato, settipocontrato] = useState('');
   const [localtrabalho, setlocaltrabalho] = useState('');
   const [prazocandidaturas, setprazocandidaturas] = useState('');
@@ -21,6 +20,7 @@ const VerProposta = () => {
   const [nomeentrevista, setnomentrevista] = useState('');
   const [email, setemail] = useState('');
   const [tiposContrato, settiposContrato] = useState([]);
+  const [nomeDepartamento, setNomeDepartamento] = useState('');
 
   useEffect(() => {
     const fetchProposta = async () => {
@@ -30,13 +30,13 @@ const VerProposta = () => {
 
         setnomeproposta(data.titulo);
         setdescricao(data.descricao);
-        setperfilcandidato(data.PERFIL_CANDIDATO);
         settipocontrato(data.id_tipocontrato);
         setlocaltrabalho(data.localtrabalho);
-        setprazocandidaturas(data.PRAZO_CANDIDATURAS);
-        setcompetenciastecnicas(data.COMPETENCIAS_TECNICAS);
+        setprazocandidaturas(data.prazo_candidatura);
+        setcompetenciastecnicas(data.competencias_tecnicas);
         setnomentrevista(data.contactoentrevista);
-        setemail(data.EMAIL);
+        setemail(data.email);
+        setNomeDepartamento(data.nome_departamento || '');
         setSoftskillsescolhida(data.id_softskill || '');
 
         if (data.photo_path) {
@@ -52,24 +52,15 @@ const VerProposta = () => {
   }, [id]);
 
   useEffect(() => {
-    const fetchContrato = async () => {
-      const res = await axios.get("http://localhost:8000/tipo_contrato");
-      settiposContrato(res.data);
-    };
-    fetchContrato();
-  }, []);
+    axios.get("http://localhost:8000/tipo_contrato")
+      .then(res => settiposContrato(res.data));
 
-  useEffect(() => {
-    const fetchSoftSkills = async () => {
-      const res = await axios.get("http://localhost:8000/competencias_soft_skills");
-      setSoftskills(res.data);
-    };
-    fetchSoftSkills();
+    axios.get("http://localhost:8000/competencias_soft_skills")
+      .then(res => setSoftskills(res.data));
   }, []);
 
   return (
     <div className="admin-page">
-      {/* Navbar */}
       <nav className="admin-navbar">
         <div className="admin-navbar-left">
           <img src="/assets/img/logo.png" alt="FinderJob Logo" className="admin-logo" />
@@ -90,12 +81,9 @@ const VerProposta = () => {
         </div>
       </nav>
 
-      {/* Sidebar */}
       <SidebarAdmin activePage="" />
 
-      {/* Conteúdo principal */}
       <div className="main-content no-padding">
-        {/* Imagem */}
         <div className="foto-preview" style={{ backgroundColor: fotoPreview ? "transparent" : "#b3b3b3" }}>
           {fotoPreview ? (
             <img src={fotoPreview} alt="Pré-visualização" className="w-100 h-100" style={{ objectFit: 'cover' }} />
@@ -107,7 +95,6 @@ const VerProposta = () => {
           )}
         </div>
 
-        {/* Formulário */}
         <div className="formulario-proposta">
           <div className="form-linha">
             <label>Nome da Proposta</label>
@@ -120,8 +107,8 @@ const VerProposta = () => {
           </div>
 
           <div className="form-linha">
-            <label>Perfil do Candidato</label>
-            <input disabled type="text" value={perfilcandidato} />
+            <label>Perdil do Candidato</label>
+            <input disabled type="text" value={nomeDepartamento} />
           </div>
 
           <div className="form-linha">

@@ -78,10 +78,6 @@ const PaginaAdministrador = () => {
           <FiPlus />
           Adicionar Proposta
         </button>
-        <button className="action-btn">
-          <FiEdit />
-          Editar Página
-        </button>
       </div>
 
       {/* Conteúdo principal */}

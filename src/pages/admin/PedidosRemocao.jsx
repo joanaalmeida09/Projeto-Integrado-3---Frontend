@@ -3,7 +3,7 @@ import './pedidosremocao.css';
 import { FiSearch, FiBell } from 'react-icons/fi';
 import SidebarAdmin from '../../components/SidebarAdmin';
 import axios from 'axios';
-import CardRemocao from '../../components/CardRemocao';
+import CardRemocao from '../../components/CardRemocao.jsx';
 import Swal from 'sweetalert2'
 
 const PedidosRemocao = () => {

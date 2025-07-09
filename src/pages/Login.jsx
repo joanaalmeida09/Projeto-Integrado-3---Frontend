@@ -108,7 +108,7 @@ const Login = () => {
 
         {/* Campo de utilizador */}
         <div className="mb-3">
-          <label className="form-label">Utilizador</label>
+          <label className="form-label">Email</label>
           <input
             type="text"
             className="form-control input-gray"
