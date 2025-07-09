@@ -16,7 +16,7 @@ const SidebarEstudante = ({ activePage }) => {
 
       <button
         className={`btn ${activePage === "favoritos" ? "active" : ""}`}
-        onClick={() => alert("Favoritos ainda não implementado")}
+        onClick={() => navigate("/favoritos")}
       >
         <i className="bi bi-heart-fill"></i>
         Favoritos

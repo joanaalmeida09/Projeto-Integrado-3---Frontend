@@ -14,3 +14,52 @@
 .btn-card-footer:hover {
   background-color: #2f4061;
 }
+
+.card-body {
+  padding: 1rem;
+}
+
+.card-header-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header-custom .star-wrapper {
+  margin-left: 1rem;
+}
+
+.card-title-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.star-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fffbea;
+  border: 1px solid #ffe58f;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  margin-top: 2px; 
+}
+
+.star-button {
+  font-size: 1.2rem;
+  background: none;
+  border: none;
+  color: #f4c000;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.star-button:hover {
+  transform: scale(1.2);
+}
+
+

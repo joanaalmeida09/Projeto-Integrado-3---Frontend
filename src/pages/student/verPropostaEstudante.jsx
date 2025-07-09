@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import SidebarEstudante from "./SidebarEstudante";
 import axios from "axios";
+import Navbar from "../../components/Navbar"; 
 import "./verPropostaEstudante.css";
 
 const VerPropostaEstudante = () => {
@@ -33,28 +34,11 @@ const VerPropostaEstudante = () => {
 
   return (
     <div className="student-page">
-      {/* Navbar */}
-      <nav className="admin-navbar">
-        <div className="admin-navbar-left">
-          <img src="/assets/img/logo.png" alt="FinderJob Logo" className="admin-logo" />
-          <div className="search-bar">
-            <input type="text" placeholder="Procurar algo..." disabled />
-          </div>
-        </div>
-        <div className="admin-navbar-right">
-          <img
-            src="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
-            alt="Avatar"
-            className="avatar-img"
-          />
-        </div>
-      </nav>
+      <Navbar placeholder="Proposta" />
 
-      {/* Sidebar */}
       <SidebarEstudante activePage="propostas" />
 
       <div className="main-content no-padding">
-        {/* Imagem da proposta */}
         <div
           className="foto-preview"
           style={{

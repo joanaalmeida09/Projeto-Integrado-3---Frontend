@@ -8,6 +8,7 @@ import axios from "axios";
 
 const PaginaEstudante = () => {
     const [propostas, setPropostas] = useState([]);
+    const [favoritosIds, setFavoritosIds] = useState([]);
     const navigate = useNavigate();
 
     // Proteção de acesso: só estudantes autenticados podem aceder
@@ -18,18 +19,49 @@ const PaginaEstudante = () => {
         }
     }, [navigate]);
 
-    // Buscar propostas
+    // Buscar propostas e favoritos
     useEffect(() => {
-        const fetchPropostas = async () => {
+        const fetchAll = async () => {
             try {
-                const res = await axios.get("http://localhost:8000/propostas");
-                setPropostas(res.data);
+                const userData = JSON.parse(localStorage.getItem("userData"));
+                const [resPropostas, resFavoritos] = await Promise.all([
+                    axios.get("http://localhost:8000/propostas"),
+                    axios.get(`http://localhost:8000/favoritos/${userData.user_id}`)
+                ]);
+
+                setPropostas(resPropostas.data);
+                setFavoritosIds(resFavoritos.data.map((p) => p.id_proposta));
             } catch (error) {
-                console.error("Erro ao buscar propostas:", error);
+                console.error("Erro ao buscar propostas ou favoritos:", error);
             }
         };
-        fetchPropostas();
+        fetchAll();
     }, []);
+
+    // Alternar favorito
+    const toggleFavorito = async (propostaId) => {
+        const userData = JSON.parse(localStorage.getItem("userData"));
+        if (!userData) return;
+
+        try {
+            if (favoritosIds.includes(propostaId)) {
+                // Remover favorito
+                await axios.delete("http://localhost:8000/favoritos/remove", {
+                    data: { userId: userData.user_id, propostaId }
+                });
+                setFavoritosIds((prev) => prev.filter((id) => id !== propostaId));
+            } else {
+                // Adicionar favorito
+                await axios.post("http://localhost:8000/favoritos/add", {
+                    userId: userData.user_id,
+                    propostaId
+                });
+                setFavoritosIds((prev) => [...prev, propostaId]);
+            }
+        } catch (error) {
+            console.error("Erro ao alternar favorito:", error);
+        }
+    };
 
     return (
         <div className="student-page">
@@ -75,8 +107,17 @@ const PaginaEstudante = () => {
                             photoUrl={p.photo_path}
                             title={p.titulo}
                             description={p.descricao}
-                            onView={() => navigate(`/proposta/${p.id_proposta}`)}
-                        />
+                        >
+                            <button
+                                className="star-button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleFavorito(p.id_proposta);
+                                }}
+                            >
+                                {favoritosIds.includes(p.id_proposta) ? "★" : "☆"}
+                            </button>
+                        </BootstrapCard>
                     ))}
                 </div>
             </div>

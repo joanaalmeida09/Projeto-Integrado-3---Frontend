@@ -2,7 +2,7 @@ import React from 'react';
 import './BootstrapCard.css';
 import { useNavigate } from 'react-router-dom';
 
-const BootstrapCard = ({ photoUrl, title, description, id = '' }) => {
+const BootstrapCard = ({ photoUrl, title, description, id = '', children }) => {
   const navigate = useNavigate();
 
   if (!photoUrl) {
@@ -32,6 +32,7 @@ const BootstrapCard = ({ photoUrl, title, description, id = '' }) => {
         borderRadius: '12px',
         overflow: 'hidden',
         minHeight: '100%',
+        position: 'relative',
       }}
     >
       <img
@@ -43,9 +44,13 @@ const BootstrapCard = ({ photoUrl, title, description, id = '' }) => {
           objectFit: 'cover',
         }}
       />
+
       <div className="card-body flex-grow-1 d-flex flex-column justify-content-between">
         <div>
-          <h5 className="card-title mb-1">{title}</h5>
+          <div className="card-title-wrapper">
+            <h5 className="card-title mb-1">{title}</h5>
+            {children && <div className="star-wrapper">{children}</div>}
+          </div>
           <p className="card-text text-muted">{description}</p>
         </div>
       </div>

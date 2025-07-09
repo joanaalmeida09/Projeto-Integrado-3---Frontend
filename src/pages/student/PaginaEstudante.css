@@ -170,3 +170,17 @@
   flex-wrap: wrap;
   gap: 2rem;
 }
+
+.star-button {
+  font-size: 1.6rem;
+  background: none;
+  border: none;
+  color: gold;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.star-button:hover {
+  transform: scale(1.2);
+}
+
