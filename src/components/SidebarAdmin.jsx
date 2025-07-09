@@ -9,12 +9,21 @@ const SidebarAdmin = () => {
 
   // Função para obter página ativa com base no pathname
   const getActivePage = () => {
-    if (location.pathname.startsWith("/gestao-utilizadores")) return "gestao-utilizadores";
-    if (location.pathname.startsWith("/gestao-empresas")) return "gestao-empresas";
-    if (location.pathname.startsWith("/gestao-gestores")) return "gestao-gestores";
-    if (location.pathname.startsWith("/pedidos-remocao")) return "pedidos-remocao";
-    return "gestao-propostas";
-  };
+  if (
+    location.pathname.startsWith("/gestao-utilizadores") ||
+    location.pathname.startsWith("/verPerfil") ||
+    location.pathname.startsWith("/editarPerfil") ||
+    location.pathname.startsWith("/verAluno") ||
+    location.pathname.startsWith("/verEmpresa") ||
+    location.pathname.startsWith("/verGestor")
+  ) return "gestao-utilizadores";
+
+  if (location.pathname.startsWith("/gestao-empresas")) return "gestao-empresas";
+  if (location.pathname.startsWith("/gestao-gestores")) return "gestao-gestores";
+  if (location.pathname.startsWith("/pedidos-remocao")) return "pedidos-remocao";
+
+  return "gestao-propostas";
+};
 
   const activePage = getActivePage();
 

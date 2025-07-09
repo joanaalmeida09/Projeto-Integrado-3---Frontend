@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './pedidosremocao.css';
-import { FiSearch, FiBell } from 'react-icons/fi';
 import SidebarAdmin from '../../components/SidebarAdmin';
+import Navbar from '../../components/navbar';
 import axios from 'axios';
 import CardRemocao from '../../components/CardRemocao.jsx';
 import Swal from 'sweetalert2'
@@ -10,7 +10,7 @@ const PedidosRemocao = () => {
   const [utilizadores, setUtilizadores] = useState([]);
   const [AlunosCursos, setAlunosCursos] = useState([]);
   const [cursos, setCursos] = useState([]);
-
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     const fetchCursos = async () => {
@@ -39,7 +39,7 @@ const PedidosRemocao = () => {
   useEffect(() => {
     axios.get('http://localhost:8000/users')
       .then(response => {
-        const alunos = response.data.filter(user => user.roleid === 2); // Estudantes
+        const alunos = response.data.filter(user => user.roleid === 2);
         setUtilizadores(alunos);
       })
       .catch(error => console.error('Erro ao buscar utilizadores:', error));
@@ -55,57 +55,42 @@ const PedidosRemocao = () => {
   };
 
   const handleRemoverConta = async (id) => {
-  const result = await Swal.fire({
-    title: "Tens a certeza que queres eliminar?",
-    text: "Tu não vais poder reverter esta operação!",
-    icon: "warning",
-    showCancelarButton: true,
-    confirmButtonColor: "#3085d6",
-    cancelButtonColor: "#d33",
-    confirmButtonText: "Eliminar mesmo assim"
-  });
+    const result = await Swal.fire({
+      title: "Tens a certeza que queres eliminar?",
+      text: "Tu não vais poder reverter esta operação!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Eliminar mesmo assim"
+    });
 
-  if (result.isConfirmed) {
-    try {
-      await axios.delete(`http://localhost:8000/users/${id}`);
-      setUtilizadores(prev => prev.filter(aluno => aluno.user_id !== id));
-      Swal.fire("Deleted!", "The account has been removed.", "success");
-    } catch (error) {
-      console.error("Erro ao remover conta:", error);
-      Swal.fire("Erro!", "Ocorreu um erro ao remover a conta.", "error");
+    if (result.isConfirmed) {
+      try {
+        await axios.delete(`http://localhost:8000/users/${id}`);
+        setUtilizadores(prev => prev.filter(aluno => aluno.user_id !== id));
+        Swal.fire("Eliminado!", "A conta foi removida com sucesso.", "success");
+      } catch (error) {
+        console.error("Erro ao remover conta:", error);
+        Swal.fire("Erro!", "Ocorreu um erro ao remover a conta.", "error");
+      }
     }
-  }
-};
+  };
+
+  const alunosFiltrados = utilizadores.filter(user =>
+    user.nome_user.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
     <div className="admin-page-wrapper" style={{ display: "flex", backgroundColor: "#F6F7F9" }}>
       <SidebarAdmin activePage="pedidos-remocao" />
-
       <div className="admin-page">
-        <nav className="admin-navbar">
-          <div className="admin-navbar-left">
-            <img src="/assets/img/logo.png" alt="FinderJob Logo" className="admin-logo" />
-            <div className="search-bar">
-              <FiSearch className="search-icon" />
-              <input type="text" placeholder="Procura algo..." disabled />
-            </div>
-          </div>
-          <div className="admin-navbar-right">
-            <button className="icon-button">
-              <FiBell className="notification-icon" />
-            </button>
-            <img
-              src="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
-              alt="Utilizador"
-              className="avatar-img"
-            />
-          </div>
-        </nav>
+        <Navbar onSearch={setSearchTerm} />
 
         <div className="main-content no-padding">
           <h3 className="titulo-remocao">Pedidos de Remoção</h3>
           <div className="conteudo-remocao">
-            {utilizadores.map((user) => (
+            {alunosFiltrados.map((user) => (
               <CardRemocao
                 key={user.user_id}
                 nome={user.nome_user}

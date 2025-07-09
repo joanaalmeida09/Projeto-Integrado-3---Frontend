@@ -9,17 +9,14 @@ import Navbar from "../../components/navbar";
 import VisualizarPerfilAluno from '../../components/VerPerfilAluno'; // Fixed import name
 
 const VisualizarPerfil = () => {
-    const { id } = useParams();
+  const { id } = useParams();
   return (
     <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
-      <Navbar/>
+      <Navbar />
 
-      {/* Sidebar */}
       <SidebarAdmin activePage="gestao-utilizadores" />
 
-      {/* Conteúdo principal */}
       <div className="main-content full-height">
-        {/* Profile component taking full area */}
         <VisualizarPerfilAluno id={id} edit={false} />
 
       </div>

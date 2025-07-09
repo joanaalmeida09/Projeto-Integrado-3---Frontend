@@ -12,8 +12,7 @@ const VisualizarPerfil = () => {
     const { id } = useParams();
   return (
     <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
-      <Navbar/>
-
+      <Navbar onSearch={null} />
       {/* Sidebar */}
       <SidebarAdmin activePage="gestao-utilizadores" />
 

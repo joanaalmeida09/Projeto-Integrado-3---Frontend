@@ -13,6 +13,7 @@ const GestaoUtilizadores = () => {
   const [AlunosCursos, setAlunosCursos] = useState([]);
   const [cursos, setCursos] = useState([]);
   const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     const fetchCursos = async () => {
@@ -73,7 +74,7 @@ const GestaoUtilizadores = () => {
 
   return (
     <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
-      <Navbar/>
+      <Navbar onSearch={setSearchTerm} />
 
       {/* Sidebar */}
       <SidebarAdmin activePage="gestao-utilizadores" />
@@ -91,9 +92,8 @@ const GestaoUtilizadores = () => {
             ].map((tab) => (
               <div
                 key={tab.id}
-                className={`tab-utilizadores-item ${
-                  activeTab === tab.id ? "active" : ""
-                }`}
+                className={`tab-utilizadores-item ${activeTab === tab.id ? "active" : ""
+                  }`}
                 onClick={() => setActiveTab(tab.id)}
               >
                 {tab.label}
@@ -102,9 +102,8 @@ const GestaoUtilizadores = () => {
             <div
               className="tab-utilizadores-indicator"
               style={{
-                left: `${
-                  ["alunos", "empresas", "gestores"].indexOf(activeTab) * 160
-                }px`,
+                left: `${["alunos", "empresas", "gestores"].indexOf(activeTab) * 160
+                  }px`,
               }}
             />
           </div>
@@ -124,6 +123,9 @@ const GestaoUtilizadores = () => {
             <>
               {utilizadores
                 .filter(user => user.roleid === 2)
+                .filter(user =>
+                  user.nome_user.toLowerCase().includes(searchTerm.toLowerCase())
+                )
                 .map(user => (
                   <AlunoCard
                     key={user.user_id}
@@ -142,6 +144,9 @@ const GestaoUtilizadores = () => {
             <>
               {utilizadores
                 .filter(user => user.roleid === 1)
+                .filter(user =>
+                  user.nome_user.toLowerCase().includes(searchTerm.toLowerCase())
+                )
                 .map(user => (
                   <AlunoCard
                     key={user.user_id}
@@ -160,6 +165,9 @@ const GestaoUtilizadores = () => {
             <>
               {utilizadores
                 .filter(user => user.roleid === 3)
+                .filter(user =>
+                  user.nome_user.toLowerCase().includes(searchTerm.toLowerCase())
+                )
                 .map(user => (
                   <AlunoCard
                     key={user.user_id}
