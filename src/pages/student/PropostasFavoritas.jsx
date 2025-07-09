@@ -7,6 +7,7 @@ import Navbar from "../../components/navbar";
 
 const Favoritos = () => {
   const [favoritos, setFavoritos] = useState([]);
+  const [pesquisa, setPesquisa] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -19,8 +20,6 @@ const Favoritos = () => {
     axios
       .get(`http://localhost:8000/favoritos/${userData.user_id}`)
       .then((res) => {
-        console.log("Propostas favoritas recebidas:", res.data);
-
         const vistos = new Set();
         const unicos = res.data.filter((p) => {
           if (!vistos.has(p.id_proposta)) {
@@ -50,17 +49,19 @@ const Favoritos = () => {
     }
   };
 
+  const favoritosFiltrados = favoritos.filter((p) =>
+    p.titulo.toLowerCase().includes(pesquisa.toLowerCase())
+  );
+
   return (
     <div className="student-page">
-      <Navbar placeholder="Favoritos" />
-
+      <Navbar onSearch={(valor) => setPesquisa(valor)} />
       <SidebarEstudante activePage="favoritos" />
-
       <div className="main-content">
         <h3 className="titulo-propostas">Favoritos</h3>
         <div className="cards-container">
-          {favoritos.length > 0 ? (
-            favoritos.map((p) => (
+          {favoritosFiltrados.length > 0 ? (
+            favoritosFiltrados.map((p) => (
               <BootstrapCard
                 key={p.id_proposta}
                 id={p.id_proposta}

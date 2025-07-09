@@ -140,12 +140,14 @@
   color: white;
 }
 
-/* Conteúdo principal */
 .main-content {
   margin-left: 254px;
   margin-top: 90px;
   padding: 2rem 3rem;
   flex: 1;
+  position: relative;
+  overflow: visible;
+  z-index: 1;
 }
 
 /* Título */
