@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import SidebarEstudante from "./SidebarEstudante";
 import axios from "axios";
-import "./VerPropostaEstudante.css";
+import "./verPropostaEstudante.css";
 
 const VerPropostaEstudante = () => {
   const { id } = useParams();
