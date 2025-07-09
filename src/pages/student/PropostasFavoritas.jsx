@@ -3,7 +3,7 @@ import axios from "axios";
 import SidebarEstudante from "./SidebarEstudante";
 import { useNavigate } from "react-router-dom";
 import BootstrapCard from "../../components/card";
-import Navbar from "../../components/Navbar";
+import Navbar from "../../components/navbar";
 
 const Favoritos = () => {
   const [favoritos, setFavoritos] = useState([]);
