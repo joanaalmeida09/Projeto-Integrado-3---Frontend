@@ -13,7 +13,19 @@ const PaginaInicial = () => {
       try {
         const parsedUserData = JSON.parse(userData);
         if (parsedUserData && parsedUserData.nome_user && parsedUserData.roleid && parsedUserData.user_id) {
-          //navigate('/admin');
+          // if(role_id === 1) {
+          //   navigate("/empresa");
+          // }
+          // if(role_id === 2) {
+          //   navigate("/estudante");
+          // }
+          // if(role_id === 3) {
+          //   navigate("/gestor");
+          // }
+          // if(role_id === 4) {
+          //   navigate("/admin");
+          // }
+          
           return;
         }
       } catch (error) {

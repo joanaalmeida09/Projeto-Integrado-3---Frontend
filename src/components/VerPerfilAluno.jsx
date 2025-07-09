@@ -14,6 +14,7 @@ const PerfilAluno = ({ id, edit }) => {
   const [contacto, setContacto] = useState("");
   const [curso, setCurso] = useState("");
   const [cursos, setCursos] = useState([]);
+  const [cursoAntigo, setCursoAntigo] = useState("");
 
   useEffect(() => {
     const fetchAluno = async () => {
@@ -34,7 +35,8 @@ const PerfilAluno = ({ id, edit }) => {
           setIdade(aluno.Idade);
           setEmail(aluno.email);
           setContacto(aluno.contacto);
-          setCurso(alunoCurso?.id_curso || ""); // fallback if not found
+          setCurso(alunoCurso?.id_curso || "");
+          setCursoAntigo(alunoCurso?.id_curso || "");
         } else {
           console.warn("Aluno não encontrado.");
         }
@@ -61,42 +63,55 @@ const PerfilAluno = ({ id, edit }) => {
     fetchCursos();
   }, []);
 
-  const AdicionarAluno = async () => {
+  const EditarAluno = async () => {
     const alunoData = {
       nome_user: nomeCompleto,
-      roleid: 2,
       Idade: idade,
       email: email,
-      password_hash: "1234",
       contacto: contacto,
       curso: curso,
     };
-
+  
     try {
-      const response = await axios.post(
-        "http://localhost:8000/users",
+      const response = await axios.put(
+        "http://localhost:8000/users/" + id,
         alunoData
       );
-      const userID = response.data.user_id;
-
-      await axios.post("http://localhost:8000/aluno_curso", {
-        ID_CURSO: curso,
-        id_user: userID,
-      });
-
+      
+      // Use the id from params since we're updating an existing user
+      const userID = id; // or response.data.user_id if your API returns it
+  
+      // Only update course relationship if the course has changed
+      if (curso !== cursoAntigo) {
+        try {
+          // Delete the old course relationship
+           await axios.delete(`http://localhost:8000/aluno_curso/${userID}`);
+          
+          // Add the new course relationship
+          await axios.post("http://localhost:8000/aluno_curso", {
+            id_user: userID,
+            ID_CURSO: curso,
+          });
+        } catch (courseError) {
+          console.error("Error updating course relationship:", courseError);
+          // You might want to handle this differently depending on your requirements
+          throw new Error("Failed to update course relationship");
+        }
+      }
+  
       Swal.fire({
         icon: "success",
-        title: "Aluno Adicionado",
-        text: "O aluno foi adicionado com sucesso!",
+        title: "Aluno Editado", // Fixed title
+        text: "O aluno foi editado com sucesso!",
       });
-
+  
       navigate("/gestao-utilizadores");
     } catch (error) {
-      console.error("Erro ao adicionar aluno:", error);
+      console.error("Erro ao editar aluno:", error); // Fixed log message
       Swal.fire({
         icon: "error",
         title: "Erro",
-        text: "Não foi possível adicionar o aluno. Tente novamente.",
+        text: "Não foi possível editar o aluno. Tente novamente.", // Fixed message
       });
     }
   };
@@ -198,7 +213,7 @@ const PerfilAluno = ({ id, edit }) => {
 
           <div className="botoes-form">
             <button onClick={handleVoltar}>Voltar</button>
-            {edit && <button onClick={AdicionarAluno}>Editar Aluno</button>}
+            {edit && <button onClick={EditarAluno}>Editar Aluno</button>}
           </div>
         </div>
       </div>

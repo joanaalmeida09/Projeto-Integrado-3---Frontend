@@ -28,7 +28,12 @@ import PaginaEstudante from './pages/student/PaginaEstudante';
 import PaginaCompany from './pages/company/PaginaCompany';
 import PaginaManager from './pages/manager/PaginaManager';
 import VerPropostaEstudante from './pages/student/verPropostaEstudante';
+<<<<<<< Updated upstream
 import PropostasFavoritas from './pages/student/PropostasFavoritas';
+=======
+import EditarPerfil from './pages/admin/EditarPerfil';
+
+>>>>>>> Stashed changes
 
 const App = () => {
   return (
@@ -75,6 +80,7 @@ const MainRouter = () => {
 
         {/* Ver Perfil com ID */}
         <Route path="/verPerfil/:id" element={<VisualizarPerfil />} />
+        <Route path="/editarPerfil/:id" element={<EditarPerfil />} />
 
         {/* Ver Proposta com ID */}
         <Route path="/proposta/:id" element={<VerProposta />} />
