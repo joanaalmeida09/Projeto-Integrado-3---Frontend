@@ -30,6 +30,7 @@ import PaginaManager from './pages/manager/PaginaManager';
 import VerPropostaEstudante from './pages/student/verPropostaEstudante';
 import PropostasFavoritas from './pages/student/PropostasFavoritas';
 import EditarPerfil from './pages/admin/EditarPerfil';
+import VerPerfilEstudante from './pages/student/VerPerfilEstudante';
 
 const App = () => {
   return (
@@ -86,6 +87,9 @@ const MainRouter = () => {
         <Route path="/gestor" element={<PaginaManager />} />
         <Route path="/proposta-estudante/:id" element={<VerPropostaEstudante />} />
         <Route path="/favoritos" element={<PropostasFavoritas />} /> 
+
+        
+        <Route path='/verPerfilEstudante' element={<VerPerfilEstudante/>}/>
 
 
       </Routes>
