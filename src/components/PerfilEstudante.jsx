@@ -5,10 +5,10 @@ import "./PerfilAluno.css";
 import axios from 'axios';
 import Swal from 'sweetalert2';
 
-const PerfilAluno = () => {
+const PerfilAluno = ({ id }) => {
   const navigate = useNavigate();
 
-  // State for form fields
+  // States
   const [nomeCompleto, setNomeCompleto] = useState("");
   const [idade, setIdade] = useState("");
   const [email, setEmail] = useState("");
@@ -16,6 +16,51 @@ const PerfilAluno = () => {
   const [curso, setCurso] = useState("");
   const [cursos, setCursos] = useState([]);
 
+  // Buscar dados do estudante
+  useEffect(() => {
+    const fetchEstudante = async () => {
+      try {
+        if (!id) return;
+        console.log("ID do estudante:", id);
+        const response = await axios.get(`http://localhost:8000/users/${id}`);
+        const estudanteData = response.data;
+
+        setNomeCompleto(estudanteData.nome_user || "");
+        setIdade(estudanteData.Idade || "");
+        setEmail(estudanteData.email || "");
+        setContacto(estudanteData.contacto || "");
+      } catch (error) {
+        console.error("Erro ao buscar estudante:", error);
+        Swal.fire({
+          icon: 'error',
+          title: 'Erro',
+          text: 'Não foi possível carregar os dados do estudante.',
+        });
+      }
+    };
+    fetchEstudante();
+  }, [id]);
+
+  const handleRemoverPerfil = async (userId) => {
+    try {
+      const response = await axios.post(`http://localhost:8000/remocao_estudante/${userId}`);
+      if (response.status === 200) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Sucesso',
+          text: 'Foi efetuado o pedido de remoção do perfil.',
+        });
+        navigate('/');
+      }
+    } catch (error) {
+      console.error("Erro ao remover perfil:", error);
+      Swal.fire({
+        icon: 'error',
+        title: 'Erro',
+        text: 'Não foi possível efetuar o pedido de remoção do perfil.',
+      });
+    }
+  };
 
   useEffect(() => {
     const fetchCursos = async () => {
@@ -24,135 +69,117 @@ const PerfilAluno = () => {
         setCursos(response.data);
       } catch (error) {
         console.error("Erro ao buscar cursos:", error);
+        Swal.fire({
+          icon: 'error',
+          title: 'Erro',
+          text: 'Não foi possível carregar os cursos.',
+        });
       }
     };
     fetchCursos();
-  }
-  , []);
+  }, []);
 
-  const AdicionarAluno = async () => {
-    const alunoData = {
-      nome_user: nomeCompleto,
-      roleid: 2, // Assuming 2 is the role ID for students
-      Idade: idade,
-      email: email,
-      password_hash: "1234",
-      contacto: contacto,
-      curso: curso
+  useEffect(() => {
+    const fetchCurso = async () => {
+      try {
+        if (!id) return;
+        const response = await axios.get(`http://localhost:8000/aluno_curso`);
+        let numberID = parseInt(id, 10);
+        const alunoCurso = response.data.find(ac => ac.user_id === numberID);
+        console.log("Curso do aluno:", alunoCurso);
+        if (alunoCurso) {
+          setCurso(alunoCurso.id_curso);
+        } else {
+          setCurso("");
+        }
+      } catch (error) {
+        console.error("Erro ao buscar curso do aluno:", error);
+        Swal.fire({
+          icon: 'error',
+          title: 'Erro',
+          text: 'Não foi possível carregar o curso do aluno.',
+        });
+      }
     };
-  
-    try {
-      const response = await axios.post('http://localhost:8000/users', alunoData);
-      const userID = response.data.user_id;
-  
-      // ✅ Fixed the URL (removed stray closing brace)
-      await axios.post('http://localhost:8000/aluno_curso', {
-        ID_CURSO: curso,
-        id_user: userID
-      });
-  
-      Swal.fire({
-        icon: 'success',
-        title: 'Aluno Adicionado',
-        text: 'O aluno foi adicionado com sucesso!',
-      });
-  
-      navigate("/gestao-utilizadores");
-  
-    } catch (error) {
-      console.error("Erro ao adicionar aluno:", error);
-      Swal.fire({
-        icon: 'error',
-        title: 'Erro',
-        text: 'Não foi possível adicionar o aluno. Tente novamente.',
-      });
-    }
-  };
-  
+    fetchCurso();
+  }, [id]);
 
-  const handleVoltar = () => {
-    navigate("/gestao-utilizadores");
+
+  // Function to get course name by ID
+  const getCursoNome = (cursoId) => {
+    const cursoEncontrado = cursos.find(c => c.id_curso === cursoId);
+    return cursoEncontrado ? cursoEncontrado.nome_curso : "";
   };
 
   return (
     <div className="perfil-container">
       <div className="perfil-wrapper">
         <div className="perfil-lado-esquerdo">
-          <button className="voltar-button" onClick={handleVoltar}>
+          <button 
+            className="voltar-button" 
+            onClick={() => navigate(-1)}
+          >
             <FiArrowLeft />
           </button>
+          
           <img
-            src="/default-avatar.png" // substitui por teu path real se necessário
-            alt="Profile Picture"
+            src="/default-avatar.png"
+            alt="Foto de Perfil"
             className="foto-perfil"
           />
           <h2 className="nome" id="nome">{nomeCompleto}</h2>
           <p className="funcao">Estudante</p>
+          
+          <div className="menu-buttons">
+            <button className="menu-btn active">
+              <span className="menu-icon">👤</span>
+              Informação Pessoal
+            </button>
+            <button className="menu-btn">
+              <span className="menu-icon">✏️</span>
+              Editar Perfil
+            </button>
+            <button className="menu-btn" onClick={() => {handleRemoverPerfil(id)}}>
+              <span className="menu-icon">🗑️</span>
+              Remover Perfil
+            </button>
+          </div>
         </div>
 
         <div className="perfil-lado-direito">
           <h2>Informação Pessoal</h2>
-          <div className="form-linha">
-            <label><strong>Nome Completo</strong></label>
-            <span className="space"/>
-            <input 
-              type="text" 
-              placeholder="Escreva o nome completo..." 
-              value={nomeCompleto} 
-              onChange={(e) => setNomeCompleto(e.target.value)} 
-            />
-          </div>
-          <div className="form-linha">
-            <label><strong>Idade</strong></label>
-            <span className="space"/>
-            <input 
-              type="number" 
-              placeholder="Escreva a idade..." 
-              value={idade} 
-              onChange={(e) => setIdade(e.target.value)} 
-            />
-          </div>
-          <div className="form-linha">
-            <label><strong>Email</strong></label>
-            <span className="space"/>
-            <input 
-              type="email" 
-              placeholder="Escreva o email..." 
-              value={email} 
-              onChange={(e) => setEmail(e.target.value)} 
-            />
-          </div>
-          <div className="form-linha">
-            <label><strong>Contacto</strong></label>
-            <span className="space"/>
-            <input 
-              type="tel" 
-              placeholder="Escreva o contacto..." 
-              value={contacto} 
-              onChange={(e) => setContacto(e.target.value)} 
-            />
-          </div>
-          <div className="form-linha">
-            <label><strong>Curso</strong></label>
-            <span className="space"/>
-            <select 
-              value={curso} 
-              onChange={(e) => setCurso(e.target.value)}
-            >
-              <option value="" selected disabled>Selecione um curso</option>
-              {cursos.map((curso2) => (
-                <option key={curso2.id_curso} value={curso2.id_curso}>
-                  {curso2.nome_curso}
-                </option>
-              ))}
-            </select>
+
+          <div className="info-linha">
+            <strong>Nome Completo</strong>
+            <p>{nomeCompleto}</p>
           </div>
 
-          
-          <div className="botoes-form">
-            <button onClick={handleVoltar}>Voltar</button>
-            <button onClick={AdicionarAluno} >Adicionar Aluno</button>
+          <div className="info-linha">
+            <strong>Idade</strong>
+            <p>{idade}</p>
           </div>
+
+          <div className="info-linha">
+            <strong>Email</strong>
+            <p>{email}</p>
+          </div>
+
+          <div className="info-linha">
+            <strong>Contacto</strong>
+            <p>{contacto}</p>
+          </div>
+
+          <div className="info-linha">
+            <strong>Curso</strong>
+            <p>{getCursoNome(curso)}</p>
+          </div>
+
+          <div className="info-linha">
+            <strong>Função</strong>
+            <p>Estudante</p>
+          </div>
+
+         
         </div>
       </div>
     </div>

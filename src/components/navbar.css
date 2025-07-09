@@ -1,13 +1,93 @@
+/* Basic navbar styling */
+.admin-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  height: 60px;
+}
+
+.admin-navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.admin-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-logo {
+  height: 40px;
+  width: auto;
+}
+
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-bar input {
+  padding: 8px 12px 8px 35px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  width: 250px;
+  outline: none;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: #666;
+  z-index: 1;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.icon-button:hover {
+  background-color: #f5f5f5;
+}
+
+.notification-icon,
+.profile-icon {
+  font-size: 20px;
+  color: #333;
+}
+
+/* CRITICAL: Navbar right container */
+.admin-navbar-right {
+  position: relative;
+}
+
+/* Profile icon styling */
 .profile-icon {
   font-size: 1.6rem;
   color: #3D5278;
   cursor: pointer;
 }
 
+/* CRITICAL: Profile dropdown container */
 .profile-dropdown {
   position: relative;
+  display: inline-block;
 }
 
+/* CRITICAL: Dropdown menu positioning and visibility */
 .dropdown-menu {
   position: absolute;
   top: 50px;
@@ -18,6 +98,12 @@
   border-radius: 6px;
   padding: 10px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  min-width: 200px;
+  
+  /* Ensure visibility */
+  display: block;
+  visibility: visible;
+  opacity: 1;
 }
 
 .dropdown-item {
@@ -28,6 +114,7 @@
   color: #3D5278;
   cursor: pointer;
   font-weight: 500;
+  transition: background-color 0.2s;
 }
 
 .dropdown-item:hover {
@@ -35,6 +122,16 @@
   border-radius: 6px;
 }
 
+.dropdown-item svg {
+  font-size: 16px;
+  color: #3D5278;
+}
+
+.dropdown-item span {
+  font-size: 14px;
+}
+
+/* Toggle switch styling */
 .switch {
   margin-left: auto;
   position: relative;
@@ -80,8 +177,3 @@ input:checked + .slider {
 input:checked + .slider:before {
   transform: translateX(16px);
 }
-
-.admin-navbar-right {
-  position: relative;
-}
-

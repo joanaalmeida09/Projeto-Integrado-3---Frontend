@@ -30,6 +30,7 @@ const PaginaEstudante = () => {
 
                 const propostasValidas = resPropostas.data.filter(p => p.validada);
                 setPropostas(propostasValidas);
+                console.log("Propostas:", resPropostas.data);
                 setFavoritosIds(resFavoritos.data.map((p) => p.id_proposta));
             } catch (error) {
                 console.error("Erro ao buscar propostas ou favoritos:", error);

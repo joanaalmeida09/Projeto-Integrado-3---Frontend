@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { FiSearch, FiBell, FiUser, FiLogOut } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
-import './Navbar.css';
+import './navbar.css';
 
 const Navbar = ({ onSearch }) => {
   const navigate = useNavigate();

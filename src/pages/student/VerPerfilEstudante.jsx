@@ -8,7 +8,8 @@ import Navbar from "../../components/navbar";
 import PerfilAluno from '../../components/PerfilEstudante';
 
 const VisualizarPerfil = () => {
-    const { id } = useParams();
+    const userData = localStorage.getItem('userData');
+    const id = JSON.parse(userData).user_id;
   return (
     <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
       <Navbar/>
@@ -19,7 +20,7 @@ const VisualizarPerfil = () => {
       {/* Conteúdo principal */}
       <div className="main-content full-height">
         {/* Profile component taking full area */}
-        <PerfilAluno />
+        <PerfilAluno id={id}/>
 
       </div>
     </div>
