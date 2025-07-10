@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Navbar from "../../components/navbar";
 import SidebarCompany from "./SidebarCompany";
-import "./paginaCompany.css";
+import "./PaginaCompany.css";
 import Card from "../../components/card";
 import axios from "axios";
 import { FiEye } from "react-icons/fi";

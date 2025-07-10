@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import "./paginaCompany.css";
+import "./PaginaCompany.css";
 import Card from "../../components/card";
 import Navbar from "../../components/navbar";
 import SidebarCompany from "./SidebarCompany";
