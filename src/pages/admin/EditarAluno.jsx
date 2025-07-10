@@ -24,7 +24,7 @@ const EditarAluno = () => {
         setNome(userRes.data.nome_user || "");
         setEmail(userRes.data.email || "");
         setIdade(userRes.data.Idade || "");
-        setContacto(userRes.data.contacto || "");
+        setContacto(userRes.data.Contacto || "");
 
         const alunoCursoRes = await axios.get("http://localhost:8000/aluno_curso");
         const alunoCurso = alunoCursoRes.data.find(ac => ac.user_id === parseInt(id));
@@ -79,10 +79,10 @@ const EditarAluno = () => {
         <div className="perfil-lado-direito">
           <h2>Editar Aluno</h2>
 
-          <div className="form-linha"><label><strong>Nome</strong></label><input type="text" value={nome} onChange={e => setNome(e.target.value)} /></div>
-          <div className="form-linha"><label><strong>Email</strong></label><input type="email" value={email} onChange={e => setEmail(e.target.value)} /></div>
-          <div className="form-linha"><label><strong>Idade</strong></label><input type="number" value={idade} onChange={e => setIdade(e.target.value)} /></div>
-          <div className="form-linha"><label><strong>Contacto</strong></label><input type="tel" value={contacto} onChange={e => setContacto(e.target.value)} /></div>
+          <div className="form-linha"><label><strong>Nome</strong></label><input className="space" type="text" value={nome} onChange={e => setNome(e.target.value)} /></div>
+          <div className="form-linha"><label><strong>Email</strong></label><input className="space" type="email" value={email} onChange={e => setEmail(e.target.value)} /></div>
+          <div className="form-linha"><label><strong>Idade</strong></label><input className="space" type="number" value={idade} onChange={e => setIdade(e.target.value)} /></div>
+          <div className="form-linha"><label><strong>Contacto</strong></label><input className="space" type="tel" value={contacto} onChange={e => setContacto(e.target.value)} /></div>
           <div className="form-linha">
             <label><strong>Curso</strong></label>
             <select value={curso} onChange={e => setCurso(e.target.value)}>
@@ -102,5 +102,7 @@ const EditarAluno = () => {
     </div>
   );
 };
+
+
 
 export default EditarAluno;
