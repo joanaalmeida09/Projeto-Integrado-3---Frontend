@@ -1,0 +1,38 @@
+.sidebar-static-buttons-company {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  width: 250px;
+}
+
+.btn-company {
+  background-color: #e4e9f2;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  text-align: left;
+  font-weight: 500;
+  cursor: pointer;
+  color: #4a4a4a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.2s ease;
+}
+
+.btn-company:hover {
+  background-color: #dbe3ee;
+}
+
+.active-company {
+  background-color: #2f4a8a;
+  color: white;
+  font-weight: bold;
+}
+
+.btn-label-company {
+  flex: 1;
+}
+

@@ -2,14 +2,19 @@ import React from 'react';
 import './BootstrapCard.css';
 import { useNavigate } from 'react-router-dom';
 
-const BootstrapCard = ({ photoUrl, title, description, id = '', children }) => {
+const BootstrapCard = ({
+  photoUrl,
+  title,
+  description,
+  id = '',
+  children,
+  mostrarChildren = true
+}) => {
   const navigate = useNavigate();
 
-  if (!photoUrl) {
-    photoUrl = '/assets/img/imagem_proposta.png';
-  } else {
-    photoUrl = 'http://localhost:8000/uploads/' + photoUrl;
-  }
+  const fullPhotoUrl = photoUrl
+    ? `http://localhost:8000/uploads/${photoUrl}`
+    : '/assets/img/imagem_proposta.png';
 
   const handleClick = () => {
     const userData = JSON.parse(localStorage.getItem('userData'));
@@ -37,19 +42,23 @@ const BootstrapCard = ({ photoUrl, title, description, id = '', children }) => {
     >
       <img
         className="card-img-top"
-        src={photoUrl}
-        alt="Imagem da Proposta"
-        style={{
-          height: '180px',
-          objectFit: 'cover',
+        src={fullPhotoUrl}
+        onError={(e) => {
+          e.target.onerror = null;
+          e.target.src = '/assets/img/imagem_proposta.png';
         }}
+        alt="Imagem da Proposta"
+        style={{ height: '180px', objectFit: 'cover' }}
       />
 
       <div className="card-body flex-grow-1 d-flex flex-column justify-content-between">
         <div>
           <div className="card-title-wrapper">
             <h5 className="card-title mb-1">{title}</h5>
-            {children && <div className="star-wrapper">{children}</div>}
+            {children && mostrarChildren !== false && (
+              <div className="star-wrapper">{children}</div>
+            )}
+
           </div>
           <p className="card-text text-muted">{description}</p>
         </div>

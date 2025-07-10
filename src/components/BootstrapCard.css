@@ -53,13 +53,16 @@
   font-size: 1.2rem;
   background: none;
   border: none;
-  color: #f4c000;
+  color: #2a14ac;
   cursor: pointer;
   transition: transform 0.2s ease;
+  
 }
 
 .star-button:hover {
   transform: scale(1.2);
 }
+
+
 
 

@@ -1,0 +1,102 @@
+.company-page {
+  display: flex;
+  background-color: #f6f7f9;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.main-content {
+  flex: 1;
+  padding: 40px 60px;
+}
+
+.foto-preview {
+  width: 100%;
+  height: 220px;
+  background-color: #d9d9d9;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.foto-placeholder {
+  text-align: center;
+  color: #3d5278;
+  font-size: 16px;
+}
+
+.formulario-proposta {
+  background-color: white;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-linha {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 20px;
+}
+
+.form-linha label {
+  width: 240px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #3d5278;
+  text-align: right;
+}
+
+.form-linha input,
+.form-linha select,
+.form-linha textarea {
+  flex: 1;
+  padding: 10px 12px;
+  background-color: #f2f4f7;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-linha textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+h4 {
+  margin-top: 40px;
+  margin-bottom: 20px;
+  color: #3d5278;
+  font-size: 18px;
+  text-align: left;
+  padding-left: 260px;
+}
+
+.botoes-form {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+
+.botoes-form button {
+  background-color: #3d5278;
+  color: white;
+  padding: 12px 28px;
+  font-size: 16px;
+  border: 2px solid #3d5278;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botoes-form button:hover {
+  background-color: white;
+  color: #3d5278;
+}

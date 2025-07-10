@@ -13,9 +13,16 @@ const Navbar = ({ onSearch }) => {
 
   const handleLogoClick = () => {
     if (!userData) return;
-    if (userData.nome_role === "Administrador") navigate("/admin");
-    else if (userData.nome_role === "Aluno/Ex-Aluno") navigate("/estudante");
-    else navigate("/login");
+
+    if (userData.nome_role === "Administrador") {
+      navigate("/admin");
+    } else if (userData.nome_role === "Aluno/Ex-Aluno") {
+      navigate("/estudante");
+    } else if (userData.nome_role === "Empresa") {
+      navigate("/empresa");
+    } else {
+      navigate("/login");
+    }
   };
 
   const handleLogout = () => {
@@ -32,7 +39,6 @@ const Navbar = ({ onSearch }) => {
     setShowDropdown(prev => !prev);
   };
 
-  // Fecha o dropdown ao clicar fora
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -78,11 +84,11 @@ const Navbar = ({ onSearch }) => {
 
           {showDropdown && (
             <div className="dropdown-menu">
-              {userData.nome_role === "Aluno/Ex-Aluno" && (
-              <div className="dropdown-item" onClick={() => navigate("/verPerfilEstudante")}>
-                <FiUser />
-                <span>Informação Pessoal</span>
-              </div>
+              {userData?.nome_role === "Aluno/Ex-Aluno" && (
+                <div className="dropdown-item" onClick={() => navigate("/verPerfilEstudante")}>
+                  <FiUser />
+                  <span>Informação Pessoal</span>
+                </div>
               )}
               <div className="dropdown-item">
                 <FiBell />

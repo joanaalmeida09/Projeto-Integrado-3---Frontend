@@ -40,6 +40,10 @@ import PropostasOcultas from './pages/admin/PropostasOcultas';
 import CriarGestor from "./pages/admin/CriarGestor";
 import VerPerfilGestor from "./pages/admin/VerPerfilGestor";
 import EditarGestor from "./pages/admin/EditarGestor";
+import PropostasDesativadas from "./pages/company/PropostasDesativadas";
+import AdicionarPropostaCompany from "./pages/company/AdicionarPropostaCompany";
+
+
 
 
 const App = () => {
@@ -108,6 +112,8 @@ const MainRouter = () => {
         <Route path="/criar-gestor" element={<CriarGestor />} />
         <Route path="/verGestor/:id" element={<VerPerfilGestor />} />
         <Route path="/editarGestor/:id" element={<EditarGestor />} />
+        <Route path="/propostas-desativadas" element={<PropostasDesativadas />} />
+        <Route path="/empresa/adicionar-proposta" element={<AdicionarPropostaCompany />} />
 
 
       </Routes>
