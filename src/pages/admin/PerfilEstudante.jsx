@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FiArrowLeft } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
-import "./PerfilAluno.css";
+import "./CriarPerfilUtilizador.css";
 import axios from 'axios';
 import Swal from 'sweetalert2';
 

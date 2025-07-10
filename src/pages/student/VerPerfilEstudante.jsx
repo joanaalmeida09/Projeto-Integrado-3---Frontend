@@ -5,7 +5,7 @@ import "./verPerfilEstudante.css";
 import axios from "axios";
 import SidebarEstudante from "./SidebarEstudante";
 import Navbar from "../../components/navbar";
-import PerfilAluno from '../../components/PerfilEstudante';
+import PerfilAluno from '../admin/PerfilEstudante';
 
 const VisualizarPerfil = () => {
     const userData = localStorage.getItem('userData');

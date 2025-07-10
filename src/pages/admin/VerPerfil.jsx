@@ -2,7 +2,7 @@ import React from "react";
 import "./gestaoutilizadores.css";
 import SidebarAdmin from "../../components/SidebarAdmin";
 import Navbar from "../../components/navbar";
-import VerPerfilAluno from "../../components/PerfilAluno"; // Import fixo
+import VerPerfilAluno from "./CriarAluno"; // Import fixo
 
 const VerPerfil = () => {
   return (

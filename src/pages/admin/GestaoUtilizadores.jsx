@@ -6,9 +6,15 @@ import axios from "axios";
 import SidebarAdmin from "../../components/SidebarAdmin";
 import AlunoCard from "../../components/AlunoCard";
 import Navbar from "../../components/navbar";
+import { useLocation } from "react-router-dom";
 
 const GestaoUtilizadores = () => {
-  const [activeTab, setActiveTab] = useState("alunos");
+  const location = useLocation();
+  const [activeTab, setActiveTab] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    const tabParam = params.get("tab");
+    return tabParam === "empresas" || tabParam === "gestores" ? tabParam : "alunos";
+  });
   const [utilizadores, setUtilizadores] = useState([]);
   const [AlunosCursos, setAlunosCursos] = useState([]);
   const [cursos, setCursos] = useState([]);
@@ -54,13 +60,14 @@ const GestaoUtilizadores = () => {
 
   const handleCreateAccount = () => {
     if (activeTab === "alunos") {
-      navigate('/verAluno');
+      navigate("/criar-aluno");
     } else if (activeTab === "empresas") {
-      navigate('/verEmpresa');
+      navigate("/criar-empresa");
     } else if (activeTab === "gestores") {
-      navigate('/verGestor');
+      navigate("/verGestor"); // se ainda usares isto
     }
   };
+
 
   // Function to get course name for a user
   const getCursoNome = (userId) => {
@@ -154,8 +161,8 @@ const GestaoUtilizadores = () => {
                     curso="Empresa"
                     papel="Empresa"
                     imagem="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
-                    onEditar={() => console.log("Editar", user.user_id)}
-                    onVisualizar={() => console.log("Visualizar", user.user_id)}
+                    onEditar={() => navigate(`/editarPerfilEmpresa/${user.user_id}`)}
+                    onVisualizar={() => navigate(`/verPerfilEmpresa/${user.user_id}`)}
                   />
                 ))}
             </>

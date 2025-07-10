@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import SidebarEstudante from "./SidebarEstudante";
 import axios from "axios";
-import Navbar from "../../components/navbar"; 
+import Navbar from "../../components/navbar";
 import "./verPropostaEstudante.css";
 
 const VerPropostaEstudante = () => {
@@ -60,11 +60,11 @@ const VerPropostaEstudante = () => {
             { label: "Nome da Proposta", value: proposta.titulo },
             { label: "Descrição", value: proposta.descricao },
             { label: "Perfil do Candidato", value: proposta.perfil_candidato },
-            { label: "Tipo de Contrato", value: proposta.tipo_contrato },
-            { label: "Local de Trabalho", value: proposta.local_trabalho },
-            { label: "Prazo para Candidaturas", value: proposta.prazo_candidatura },
+            { label: "Tipo de Contrato", value: proposta.tipo_contrato_nome || "N/A" }, // Vem do JOIN
+            { label: "Local de Trabalho", value: proposta.localtrabalho },
+            { label: "Prazo para Candidaturas", value: proposta.prazo_candidatura?.slice(0, 10) },
             { label: "Competências Técnicas", value: proposta.competencias_tecnicas },
-            { label: "Competências Softskills", value: proposta.competencias_softskills },
+            // { label: "Competências Softskills", value: proposta.competencias_softskills }, // ⚠️ Remover ou criar no DB
           ].map((field, i) => (
             <div className="form-linha" key={i}>
               <label>{field.label}</label>
@@ -74,12 +74,12 @@ const VerPropostaEstudante = () => {
 
           <h5 className="mt-4">Contacto para Entrevista</h5>
           <div className="form-linha">
-            <label>Nome</label>
-            <input type="text" value={proposta.nome_contacto} readOnly />
+            <label>Contacto</label>
+            <input type="text" value={proposta.contactoentrevista} readOnly />
           </div>
           <div className="form-linha">
             <label>Email</label>
-            <input type="text" value={proposta.email_contacto} readOnly />
+            <input type="text" value={proposta.email} readOnly />
           </div>
         </div>
       </div>
