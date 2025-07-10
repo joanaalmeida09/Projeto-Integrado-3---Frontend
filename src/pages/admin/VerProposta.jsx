@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import './addproposta.css';
 import SidebarAdmin from '../../components/SidebarAdmin';
 import axios from 'axios';
-import { FiSearch, FiBell } from 'react-icons/fi';
+import Navbar from '../../components/navbar';
 
 const VerProposta = () => {
   const { id } = useParams();
@@ -60,33 +60,23 @@ const VerProposta = () => {
   }, []);
 
   return (
-    <div className="admin-page">
-      <nav className="admin-navbar">
-        <div className="admin-navbar-left">
-          <img src="/assets/img/logo.png" alt="FinderJob Logo" className="admin-logo" />
-          <div className="search-bar">
-            <FiSearch className="search-icon" />
-            <input type="text" placeholder="Procura algo..." disabled />
-          </div>
-        </div>
-        <div className="admin-navbar-right">
-          <button className="icon-button">
-            <FiBell className="notification-icon" />
-          </button>
-          <img
-            src="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
-            alt="Utilizador"
-            className="avatar-img"
-          />
-        </div>
-      </nav>
+    <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
+      <Navbar />
 
       <SidebarAdmin activePage="" />
 
       <div className="main-content no-padding">
-        <div className="foto-preview" style={{ backgroundColor: fotoPreview ? "transparent" : "#b3b3b3" }}>
+        <div
+          className="foto-preview"
+          style={{ backgroundColor: fotoPreview ? "transparent" : "#b3b3b3" }}
+        >
           {fotoPreview ? (
-            <img src={fotoPreview} alt="Pré-visualização" className="w-100 h-100" style={{ objectFit: 'cover' }} />
+            <img
+              src={fotoPreview}
+              alt="Pré-visualização"
+              className="w-100 h-100"
+              style={{ objectFit: 'cover' }}
+            />
           ) : (
             <div className="foto-placeholder">
               <i className="bi bi-image"></i>
@@ -107,7 +97,7 @@ const VerProposta = () => {
           </div>
 
           <div className="form-linha">
-            <label>Perdil do Candidato</label>
+            <label>Departamento</label>
             <input disabled type="text" value={nomeDepartamento} />
           </div>
 

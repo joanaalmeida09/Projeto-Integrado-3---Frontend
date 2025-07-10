@@ -1,19 +1,18 @@
 import React, { useEffect, useState } from "react";
 import "./PaginaAdministrador.css";
 import {
-  FiSearch,
-  FiBell,
   FiEyeOff,
-  FiPlus,
-  FiEdit
+  FiPlus
 } from "react-icons/fi";
 import BootstrapCard from "../../components/card";
 import SidebarAdmin from "../../components/SidebarAdmin";
+import Navbar from "../../components/navbar"; // ✅ usa o componente Navbar
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 const PaginaAdministrador = () => {
   const [proposta, setProposta] = useState([]);
+  const [searchTerm, setSearchTerm] = useState(""); // ⬅️ caso queiras pesquisa no futuro
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -35,32 +34,16 @@ const PaginaAdministrador = () => {
     fetchPropostas();
   }, []);
 
+  // 🔍 caso atives a pesquisa futuramente
+  const propostasFiltradas = proposta.filter((p) =>
+    p.titulo?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    p.descricao?.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
     <div className="admin-page">
-      {/* Navbar */}
-      <nav className="admin-navbar">
-        <div className="admin-navbar-left">
-          <img
-            src="/assets/img/logo.png"
-            alt="FinderJob Logo"
-            className="admin-logo"
-          />
-          <div className="search-bar">
-            <FiSearch className="search-icon" />
-            <input type="text" placeholder="Procura algo..." disabled />
-          </div>
-        </div>
-        <div className="admin-navbar-right">
-          <button className="icon-button">
-            <FiBell className="notification-icon" />
-          </button>
-          <img
-            src="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
-            alt="Utilizador"
-            className="avatar-img"
-          />
-        </div>
-      </nav>
+      {/* Usa a navbar como componente */}
+      <Navbar onSearch={setSearchTerm} />
 
       {/* Sidebar */}
       <SidebarAdmin activePage="admin" />
@@ -88,7 +71,7 @@ const PaginaAdministrador = () => {
 
         {/* Cards */}
         <div className="cards-container">
-          {proposta.map((p, index) => (
+          {propostasFiltradas.map((p) => (
             <BootstrapCard
               key={p.id_proposta}
               id={p.id_proposta}
@@ -104,5 +87,3 @@ const PaginaAdministrador = () => {
 };
 
 export default PaginaAdministrador;
-
-

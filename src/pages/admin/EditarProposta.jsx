@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate } from 'react-router-dom';
 import "./addproposta.css";
 import SidebarAdmin from "../../components/SidebarAdmin";
+import Navbar from "../../components/navbar"; // ✅ IMPORTADA
 import axios from 'axios';
-import { FiSearch, FiBell } from "react-icons/fi";
 
 const EditarProposta = () => {
   const { id } = useParams();
@@ -24,6 +24,7 @@ const EditarProposta = () => {
   const [tiposContrato, settiposContrato] = useState([]);
   const [departamentos, setDepartamentos] = useState([]);
   const [departamentoSelecionado, setDepartamentoSelecionado] = useState("");
+  const [searchTerm, setSearchTerm] = useState(""); // ✅ Para manter compatibilidade
 
   const fileinputref = useRef(null);
 
@@ -117,23 +118,14 @@ const EditarProposta = () => {
 
   return (
     <div className="admin-page">
-      <nav className="admin-navbar">
-        <div className="admin-navbar-left">
-          <img src="/assets/img/logo.png" alt="Logo" className="admin-logo" />
-          <div className="search-bar">
-            <FiSearch className="search-icon" />
-            <input type="text" placeholder="Procura algo..." disabled />
-          </div>
-        </div>
-        <div className="admin-navbar-right">
-          <button className="icon-button"><FiBell className="notification-icon" /></button>
-          <img src="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg" alt="Avatar" className="avatar-img" />
-        </div>
-      </nav>
+      {/* ✅ Navbar reutilizável */}
+      <Navbar onSearch={setSearchTerm} />
 
+      {/* Sidebar */}
       <SidebarAdmin activePage="editar-proposta" />
 
       <div className="main-content no-padding">
+        {/* Foto */}
         <div
           className="foto-preview"
           onClick={() => document.getElementById('input-foto').click()}
@@ -157,6 +149,7 @@ const EditarProposta = () => {
           )}
         </div>
 
+        {/* Formulário */}
         <div className="formulario-proposta">
           <div className="form-linha"><label>Nome da Proposta</label><input type="text" value={nomeproposta} onChange={e => setnomeproposta(e.target.value)} /></div>
           <div className="form-linha"><label>Descrição</label><textarea value={descricao} onChange={e => setdescricao(e.target.value)} /></div>

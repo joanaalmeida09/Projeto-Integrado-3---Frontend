@@ -21,9 +21,7 @@ import GestaoEmpresas from './pages/admin/GestaoEmpresas';
 import GestaoGestores from './pages/admin/GestaoGestores';
 import PedidosRemocao from './pages/admin/PedidosRemocao';
 import EditarProposta from './pages/admin/EditarProposta';
-import VerPerfilAluno from './pages/admin/VerPerfil';
-import VisualizarPerfil from './pages/admin/VisualizarPerfil';
-import VerProposta from './pages/admin/VerProposta'; 
+import VerProposta from './pages/admin/VerProposta';
 import PaginaEstudante from './pages/student/PaginaEstudante';
 import PaginaCompany from './pages/company/PaginaCompany';
 import PaginaManager from './pages/manager/PaginaManager';
@@ -31,6 +29,10 @@ import VerPropostaEstudante from './pages/student/verPropostaEstudante';
 import PropostasFavoritas from './pages/student/PropostasFavoritas';
 import EditarPerfil from './pages/admin/EditarPerfil';
 import VerPerfilEstudante from './pages/student/VerPerfilEstudante';
+import VerPerfilEmpresa from "./pages/admin/VerPerfilEmpresa";
+import CriarEmpresa from "./pages/admin/CriarEmpresa";
+import CriarAluno from "./pages/admin/CriarAluno";
+import VerPerfilAluno from './pages/admin/VerPerfilAluno';
 
 const App = () => {
   return (
@@ -73,10 +75,8 @@ const MainRouter = () => {
         <Route path="/editarProposta/:id" element={<EditarProposta />} />
 
         {/* Ver Perfil do Aluno */}
-        <Route path="/verAluno" element={<VerPerfilAluno />} />
-
+        <Route path="/verPerfil/:id" element={<VerPerfilAluno />} />
         {/* Ver Perfil com ID */}
-        <Route path="/verPerfil/:id" element={<VisualizarPerfil />} />
         <Route path="/editarPerfil/:id" element={<EditarPerfil />} />
 
         {/* Ver Proposta com ID */}
@@ -86,12 +86,14 @@ const MainRouter = () => {
         <Route path="/empresa" element={<PaginaCompany />} />
         <Route path="/gestor" element={<PaginaManager />} />
         <Route path="/proposta-estudante/:id" element={<VerPropostaEstudante />} />
-        <Route path="/favoritos" element={<PropostasFavoritas />} /> 
-
-        
-        <Route path='/verPerfilEstudante' element={<VerPerfilEstudante/>}/>
+        <Route path="/favoritos" element={<PropostasFavoritas />} />
 
 
+        <Route path='/verPerfilEstudante' element={<VerPerfilEstudante />} />
+        <Route path="/verPerfilEmpresa/:id" element={<VerPerfilEmpresa />} />
+        {/*<Route path="/editarPerfilEmpresa/:id" element={<EditarPerfilEmpresa />} />*/}
+        <Route path="/criar-aluno" element={<CriarAluno />} />
+        <Route path="/criar-empresa" element={<CriarEmpresa />} />
       </Routes>
 
       {/* Modal de Login apenas sobre /login */}

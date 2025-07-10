@@ -6,13 +6,20 @@ import axios from "axios";
 import SidebarAdmin from "../../components/SidebarAdmin";
 import AlunoCard from "../../components/AlunoCard";
 import Navbar from "../../components/navbar";
+import { useLocation } from "react-router-dom";
 
 const GestaoUtilizadores = () => {
-  const [activeTab, setActiveTab] = useState("alunos");
+  const location = useLocation();
+  const [activeTab, setActiveTab] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    const tabParam = params.get("tab");
+    return tabParam === "empresas" || tabParam === "gestores" ? tabParam : "alunos";
+  });
   const [utilizadores, setUtilizadores] = useState([]);
   const [AlunosCursos, setAlunosCursos] = useState([]);
   const [cursos, setCursos] = useState([]);
   const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     const fetchCursos = async () => {
@@ -53,13 +60,14 @@ const GestaoUtilizadores = () => {
 
   const handleCreateAccount = () => {
     if (activeTab === "alunos") {
-      navigate('/verAluno');
+      navigate("/criar-aluno");
     } else if (activeTab === "empresas") {
-      navigate('/verEmpresa');
+      navigate("/criar-empresa");
     } else if (activeTab === "gestores") {
-      navigate('/verGestor');
+      navigate("/verGestor"); // se ainda usares isto
     }
   };
+
 
   // Function to get course name for a user
   const getCursoNome = (userId) => {
@@ -73,7 +81,7 @@ const GestaoUtilizadores = () => {
 
   return (
     <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
-      <Navbar/>
+      <Navbar onSearch={setSearchTerm} />
 
       {/* Sidebar */}
       <SidebarAdmin activePage="gestao-utilizadores" />
@@ -91,9 +99,8 @@ const GestaoUtilizadores = () => {
             ].map((tab) => (
               <div
                 key={tab.id}
-                className={`tab-utilizadores-item ${
-                  activeTab === tab.id ? "active" : ""
-                }`}
+                className={`tab-utilizadores-item ${activeTab === tab.id ? "active" : ""
+                  }`}
                 onClick={() => setActiveTab(tab.id)}
               >
                 {tab.label}
@@ -102,9 +109,8 @@ const GestaoUtilizadores = () => {
             <div
               className="tab-utilizadores-indicator"
               style={{
-                left: `${
-                  ["alunos", "empresas", "gestores"].indexOf(activeTab) * 160
-                }px`,
+                left: `${["alunos", "empresas", "gestores"].indexOf(activeTab) * 160
+                  }px`,
               }}
             />
           </div>
@@ -124,6 +130,9 @@ const GestaoUtilizadores = () => {
             <>
               {utilizadores
                 .filter(user => user.roleid === 2)
+                .filter(user =>
+                  user.nome_user.toLowerCase().includes(searchTerm.toLowerCase())
+                )
                 .map(user => (
                   <AlunoCard
                     key={user.user_id}
@@ -142,6 +151,9 @@ const GestaoUtilizadores = () => {
             <>
               {utilizadores
                 .filter(user => user.roleid === 1)
+                .filter(user =>
+                  user.nome_user.toLowerCase().includes(searchTerm.toLowerCase())
+                )
                 .map(user => (
                   <AlunoCard
                     key={user.user_id}
@@ -149,8 +161,8 @@ const GestaoUtilizadores = () => {
                     curso="Empresa"
                     papel="Empresa"
                     imagem="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
-                    onEditar={() => console.log("Editar", user.user_id)}
-                    onVisualizar={() => console.log("Visualizar", user.user_id)}
+                    onEditar={() => navigate(`/editarPerfilEmpresa/${user.user_id}`)}
+                    onVisualizar={() => navigate(`/verPerfilEmpresa/${user.user_id}`)}
                   />
                 ))}
             </>
@@ -160,6 +172,9 @@ const GestaoUtilizadores = () => {
             <>
               {utilizadores
                 .filter(user => user.roleid === 3)
+                .filter(user =>
+                  user.nome_user.toLowerCase().includes(searchTerm.toLowerCase())
+                )
                 .map(user => (
                   <AlunoCard
                     key={user.user_id}
