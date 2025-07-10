@@ -64,7 +64,7 @@ const GestaoUtilizadores = () => {
     } else if (activeTab === "empresas") {
       navigate("/criar-empresa");
     } else if (activeTab === "gestores") {
-      navigate("/verGestor"); // se ainda usares isto
+      navigate("/criar-gestor");
     }
   };
 
@@ -182,8 +182,8 @@ const GestaoUtilizadores = () => {
                     curso="Departamento"
                     papel="Gestor de Departamento"
                     imagem="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
-                    onEditar={() => console.log("Editar", user.user_id)}
-                    onVisualizar={() => console.log("Visualizar", user.user_id)}
+                    onEditar={() => navigate(`/editarGestor/${user.user_id}`)}
+                    onVisualizar={() => navigate(`/verGestor/${user.user_id}`)}
                   />
                 ))}
             </>

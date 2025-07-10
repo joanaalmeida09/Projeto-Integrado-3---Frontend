@@ -59,7 +59,7 @@ const VerPerfilEmpresa = () => {
 
             <div className="info-linha">
               <strong>Contacto:</strong>
-              <p>{empresa.contacto || "N/A"}</p>
+              <p>{empresa.Contacto || "N/A"}</p>
             </div>
 
             <div className="info-linha">
