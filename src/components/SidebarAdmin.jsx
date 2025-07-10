@@ -1,29 +1,46 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 
 const SidebarAdmin = () => {
-  const [mostrarOcultas, setMostrarOcultas] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Função para obter página ativa com base no pathname
+  const isOnPropostasOcultas = location.pathname.startsWith("/propostas-ocultas");
+  const isOnGestaoPropostas = location.pathname === "/admin";
+
+  const [mostrarOcultas, setMostrarOcultas] = useState(
+    isOnPropostasOcultas
+  );
+
+  useEffect(() => {
+    if (isOnPropostasOcultas) {
+      setMostrarOcultas(true);
+    }
+  }, [location.pathname]);
+
+  const handleGestaoClick = () => {
+    navigate("/admin");
+    setMostrarOcultas((prev) => !isOnGestaoPropostas || !prev);
+  };
+
   const getActivePage = () => {
-  if (
-    location.pathname.startsWith("/gestao-utilizadores") ||
-    location.pathname.startsWith("/verPerfil") ||
-    location.pathname.startsWith("/editarPerfil") ||
-    location.pathname.startsWith("/verAluno") ||
-    location.pathname.startsWith("/verEmpresa") ||
-    location.pathname.startsWith("/verGestor")
-  ) return "gestao-utilizadores";
+    if (
+      location.pathname.startsWith("/gestao-utilizadores") ||
+      location.pathname.startsWith("/verPerfil") ||
+      location.pathname.startsWith("/editarPerfil") ||
+      location.pathname.startsWith("/verAluno") ||
+      location.pathname.startsWith("/verEmpresa") ||
+      location.pathname.startsWith("/verGestor")
+    ) return "gestao-utilizadores";
 
-  if (location.pathname.startsWith("/gestao-empresas")) return "gestao-empresas";
-  if (location.pathname.startsWith("/gestao-gestores")) return "gestao-gestores";
-  if (location.pathname.startsWith("/pedidos-remocao")) return "pedidos-remocao";
+    if (location.pathname.startsWith("/gestao-empresas")) return "gestao-empresas";
+    if (location.pathname.startsWith("/gestao-gestores")) return "gestao-gestores";
+    if (location.pathname.startsWith("/pedidos-remocao")) return "pedidos-remocao";
+    if (isOnPropostasOcultas) return "propostas-ocultas";
 
-  return "gestao-propostas";
-};
+    return "gestao-propostas";
+  };
 
   const activePage = getActivePage();
 
@@ -31,23 +48,31 @@ const SidebarAdmin = () => {
 
   return (
     <div className="sidebar-static-buttons">
-      {/* Gestão de Propostas (com toggle) */}
-      <div className={`btn ${isActive("gestao-propostas") ? "active" : ""}`}>
+      {/* Gestão de Propostas com submenu */}
+      <div className={`btn ${isActive("gestao-propostas") || isActive("propostas-ocultas") ? "active" : ""}`}>
         <div
           className="btn-label"
-          onClick={() => navigate("/admin")}
+          onClick={handleGestaoClick}
           style={{ flex: 1, cursor: "pointer" }}
         >
           Gestão de Propostas
         </div>
-        <div onClick={() => setMostrarOcultas(!mostrarOcultas)} style={{ cursor: "pointer" }}>
+        <div
+          onClick={() => setMostrarOcultas(!mostrarOcultas)}
+          style={{ cursor: "pointer" }}
+        >
           {mostrarOcultas ? <FiChevronUp /> : <FiChevronDown />}
         </div>
       </div>
 
-      {/* Propostas Ocultas */}
+      {/* Submenu: Propostas Ocultas */}
       {mostrarOcultas && (
-        <button className="propostas-ocultas-btn">Propostas Ocultas</button>
+        <button
+          className={`btn ${isActive("propostas-ocultas") ? "active" : ""}`}
+          onClick={() => navigate("/propostas-ocultas")}
+        >
+          Propostas Ocultas
+        </button>
       )}
 
       {/* Gestão de Utilizadores */}

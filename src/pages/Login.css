@@ -91,3 +91,29 @@ select option {
   color: #3D5278;
   font-weight: 500;
 }
+
+/* Botão estilizado para voltar */
+/* Botão bonito e coerente com o tema do site */
+.btn-voltar-custom {
+  background-color: #3D5278;
+  color: white;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: #3D5278
+}
+
+.btn-voltar-custom i {
+  font-size: 1.1rem;
+  vertical-align: middle;
+  color: white;
+}
+
+.btn-voltar-custom:hover {
+  background-color: #3D5278;
+  transform: translateY(-2px);
+  color: white !important; 
+}

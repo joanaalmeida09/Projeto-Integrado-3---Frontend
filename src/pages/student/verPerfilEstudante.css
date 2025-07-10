@@ -1,104 +1,78 @@
-/* Título da página */
-.titulo-utilizadores {
-    color: #3D5278;
-    font-weight: 600;
-    font-size: 1.5rem;
-    margin: 0;
-    padding-left: 30px;
-    margin-top: 50px; /* distancia da navbar */
-  }
-  
-  /* Container de tabs e botão */
-  .header-utilizadores {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-top: 10px;
-    flex-wrap: wrap;
-    padding: 0 30px;
-  }
-  
-  /* Tabs container */
-  .tabs-utilizadores-container {
-    display: flex;
-    position: relative;
-    flex-grow: 1;
-    max-width: 600px;
-    margin-top: 20px;
-  }
-  
-  /* Cada item da tab */
-  .tab-utilizadores-item {
-    padding: 10px 20px;
-    color: #90A3BF;
-    font-weight: 500;
-    cursor: pointer;
-    transition: color 0.3s;
-  }
-  
-  .tab-utilizadores-item.active {
-    color: #344767;
-    font-weight: 600;
-  }
-  
-  /* Indicador com animação */
-  .tab-utilizadores-indicator {
-    position: absolute;
-    bottom: 0;
-    height: 2px;
-    width: 160px;
-    background-color: #90A3BF;
-    transition: left 0.3s ease;
-  }
-  
-  /* Botão "Criar Conta Aluno" */
-  .btn-criar-conta-utilizador {
-    background-color: transparent;
-    border: none;
-    color: #90A3BF;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    margin-top: 20px;
-    transition: opacity 0.3s;
-  }
-  
-  .btn-criar-conta-utilizador svg {
-    margin-right: 5px;
-  }
-  
-  .btn-criar-conta-utilizador:hover {
-    opacity: 0.7;
-  }
-  
-  /* Área do conteúdo que muda por tab */
-  .conteudo-utilizadores {
-    padding: 30px;
-    background-color: #F6F7F9;
-    min-height: 400px;
-  }
-  
-  /* Additional CSS to add to your gestaoutilizadores.css file */
-  
-  .main-content.full-height {
-    margin-left: 280px; /* Adjust based on your sidebar width */
-    margin-top: 80px; /* Adjust based on your navbar height */
-    padding: 0;
-    height: calc(100vh - 80px);
-    width: calc(100% - 280px);
-    background-color: #ffffff;
-    overflow: hidden;
-  }
-  
-  /* Remove any existing padding/margin from admin-page when showing profile */
-  .admin-page {
-    margin: 0;
-    padding: 0;
-  }
-  
-  /* Ensure the profile container takes full available space */
-  .perfil-container {
-    margin-left: 0 !important;
-    margin-top: 0 !important;
-  }
+/* Página base */
+.company-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Conteúdo principal sem padding */
+.main-content.no-padding {
+  margin-left: 280px; /* largura da sidebar */
+  margin-top: 80px; /* altura da navbar */
+  padding: 0;
+  background-color: #ffffff;
+  height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+
+/* Imagem de topo */
+.foto-preview {
+  width: 100%;
+  height: 250px;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid #ccc;
+  position: relative;
+}
+
+.foto-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #999;
+}
+
+.foto-placeholder i {
+  font-size: 2rem;
+  display: block;
+}
+
+/* Formulário */
+.formulario-proposta {
+  padding: 30px;
+  background-color: #F6F7F9;
+}
+
+.form-linha {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.form-linha label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #3D5278;
+}
+
+.form-linha input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  font-size: 14px;
+}
+
+.form-linha input[readonly] {
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+/* Título extra */
+.formulario-proposta h5 {
+  margin-top: 40px;
+  font-size: 1.2rem;
+  color: #3D5278;
+}

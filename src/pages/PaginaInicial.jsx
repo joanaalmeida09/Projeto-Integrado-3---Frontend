@@ -7,47 +7,31 @@ const PaginaInicial = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Check if userData exists in localStorage
     const userData = localStorage.getItem('userData');
     if (userData) {
       try {
         const parsedUserData = JSON.parse(userData);
         if (parsedUserData && parsedUserData.nome_user && parsedUserData.roleid && parsedUserData.user_id) {
-          // if(role_id === 1) {
-          //   navigate("/empresa");
-          // }
-          // if(role_id === 2) {
-          //   navigate("/estudante");
-          // }
-          // if(role_id === 3) {
-          //   navigate("/gestor");
-          // }
-          // if(role_id === 4) {
-          //   navigate("/admin");
-          // }
-          
-          return;
+          // Utilizador válido, não redireciona
         }
       } catch (error) {
-        console.error('Error parsing userData from localStorage:', error);
+        console.error('Erro ao ler dados do utilizador:', error);
       }
     }
+  }, []);
 
+  useEffect(() => {
     const checkScrollTop = () => {
-      if (window.scrollY > 100) {
-        setShowScroll(true);
-      } else {
-        setShowScroll(false);
-      }
+      setShowScroll(window.scrollY > 100);
     };
 
     window.addEventListener('scroll', checkScrollTop);
     return () => window.removeEventListener('scroll', checkScrollTop);
-  }, [navigate]);
+  }, []);
 
   return (
     <div id="top" className="home-container">
-      {/* Navbar fixa corretamente */}
+      {/* Navbar */}
       <div className="navbar-wrapper">
         <div className="container-fluid d-flex justify-content-between align-items-center py-3 px-5">
           <div className="d-flex align-items-center">
@@ -63,14 +47,13 @@ const PaginaInicial = () => {
         </div>
       </div>
 
-      {/* Slider / Banner */}
+      {/* Carrossel de imagens */}
       <div
         id="mainCarousel"
         className="carousel slide banner-carousel"
         data-bs-ride="carousel"
         data-bs-interval="5000"
       >
-        {/* Indicadores (bolinhas) */}
         <div className="carousel-indicators">
           <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1"></button>
           <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
@@ -79,25 +62,13 @@ const PaginaInicial = () => {
 
         <div className="carousel-inner banner-container">
           <div className="carousel-item active">
-            <img
-              src="https://i0.wp.com/gazetarural.com/wp-content/uploads/2024/07/ipviseu.jpg?resize=1536%2C1024&ssl=1"
-              className="d-block w-100"
-              alt="Slide 1"
-            />
+            <img src="" className="d-block w-100" alt="Slide 1" />
           </div>
           <div className="carousel-item">
-            <img
-              src="https://apoiodi.estgv.ipv.pt/apoiodi/upload/fotografias/albuns/DiasAbertos2016/DSC_0470.JPG"
-              className="d-block w-100"
-              alt="Slide 2"
-            />
+            <img src="" className="d-block w-100" alt="Slide 2" />
           </div>
           <div className="carousel-item">
-            <img
-              src="https://z-m-scontent-lis1-1.xx.fbcdn.net/v/t39.30808-6/505590883_9918865018201454_4177498918714889469_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=8imlG8ua9psQ7kNvwEowAp6&_nc_oc=AdlZ-9nhr-KUi-RRJGGGefZrq9Cg6uVyGdLWkqo9HvC8d68Qn65QF0zA5NRPn0ukwc8&_nc_ad=z-m&_nc_cid=1272&_nc_zt=23&_nc_ht=z-m-scontent-lis1-1.xx&_nc_gid=xfzuu8ALGKJum5MN2QMYdw&oh=00_AfNFuNb5r21LMRF9Korw8QDBwMHbwtBgwlqqlU3Sv8d7jA&oe=6869C2C0"
-              className="d-block w-100"
-              alt="Slide 3"
-            />
+            <img src="" className="d-block w-100" alt="Slide 3" />
           </div>
         </div>
       </div>
@@ -161,9 +132,7 @@ const PaginaInicial = () => {
             <img src="/assets/img/logopv.png" alt="Politécnico de Viseu" style={{ height: '65px' }} />
           </div>
           <div className="footer-text text-start text-white">
-            <p className="mb-2">
-              Plataforma de gestão de propostas de emprego da Estgv.
-            </p>
+            <p className="mb-2">Plataforma de gestão de propostas de emprego da Estgv.</p>
             <p className="mb-2 fst-italic">
               Esta plataforma facilita a ligação entre estudantes e empresas, ajudando na procura de estágios e oportunidades de emprego.
             </p>
@@ -172,7 +141,7 @@ const PaginaInicial = () => {
         </div>
       </footer>
 
-      {/* Botão para voltar ao topo (visível só ao fazer scroll) */}
+      {/* Botão scroll-to-top */}
       {showScroll && (
         <a href="#top" className="scroll-to-top" aria-label="Voltar ao topo">
           <i className="bi bi-arrow-up-short"></i>

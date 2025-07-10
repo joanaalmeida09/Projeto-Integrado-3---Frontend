@@ -1,0 +1,58 @@
+/* PropostasOcultas.css */
+
+.pagina-ocultas-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f6f7f9;
+}
+
+.conteudo-ocultas {
+  flex: 1;
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.titulo-ocultas-e-topo {
+  margin-bottom: 20px;
+}
+
+.titulo-ocultas {
+  font-size: 24px;
+  font-weight: 600;
+  color: #334878;
+  margin: 0;
+}
+
+.texto-sem-propostas {
+  color: #a2abc3;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.grid-ocultas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card-oculta-wrapper {
+  position: relative;
+}
+
+.btn-mostrar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #334878;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-mostrar:hover {
+  background-color: #2b3c65;
+}

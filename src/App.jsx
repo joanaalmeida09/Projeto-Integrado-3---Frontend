@@ -35,6 +35,8 @@ import CriarAluno from "./pages/admin/CriarAluno";
 import VerPerfilAluno from './pages/admin/VerPerfilAluno';
 import EditarEmpresa from "./pages/admin/EditarEmpresa";
 import EditarAluno from "./pages/admin/EditarAluno";
+import VerPropostaCompany from "./pages/company/VerPropostaCompany";
+import PropostasOcultas from './pages/admin/PropostasOcultas';
 
 const App = () => {
   return (
@@ -98,6 +100,8 @@ const MainRouter = () => {
         <Route path="/criar-empresa" element={<CriarEmpresa />} />
         <Route path="/editarPerfilEmpresa/:id" element={<EditarEmpresa />} />
         <Route path="/editarPerfilAluno/:id" element={<EditarAluno />} />
+        <Route path="/ver-proposta-company/:id" element={<VerPropostaCompany />} />
+        <Route path="/propostas-ocultas" element={<PropostasOcultas />} />
       </Routes>
 
       {/* Modal de Login apenas sobre /login */}

@@ -28,7 +28,7 @@ const BootstrapCard = ({ photoUrl, title, description, id = '', children }) => {
     <div
       className="card shadow-sm border-0 d-flex flex-column justify-content-between"
       style={{
-        width: '20rem',
+        width: '19rem',
         borderRadius: '12px',
         overflow: 'hidden',
         minHeight: '100%',

@@ -22,7 +22,9 @@ const Login = () => {
     fetchRoles();
   }, []);
 
-  async function login() {
+  async function login(e) {
+    e.preventDefault(); // Impede o refresh da página
+
     try {
       const res = await axios.post("http://localhost:8000/users/login", {
         email: user.trim(),
@@ -39,7 +41,8 @@ const Login = () => {
         }
 
         const roleInfo = roles.find((r) => r.roleid === selectedRoleId);
-        const roleName = roleInfo?.nome_role?.toLowerCase() || "";
+        const roleName = roleInfo?.nome_role?.toLowerCase().trim() || "";
+        console.log("🔍 Role recebido:", roleName);
 
         const userData = {
           user_id: res.data.user_id,
@@ -55,7 +58,7 @@ const Login = () => {
           navigate("/admin");
         } else if (roleName === "aluno/ex-aluno") {
           navigate("/estudante");
-        } else if (roleName === "empresa") {
+        } else if (roleName === "empresas") {
           navigate("/empresa");
         } else if (roleName === "gestor de departamento") {
           navigate("/gestor");
@@ -67,11 +70,9 @@ const Login = () => {
       }
     } catch (error) {
       console.error("Erro no login:", error);
-
       if (error.response) {
         alert(
-          `Erro: ${error.response.status} - ${error.response.data?.message || "Credenciais inválidas"
-          }`
+          `Erro: ${error.response.status} - ${error.response.data?.message || "Credenciais inválidas"}`
         );
       } else {
         alert("Erro inesperado ao tentar iniciar sessão.");
@@ -87,55 +88,74 @@ const Login = () => {
           Insira o seu Email e a Palavra-Passe para continuar
         </p>
 
-        {/* Dropdown de perfil */}
-        <div className="mb-3">
-          <label className="form-label">Perfil</label>
-          <select
-            className="form-select"
-            value={selectedRole}
-            onChange={(e) => setSelectedRole(e.target.value)}
-          >
-            <option value="" disabled>
-              Escolher...
-            </option>
-            {roles.map((role) => (
-              <option key={role.roleid} value={role.roleid}>
-                {role.nome_role}
+        <form onSubmit={login}>
+          {/* Dropdown de perfil */}
+          <div className="mb-3">
+            <label className="form-label">Perfil</label>
+            <select
+              className="form-select"
+              value={selectedRole}
+              onChange={(e) => setSelectedRole(e.target.value)}
+              required
+            >
+              <option value="" disabled>
+                Escolher...
               </option>
-            ))}
-          </select>
-        </div>
+              {roles.map((role) => (
+                <option key={role.roleid} value={role.roleid}>
+                  {role.nome_role}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        {/* Campo de utilizador */}
-        <div className="mb-3">
-          <label className="form-label">Email</label>
-          <input
-            type="text"
-            className="form-control input-gray"
-            placeholder="Escreva o seu email..."
-            value={user}
-            onChange={(e) => setUser(e.target.value)}
-          />
-        </div>
+          {/* Campo de utilizador */}
+          <div className="mb-3">
+            <label className="form-label">Email</label>
+            <input
+              type="email"
+              className="form-control input-gray"
+              placeholder="Escreva o seu email..."
+              value={user}
+              onChange={(e) => setUser(e.target.value)}
+              required
+            />
+          </div>
 
-        {/* Campo de password */}
-        <div className="mb-3">
-          <label className="form-label">Password</label>
-          <input
-            type="password"
-            className="form-control input-gray"
-            placeholder="Escreva a sua palavra-passe..."
-            value={passwd}
-            onChange={(e) => setPasswd(e.target.value)}
-          />
-        </div>
+          {/* Campo de password */}
+          <div className="mb-3">
+            <label className="form-label">Password</label>
+            <input
+              type="password"
+              className="form-control input-gray"
+              placeholder="Escreva a sua palavra-passe..."
+              value={passwd}
+              onChange={(e) => setPasswd(e.target.value)}
+              required
+            />
+          </div>
 
-        <div className="d-flex justify-content-between align-items-center mb-3">
-          <button className="btn btn-link text-blue p-0">Repor Senha</button>
-          <button className="btn btn-primary-custom px-4" onClick={login}>
-            Entrar
+          <div className="d-flex justify-content-between align-items-center mb-3">
+            <button type="button" className="btn btn-link text-blue p-0">
+              Repor Senha
+            </button>
+            <button type="submit" className="btn btn-primary-custom px-4">
+              Entrar
+            </button>
+          </div>
+        </form>
+
+        {/* Botão voltar à página inicial */}
+        <div className="mt-4 text-center">
+          <button
+            className="btn btn-voltar-custom"
+            onClick={() => navigate("/")}
+          >
+            <i className="bi bi-arrow-left me-2"></i>
+            Voltar à Página Inicial
           </button>
         </div>
+
       </div>
     </div>
   );
