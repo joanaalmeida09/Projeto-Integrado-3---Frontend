@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./addproposta.css";
+import "./Proposta.css";
 import SidebarAdmin from "../../components/SidebarAdmin";
 import axios from 'axios';
 import { FiSearch, FiBell } from "react-icons/fi";

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate } from 'react-router-dom';
-import "./addproposta.css";
+import "./Proposta.css";
 import SidebarAdmin from "../../components/SidebarAdmin";
-import Navbar from "../../components/navbar"; // ✅ IMPORTADA
+import Navbar from "../../components/navbar"; 
 import axios from 'axios';
 
 const EditarProposta = () => {
@@ -24,7 +24,7 @@ const EditarProposta = () => {
   const [tiposContrato, settiposContrato] = useState([]);
   const [departamentos, setDepartamentos] = useState([]);
   const [departamentoSelecionado, setDepartamentoSelecionado] = useState("");
-  const [searchTerm, setSearchTerm] = useState(""); // ✅ Para manter compatibilidade
+  const [searchTerm, setSearchTerm] = useState(""); 
 
   const fileinputref = useRef(null);
 

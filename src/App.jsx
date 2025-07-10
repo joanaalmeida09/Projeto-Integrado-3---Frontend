@@ -80,7 +80,7 @@ const MainRouter = () => {
         <Route path="/pedidos-remocao" element={<PedidosRemocao />} />
 
         {/* Editar Proposta */}
-        <Route path="/editarProposta/:id" element={<EditarProposta />} />
+        <Route path="/editar-proposta/:id" element={<EditarProposta />} />
 
         {/* Ver Perfil do Aluno */}
         <Route path="/verPerfil/:id" element={<VerPerfilAluno />} />
