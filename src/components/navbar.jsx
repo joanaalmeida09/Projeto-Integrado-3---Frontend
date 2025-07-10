@@ -78,10 +78,12 @@ const Navbar = ({ onSearch }) => {
 
           {showDropdown && (
             <div className="dropdown-menu">
+              {userData.nome_role === "Aluno/Ex-Aluno" && (
               <div className="dropdown-item" onClick={() => navigate("/verPerfilEstudante")}>
                 <FiUser />
                 <span>Informação Pessoal</span>
               </div>
+              )}
               <div className="dropdown-item">
                 <FiBell />
                 <span>Notificações</span>
