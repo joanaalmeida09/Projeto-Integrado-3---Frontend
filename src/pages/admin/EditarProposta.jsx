@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate } from 'react-router-dom';
 import "./Proposta.css";
 import SidebarAdmin from "../../components/SidebarAdmin";
-import Navbar from "../../components/navbar"; 
+import Navbar from "../../components/navbar";
 import axios from 'axios';
 
 const EditarProposta = () => {
@@ -12,81 +12,54 @@ const EditarProposta = () => {
   const [fotoPreview, setFotoPreview] = useState(null);
   const [nomeproposta, setnomeproposta] = useState("");
   const [descricao, setdescricao] = useState("");
-  const [perfilcandidato, setperfilcandidato] = useState("");
   const [tipocontrato, settipocontrato] = useState("");
   const [localtrabalho, setlocaltrabalho] = useState("");
   const [prazocandidaturas, setprazocandidaturas] = useState("");
   const [competenciastecnicas, setcompetenciastecnicas] = useState("");
-  const [Softskills, setSoftskills] = useState([]);
-  const [Softskillsescolhida, setSoftskillsescolhida] = useState("");
-  const [nomeentrevista, setnomentrevista] = useState("");
+  const [softskills, setSoftskills] = useState([]);
+  const [softskillSelecionada, setSoftskillSelecionada] = useState("");
+  const [nomeentrevista, setnomeentrevista] = useState("");
   const [email, setemail] = useState("");
   const [tiposContrato, settiposContrato] = useState([]);
   const [departamentos, setDepartamentos] = useState([]);
   const [departamentoSelecionado, setDepartamentoSelecionado] = useState("");
-  const [searchTerm, setSearchTerm] = useState(""); 
 
-  const fileinputref = useRef(null);
-
-  useEffect(() => {
-    const fetchProposta = async () => {
-      try {
-        const res = await axios.get(`http://localhost:8000/propostas/${id}`);
-        const data = res.data;
-
-        setnomeproposta(data.titulo);
-        setdescricao(data.descricao);
-        setperfilcandidato(data.perfil_candidato);
-        settipocontrato(data.id_tipocontrato);
-        setlocaltrabalho(data.localtrabalho);
-        setprazocandidaturas(data.prazo_candidatura);
-        setcompetenciastecnicas(data.competencias_tecnicas);
-        setnomentrevista(data.contactoentrevista);
-        setemail(data.email);
-        setDepartamentoSelecionado(data.id_departamento);
-        setSoftskillsescolhida(data.id_softskill || '');
-        setFotoPreview(data.photo_path ? `http://localhost:8000/uploads/${data.photo_path}` : null);
-      } catch (error) {
-        console.error("Erro ao buscar proposta:", error);
-        alert("Erro ao carregar dados da proposta.");
-      }
-    };
-
-    fetchProposta();
-  }, [id]);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     axios.get("http://localhost:8000/tipo_contrato").then(res => settiposContrato(res.data));
     axios.get("http://localhost:8000/competencias_soft_skills").then(res => setSoftskills(res.data));
     axios.get("http://localhost:8000/departamentos").then(res => setDepartamentos(res.data));
-  }, []);
 
-  const handleFotoChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => setFotoPreview(reader.result);
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const handleVoltar = () => {
-    navigate(-1);
-  };
+    axios.get(`http://localhost:8000/propostas/${id}`).then(res => {
+      const data = res.data;
+      setnomeproposta(data.titulo);
+      setdescricao(data.descricao);
+      settipocontrato(data.id_tipocontrato);
+      setlocaltrabalho(data.localtrabalho);
+      setprazocandidaturas(data.prazo_candidatura);
+      setcompetenciastecnicas(data.competencias_tecnicas);
+      setnomeentrevista(data.contactoentrevista);
+      setemail(data.email);
+      setDepartamentoSelecionado(data.id_departamento);
+      setSoftskillSelecionada(data.id_softskill || '');
+      setFotoPreview(data.photo_path ? `http://localhost:8000/uploads/${data.photo_path}` : null);
+    }).catch(() => {
+      alert("Erro ao carregar dados da proposta.");
+    });
+  }, [id]);
 
   const handleAtualizar = async () => {
     try {
-      const file = fileinputref.current?.files?.[0];
+      const file = fileInputRef.current?.files?.[0];
       let filename = null;
 
       if (file) {
         const formData = new FormData();
         formData.append("image", file);
-
         const uploadRes = await axios.post("http://localhost:8000/upload/upload", formData, {
           headers: { "Content-Type": "multipart/form-data" }
         });
-
         filename = uploadRes.data?.file?.filename;
       }
 
@@ -100,12 +73,12 @@ const EditarProposta = () => {
         descricao,
         contactoentrevista: nomeentrevista,
         validada: true,
-        photo_path: filename,
-        perfil_candidato,
+        photo_path: filename || undefined,
         prazo_candidatura: prazocandidaturas,
-        competencias_tecnicas,
+        competencias_tecnicas: competenciastecnicas,
         email,
-        id_departamento: departamentoSelecionado
+        id_departamento: departamentoSelecionado,
+        id_softskill: softskillSelecionada
       });
 
       alert("Proposta atualizada com sucesso!");
@@ -118,25 +91,28 @@ const EditarProposta = () => {
 
   return (
     <div className="admin-page">
-      {/* ✅ Navbar reutilizável */}
-      <Navbar onSearch={setSearchTerm} />
-
-      {/* Sidebar */}
+      <Navbar />
       <SidebarAdmin activePage="editar-proposta" />
 
       <div className="main-content no-padding">
-        {/* Foto */}
         <div
           className="foto-preview"
           onClick={() => document.getElementById('input-foto').click()}
           style={{ backgroundColor: fotoPreview ? "transparent" : "#b3b3b3" }}
         >
           <input
-            ref={fileinputref}
+            ref={fileInputRef}
             id="input-foto"
             type="file"
             accept="image/*"
-            onChange={handleFotoChange}
+            onChange={e => {
+              const file = e.target.files[0];
+              if (file) {
+                const reader = new FileReader();
+                reader.onload = () => setFotoPreview(reader.result);
+                reader.readAsDataURL(file);
+              }
+            }}
             style={{ display: 'none' }}
           />
           {fotoPreview ? (
@@ -149,20 +125,16 @@ const EditarProposta = () => {
           )}
         </div>
 
-        {/* Formulário */}
         <div className="formulario-proposta">
           <div className="form-linha"><label>Nome da Proposta</label><input type="text" value={nomeproposta} onChange={e => setnomeproposta(e.target.value)} /></div>
           <div className="form-linha"><label>Descrição</label><textarea value={descricao} onChange={e => setdescricao(e.target.value)} /></div>
-          <div className="form-linha"><label>Perfil do Candidato</label><input type="text" value={perfilcandidato} onChange={e => setperfilcandidato(e.target.value)} /></div>
 
           <div className="form-linha">
             <label>Departamento</label>
             <select value={departamentoSelecionado} onChange={e => setDepartamentoSelecionado(e.target.value)}>
               <option value="">Selecione um departamento</option>
               {departamentos.map(dep => (
-                <option key={dep.id_departamento} value={dep.id_departamento}>
-                  {dep.nome}
-                </option>
+                <option key={dep.id_departamento} value={dep.id_departamento}>{dep.nome_departamento}</option>
               ))}
             </select>
           </div>
@@ -183,9 +155,9 @@ const EditarProposta = () => {
 
           <div className="form-linha">
             <label>Competências Softskills</label>
-            <select value={Softskillsescolhida} onChange={e => setSoftskillsescolhida(e.target.value)}>
+            <select value={softskillSelecionada} onChange={e => setSoftskillSelecionada(e.target.value)}>
               <option value="">Selecione uma opção</option>
-              {Softskills.map(skill => (
+              {softskills.map(skill => (
                 <option key={skill.id_competencia_skill} value={skill.id_competencia_skill}>
                   {skill.nome_competencia_skill}
                 </option>
@@ -198,7 +170,7 @@ const EditarProposta = () => {
           <div className="form-linha"><label>Email</label><input type="email" value={email} onChange={e => setemail(e.target.value)} /></div>
 
           <div className="botoes-form">
-            <button onClick={handleVoltar}>Voltar</button>
+            <button onClick={() => navigate(-1)}>Voltar</button>
             <button onClick={handleAtualizar}>Atualizar Proposta</button>
           </div>
         </div>
