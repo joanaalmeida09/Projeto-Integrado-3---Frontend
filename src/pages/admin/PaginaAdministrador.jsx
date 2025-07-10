@@ -1,58 +1,80 @@
 import React, { useEffect, useState } from "react";
 import "./PaginaAdministrador.css";
-import {
-  FiEyeOff,
-  FiPlus
-} from "react-icons/fi";
-import BootstrapCard from "../../components/card";
+import { FiEyeOff, FiPlus } from "react-icons/fi";
 import SidebarAdmin from "../../components/SidebarAdmin";
-import Navbar from "../../components/navbar"; // ✅ usa o componente Navbar
+import Navbar from "../../components/navbar";
+import BootstrapCard from "../../components/card";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 const PaginaAdministrador = () => {
-  const [proposta, setProposta] = useState([]);
-  const [searchTerm, setSearchTerm] = useState(""); // ⬅️ caso queiras pesquisa no futuro
+  const [propostas, setPropostas] = useState([]);
+  const [propostasOcultas, setPropostasOcultas] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [modoOcultar, setModoOcultar] = useState(false);
   const navigate = useNavigate();
+  const userData = JSON.parse(localStorage.getItem("userData"));
+  const adminId = userData?.user_id;
 
   useEffect(() => {
-    const userData = JSON.parse(localStorage.getItem("userData"));
     if (!userData?.nome_role || userData.nome_role !== "Administrador") {
       navigate("/login");
     }
   }, []);
 
   useEffect(() => {
-    const fetchPropostas = async () => {
+    if (!adminId) return;
+
+    const fetchData = async () => {
       try {
-        const res = await axios.get("http://localhost:8000/propostas");
-        setProposta(res.data);
+        const [resPropostas, resOcultas] = await Promise.all([
+          axios.get("http://localhost:8000/propostas"),
+          axios.get(`http://localhost:8000/propostas-ocultas/admin/${adminId}`)
+        ]);
+
+        setPropostas(resPropostas.data);
+        setPropostasOcultas(resOcultas.data.map(p => p.id_proposta));
       } catch (error) {
-        console.error("Erro ao buscar propostas:", error);
+        console.error("Erro ao buscar dados:", error);
       }
     };
-    fetchPropostas();
-  }, []);
 
-  // 🔍 caso atives a pesquisa futuramente
-  const propostasFiltradas = proposta.filter((p) =>
-    p.titulo?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    p.descricao?.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+    fetchData();
+  }, [adminId]);
+
+  const handleOcultar = async (id) => {
+    try {
+      await axios.post("http://localhost:8000/propostas-ocultas", {
+        id_proposta: id,
+        id_admin: adminId,
+      });
+
+      setPropostasOcultas((prev) => [...prev, id]);
+    } catch (error) {
+      console.error("Erro ao ocultar proposta:", error);
+    }
+  };
+
+  const propostasFiltradas = propostas
+    .filter((p) => !propostasOcultas.includes(p.id_proposta))
+    .filter(
+      (p) =>
+        p.titulo?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        p.descricao?.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
   return (
     <div className="admin-page">
-      {/* Usa a navbar como componente */}
       <Navbar onSearch={setSearchTerm} />
-
-      {/* Sidebar */}
       <SidebarAdmin activePage="admin" />
 
-      {/* Botões topo direito */}
       <div className="action-buttons">
-        <button className="action-btn">
-          <FiEyeOff />
-          Ocultar Proposta
+        <button
+          className="action-btn"
+          onClick={() => setModoOcultar((prev) => !prev)}
+        >
+          <FiEyeOff color={modoOcultar ? "red" : "#3D5278"} />
+          Ocultar Propostas
         </button>
         <button
           className="action-btn"
@@ -63,22 +85,36 @@ const PaginaAdministrador = () => {
         </button>
       </div>
 
-      {/* Conteúdo principal */}
       <div className="main-content">
         <div className="topo-propostas">
           <h3 className="titulo-propostas">Gestão de Propostas</h3>
         </div>
 
-        {/* Cards */}
         <div className="cards-container">
           {propostasFiltradas.map((p) => (
             <BootstrapCard
               key={p.id_proposta}
               id={p.id_proposta}
-              photoUrl={p.photo_path}
               title={p.titulo}
               description={p.descricao}
-            />
+              photoUrl={p.photo_path}
+            >
+              {modoOcultar && (
+                <button
+                  onClick={() => handleOcultar(p.id_proposta)}
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    color: "red",
+                    fontSize: "1.1rem",
+                    cursor: "pointer",
+                  }}
+                  title="Ocultar Proposta"
+                >
+                  <FiEyeOff />
+                </button>
+              )}
+            </BootstrapCard>
           ))}
         </div>
       </div>

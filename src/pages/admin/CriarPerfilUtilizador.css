@@ -1,3 +1,4 @@
+/* Container principal */
 .perfil-container {
   display: flex;
   justify-content: center;
@@ -8,6 +9,7 @@
   box-sizing: border-box;
 }
 
+/* Wrapper com os dois lados */
 .perfil-wrapper {
   max-width: 1200px;
   width: 100%;
@@ -15,7 +17,7 @@
   gap: 40px;
 }
 
-/* Cartão à esquerda */
+/* Lado esquerdo (cartão do perfil) */
 .perfil-lado-esquerdo {
   width: 320px;
   text-align: center;
@@ -39,9 +41,6 @@
   padding: 8px;
   border-radius: 6px;
   transition: background-color 0.2s, transform 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   color: #1d3e81;
 }
 
@@ -71,44 +70,7 @@
   font-size: clamp(13px, 1.3vw, 16px);
 }
 
-.menu-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  margin-top: 20px;
-}
-
-.menu-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  background: transparent;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: 500;
-  color: #2c3e50;
-  text-align: left;
-}
-
-.menu-btn:hover {
-  background: #f8f9fa;
-}
-
-.menu-btn.active {
-  background: #3D5278;
-  color: white;
-}
-
-.menu-icon {
-  width: 18px;
-  height: 18px;
-}
-
-/* Informações pessoais */
+/* Lado direito (formulário) */
 .perfil-lado-direito {
   flex: 1;
   padding-top: 10px;
@@ -125,22 +87,75 @@
   margin-bottom: 30px;
 }
 
-.info-linha {
-  margin-bottom: 18px;
+.form-linha {
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
 }
 
-.info-linha strong {
-  font-size: clamp(14px, 1.5vw, 16px);
+.form-linha label {
+  font-size: 16px;
   color: #1d3e81;
-  display: block;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  font-weight: 600;
 }
 
-.info-linha p {
-  font-size: clamp(14px, 1.4vw, 16px);
-  color: #555;
-  margin: 0;
-  padding-left: 5px;
+.form-linha input {
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  max-width: 700px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.botoes-form {
+  display: flex;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.botoes-form button {
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.botoes-form button:first-child {
+  background-color: #ccc;
+  color: #333;
+}
+
+.botoes-form button:last-child {
+  background-color: #1d3e81;
+  color: white;
+}
+
+.botoes-form button:hover {
+  opacity: 0.9;
+}
+
+/* Estiliza o input com erro (borda vermelha e fundo claro) */
+.erro {
+  border: 1px solid red !important;
+  background-color: #fff0f0;
+}
+
+/* Mensagem de erro abaixo do input */
+.erro-msg {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* Espaço vertical entre inputs (se usado em <span class="space" />) */
+.space {
+  margin: 20px 0;
 }
 
 /* Responsive */
@@ -158,32 +173,18 @@
     width: 100%;
   }
 
-  .perfil-lado-direito {
-    padding-left: 0;
-  }
-
   .perfil-foto {
     width: 100px;
     height: 100px;
   }
+
+  .perfil-lado-direito {
+    padding: 0;
+  }
+
+  .form-linha input {
+    width: 100%;
+  }
 }
 
-.space {
-  margin-top: 35px;
-  margin-bottom: 35px;
-}
 
-input {
-  width: 700px;
-}
-
-.icon {
-  width: 20px;
-  height: 20px;
-  margin-right: 10px;
-}
-
-.space{
-  margin-top: 20px;
-  margin-bottom: 20px;
-}

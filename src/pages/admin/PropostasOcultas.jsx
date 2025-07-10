@@ -1,54 +1,88 @@
-import React, { useState, useEffect } from 'react';
-import './PropostasOcultas.css';
-import Sidebar from '../../components/SidebarAdmin';
-import Navbar from '../../components/navbar';
-import "./PropostasOcultas.css";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import SidebarAdmin from "../../components/SidebarAdmin";
+import { useNavigate } from "react-router-dom";
+import BootstrapCard from "../../components/card";
+import Navbar from "../../components/navbar";
+import { FiEye } from "react-icons/fi";
 
 const PropostasOcultas = () => {
   const [propostasOcultas, setPropostasOcultas] = useState([]);
+  const [pesquisa, setPesquisa] = useState("");
+  const navigate = useNavigate();
+  const userData = JSON.parse(localStorage.getItem("userData"));
+  const adminId = userData?.user_id;
 
   useEffect(() => {
-    const ocultas = JSON.parse(localStorage.getItem('propostasOcultas')) || [];
-    setPropostasOcultas(ocultas);
-  }, []);
+    if (!userData || userData.nome_role !== "Administrador") {
+      navigate("/login");
+      return;
+    }
 
-  const mostrarProposta = (id) => {
-    const atualizadas = propostasOcultas.filter((p) => p.id !== id);
-    localStorage.setItem('propostasOcultas', JSON.stringify(atualizadas));
-    setPropostasOcultas(atualizadas);
+    const fetchOcultas = async () => {
+      try {
+        const res = await axios.get(`http://localhost:8000/propostas-ocultas/admin/${adminId}`);
+        const idsOcultos = res.data.map((p) => p.id_proposta);
+
+        const todasPropostas = await axios.get("http://localhost:8000/propostas");
+        const propostasFiltradas = todasPropostas.data.filter((p) =>
+          idsOcultos.includes(p.id_proposta)
+        );
+
+        setPropostasOcultas(propostasFiltradas);
+      } catch (err) {
+        console.error("Erro ao buscar propostas ocultas:", err);
+      }
+    };
+
+    fetchOcultas();
+  }, [navigate, adminId]);
+
+  const mostrarProposta = async (id) => {
+    try {
+      await axios.delete(`http://localhost:8000/propostas-ocultas/${id}`);
+      setPropostasOcultas((prev) => prev.filter((p) => p.id_proposta !== id));
+    } catch (error) {
+      console.error("Erro ao mostrar proposta:", error);
+    }
   };
 
+  const propostasFiltradas = propostasOcultas.filter((p) =>
+    p.titulo?.toLowerCase().includes(pesquisa.toLowerCase())
+  );
+
   return (
-    <div className="pagina-ocultas-container">
-      <Sidebar />
-      <div className="conteudo-ocultas">
-        <Navbar />
-        <div className="titulo-ocultas-e-topo">
-          <h2 className="titulo-ocultas">Propostas Ocultas</h2>
-        </div>
-        {propostasOcultas.length === 0 ? (
-          <p className="texto-sem-propostas">Não há propostas ocultas.</p>
-        ) : (
-          <div className="grid-ocultas">
-            {propostasOcultas.map((proposta) => (
-              <div key={proposta.id} className="card-oculta-wrapper">
-                <BootstrapCard
-                  id={proposta.id}
-                  title={proposta.title}
-                  description={proposta.description}
-                  photoUrl={proposta.photoUrl}
+    <div className="student-page">
+      <Navbar onSearch={(valor) => setPesquisa(valor)} />
+      <SidebarAdmin activePage="propostas-ocultas" />
+      <div className="main-content">
+        <h3 className="titulo-propostas">Propostas Ocultas</h3>
+        <div className="cards-container">
+          {propostasFiltradas.length > 0 ? (
+            propostasFiltradas.map((p) => (
+              <BootstrapCard
+                key={p.id_proposta}
+                id={p.id_proposta}
+                title={p.titulo}
+                description={p.descricao}
+                photoUrl={p.photo_path}
+              >
+                <button
+                  className="btn-mostrar"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    mostrarProposta(p.id_proposta);
+                  }}
+                  title="Mostrar Proposta"
                 >
-                  <button
-                    className="btn-mostrar"
-                    onClick={() => mostrarProposta(proposta.id)}
-                  >
-                    <i className="bi bi-eye"></i>
-                  </button>
-                </BootstrapCard>
-              </div>
-            ))}
-          </div>
-        )}
+                  <FiEye size={20} />
+                </button>
+              </BootstrapCard>
+            ))
+          ) : (
+            <p className="texto-sem-propostas">Não há propostas ocultas.</p>
+          )}
+        </div>
       </div>
     </div>
   );

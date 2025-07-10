@@ -37,6 +37,10 @@ import EditarEmpresa from "./pages/admin/EditarEmpresa";
 import EditarAluno from "./pages/admin/EditarAluno";
 import VerPropostaCompany from "./pages/company/VerPropostaCompany";
 import PropostasOcultas from './pages/admin/PropostasOcultas';
+import CriarGestor from "./pages/admin/CriarGestor";
+import VerPerfilGestor from "./pages/admin/VerPerfilGestor";
+import EditarGestor from "./pages/admin/EditarGestor";
+
 
 const App = () => {
   return (
@@ -95,13 +99,17 @@ const MainRouter = () => {
 
         <Route path='/verPerfilEstudante' element={<VerPerfilEstudante />} />
         <Route path="/verPerfilEmpresa/:id" element={<VerPerfilEmpresa />} />
-        {/*<Route path="/editarPerfilEmpresa/:id" element={<EditarPerfilEmpresa />} />*/}
         <Route path="/criar-aluno" element={<CriarAluno />} />
         <Route path="/criar-empresa" element={<CriarEmpresa />} />
         <Route path="/editarPerfilEmpresa/:id" element={<EditarEmpresa />} />
         <Route path="/editarPerfilAluno/:id" element={<EditarAluno />} />
         <Route path="/ver-proposta-company/:id" element={<VerPropostaCompany />} />
         <Route path="/propostas-ocultas" element={<PropostasOcultas />} />
+        <Route path="/criar-gestor" element={<CriarGestor />} />
+        <Route path="/verGestor/:id" element={<VerPerfilGestor />} />
+        <Route path="/editarGestor/:id" element={<EditarGestor />} />
+
+
       </Routes>
 
       {/* Modal de Login apenas sobre /login */}

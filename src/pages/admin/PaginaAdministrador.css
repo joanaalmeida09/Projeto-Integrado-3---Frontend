@@ -257,3 +257,28 @@ body {
 .action-btn:hover {
   opacity: 0.8;
 }
+
+.star-button {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 16px;
+  color: #3D5278;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 5;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.star-button:hover {
+  background-color: #3D5278;
+  color: white;
+  transform: scale(1.1);
+}
+
+
+
