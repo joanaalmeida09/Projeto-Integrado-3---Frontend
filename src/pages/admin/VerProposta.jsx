@@ -20,12 +20,15 @@ const VerProposta = () => {
   const [nomeentrevista, setnomentrevista] = useState('');
   const [email, setemail] = useState('');
   const [departamento, setDepartamento] = useState('');
+  const role = JSON.parse(localStorage.getItem('userData'))?.nome_role?.toLowerCase();
 
   useEffect(() => {
     const fetchProposta = async () => {
       try {
         const res = await axios.get(`http://localhost:8000/propostas/${id}`);
         const data = res.data;
+
+        
 
         setnomeproposta(data.titulo);
         setdescricao(data.descricao);
@@ -89,13 +92,14 @@ const VerProposta = () => {
           <div className="verproposta-linha"><strong>Email</strong><span>{email}</span></div>
         </div>
       </div>
-
+{role != 'empresas' && (
       <button
         className="editar-proposta-botao"
         onClick={() => navigate(`/editar-proposta/${id}`)}
       >
         Editar Proposta
       </button>
+      )}
     </div>
   );
 };

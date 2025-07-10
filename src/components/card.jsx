@@ -20,7 +20,7 @@ const BootstrapCard = ({
     const userData = JSON.parse(localStorage.getItem('userData'));
     const role = userData?.nome_role?.toLowerCase();
 
-    if (role === 'administrador') {
+    if (role === 'administrador' || role === 'empresas') {
       navigate(`/proposta/${id}`);
     } else if (role === 'aluno/ex-aluno') {
       navigate(`/proposta-estudante/${id}`);
