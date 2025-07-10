@@ -1,0 +1,230 @@
+/* Container da proposta */
+.verproposta-detalhes {
+  background-color: white;
+  padding: 2.5rem 3rem;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  margin: 2rem auto;
+  max-width: 950px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+/* Título principal */
+.verproposta-titulo {
+  color: #3d5278;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+/* Subtítulo da secção */
+.verproposta-subtitulo {
+  color: #3d5278;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+/* Linha de informação */
+.verproposta-linha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* Label */
+.verproposta-linha strong {
+  color: #3d5278;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Valor da informação */
+.verproposta-linha span {
+  font-size: 1rem;
+  color: #1a1a1a;
+  background-color: #f4f6f9;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  line-height: 1.4;
+}
+
+/* Imagem de preview */
+.foto-preview {
+  width: 100%;
+  max-height: 300px;
+  background-color: #b3b3b3;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  object-fit: cover;
+}
+
+.foto-preview img {
+  max-height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Placeholder da imagem */
+.foto-placeholder {
+  color: #1a3365;
+  text-align: center;
+  font-size: 15px;
+}
+
+.foto-placeholder i {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Botão flutuante de editar */
+.editar-proposta-botao {
+  position: fixed;
+  bottom: 30px;
+  right: 40px;
+  background-color: #3d5278;
+  color: white;
+  padding: 0.7rem 1.6rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.editar-proposta-botao:hover {
+  background-color: #2e3f5c;
+  transform: scale(1.03);
+}
+
+/* Container do formulário */
+.formulario-proposta {
+  background-color: white;
+  padding: 2.5rem 3rem;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  margin: 2rem auto;
+  max-width: 950px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+/* Título de secção (ex: contacto) */
+.formulario-proposta h4 {
+  color: #3d5278;
+  font-size: 1.2rem;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+/* Linha do formulário */
+.form-linha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-linha label {
+  font-weight: 600;
+  color: #3d5278;
+  font-size: 0.95rem;
+}
+
+.form-linha input,
+.form-linha textarea,
+.form-linha select {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  background-color: #f4f6f9;
+  border: 1px solid #d0d7e2;
+  border-radius: 8px;
+  color: #1a1a1a;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+.form-linha input:focus,
+.form-linha textarea:focus,
+.form-linha select:focus {
+  border-color: #3d5278;
+}
+
+/* Textarea */
+.form-linha textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Foto */
+.foto-preview {
+  width: 100%;
+  max-height: 300px;
+  background-color: #b3b3b3;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  margin: 0 auto 2rem auto;
+  object-fit: cover;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.foto-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto-placeholder {
+  color: #1a3365;
+  text-align: center;
+  font-size: 15px;
+}
+
+.foto-placeholder i {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Botões do formulário */
+.botoes-form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.botoes-form button {
+  background-color: #3d5278;
+  color: white;
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.botoes-form button:hover {
+  background-color: #2e3f5c;
+}
+

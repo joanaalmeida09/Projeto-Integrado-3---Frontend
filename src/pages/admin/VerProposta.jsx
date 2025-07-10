@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import './addproposta.css';
+import { useParams, useNavigate } from 'react-router-dom';
+import './Proposta.css';
 import SidebarAdmin from '../../components/SidebarAdmin';
-import axios from 'axios';
 import Navbar from '../../components/navbar';
+import axios from 'axios';
 
 const VerProposta = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [fotoPreview, setFotoPreview] = useState(null);
   const [nomeproposta, setnomeproposta] = useState('');
@@ -15,12 +16,10 @@ const VerProposta = () => {
   const [localtrabalho, setlocaltrabalho] = useState('');
   const [prazocandidaturas, setprazocandidaturas] = useState('');
   const [competenciastecnicas, setcompetenciastecnicas] = useState('');
-  const [Softskills, setSoftskills] = useState([]);
-  const [Softskillsescolhida, setSoftskillsescolhida] = useState('');
+  const [softskill, setSoftskill] = useState('');
   const [nomeentrevista, setnomentrevista] = useState('');
   const [email, setemail] = useState('');
-  const [tiposContrato, settiposContrato] = useState([]);
-  const [nomeDepartamento, setNomeDepartamento] = useState('');
+  const [departamento, setDepartamento] = useState('');
 
   useEffect(() => {
     const fetchProposta = async () => {
@@ -30,14 +29,14 @@ const VerProposta = () => {
 
         setnomeproposta(data.titulo);
         setdescricao(data.descricao);
-        settipocontrato(data.id_tipocontrato);
+        settipocontrato(data.tipo_contrato); // já vem como string
         setlocaltrabalho(data.localtrabalho);
         setprazocandidaturas(data.prazo_candidatura);
         setcompetenciastecnicas(data.competencias_tecnicas);
+        setSoftskill(data.nome_softskill || '');
         setnomentrevista(data.contactoentrevista);
         setemail(data.email);
-        setNomeDepartamento(data.nome_departamento || '');
-        setSoftskillsescolhida(data.id_softskill || '');
+        setDepartamento(data.nome_departamento || '');
 
         if (data.photo_path) {
           setFotoPreview(`http://localhost:8000/uploads/${data.photo_path}`);
@@ -51,25 +50,13 @@ const VerProposta = () => {
     fetchProposta();
   }, [id]);
 
-  useEffect(() => {
-    axios.get("http://localhost:8000/tipo_contrato")
-      .then(res => settiposContrato(res.data));
-
-    axios.get("http://localhost:8000/competencias_soft_skills")
-      .then(res => setSoftskills(res.data));
-  }, []);
-
   return (
     <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
       <Navbar />
-
       <SidebarAdmin activePage="" />
 
       <div className="main-content no-padding">
-        <div
-          className="foto-preview"
-          style={{ backgroundColor: fotoPreview ? "transparent" : "#b3b3b3" }}
-        >
+        <div className="foto-preview" style={{ backgroundColor: fotoPreview ? "transparent" : "#b3b3b3" }}>
           {fotoPreview ? (
             <img
               src={fotoPreview}
@@ -85,74 +72,30 @@ const VerProposta = () => {
           )}
         </div>
 
-        <div className="formulario-proposta">
-          <div className="form-linha">
-            <label>Nome da Proposta</label>
-            <input disabled type="text" value={nomeproposta} />
-          </div>
+        <div className="verproposta-detalhes">
+          <h2 className="verproposta-titulo">Ver Proposta</h2>
 
-          <div className="form-linha">
-            <label>Descrição</label>
-            <textarea disabled value={descricao} />
-          </div>
+          <div className="verproposta-linha"><strong>Nome da Proposta</strong><span>{nomeproposta}</span></div>
+          <div className="verproposta-linha"><strong>Descrição</strong><span>{descricao}</span></div>
+          <div className="verproposta-linha"><strong>Departamento</strong><span>{departamento}</span></div>
+          <div className="verproposta-linha"><strong>Tipo de Contrato</strong><span>{tipocontrato}</span></div>
+          <div className="verproposta-linha"><strong>Local de Trabalho</strong><span>{localtrabalho}</span></div>
+          <div className="verproposta-linha"><strong>Prazo para Candidaturas</strong><span>{prazocandidaturas}</span></div>
+          <div className="verproposta-linha"><strong>Competências Técnicas</strong><span>{competenciastecnicas}</span></div>
+          <div className="verproposta-linha"><strong>Competências Softskills</strong><span>{softskill}</span></div>
 
-          <div className="form-linha">
-            <label>Departamento</label>
-            <input disabled type="text" value={nomeDepartamento} />
-          </div>
-
-          <div className="form-linha">
-            <label>Tipo de Contrato</label>
-            <select disabled value={tipocontrato}>
-              <option value="">Selecione um tipo</option>
-              {tiposContrato.map((tipo) => (
-                <option key={tipo.id_tipocontrato} value={tipo.id_tipocontrato}>
-                  {tipo.tipocontrato}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="form-linha">
-            <label>Local de Trabalho</label>
-            <input disabled type="text" value={localtrabalho} />
-          </div>
-
-          <div className="form-linha">
-            <label>Prazo para Candidaturas</label>
-            <input disabled type="date" value={prazocandidaturas} />
-          </div>
-
-          <div className="form-linha">
-            <label>Competências Técnicas</label>
-            <textarea disabled value={competenciastecnicas} />
-          </div>
-
-          <div className="form-linha">
-            <label>Competências Softskills</label>
-            <select disabled value={Softskillsescolhida}>
-              <option value="">Selecione uma opção</option>
-              {Softskills.map((s) => (
-                <option key={s.id_competencia_skill} value={s.id_competencia_skill}>
-                  {s.nome_competencia_skill}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <h4 style={{ color: "#3d5278", marginTop: "1rem" }}>Contacto para Entrevista</h4>
-
-          <div className="form-linha">
-            <label>Nome</label>
-            <input disabled type="text" value={nomeentrevista} />
-          </div>
-
-          <div className="form-linha">
-            <label>Email</label>
-            <input disabled type="email" value={email} />
-          </div>
+          <h4 className="verproposta-subtitulo">Contacto para Entrevista</h4>
+          <div className="verproposta-linha"><strong>Nome</strong><span>{nomeentrevista}</span></div>
+          <div className="verproposta-linha"><strong>Email</strong><span>{email}</span></div>
         </div>
       </div>
+
+      <button
+        className="editar-proposta-botao"
+        onClick={() => navigate(`/editar-proposta/${id}`)}
+      >
+        Editar Proposta
+      </button>
     </div>
   );
 };

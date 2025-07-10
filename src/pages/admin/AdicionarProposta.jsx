@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./addproposta.css";
+import "./Proposta.css";
 import SidebarAdmin from "../../components/SidebarAdmin";
 import axios from 'axios';
-import { FiSearch, FiBell } from "react-icons/fi";
 import Navbar from "../../components/navbar";
 
 const AdicionarProposta = () => {
@@ -43,9 +42,7 @@ const AdicionarProposta = () => {
     const file = e.target.files[0];
     if (file) {
       const reader = new FileReader();
-      reader.onload = () => {
-        setFotoPreview(reader.result);
-      };
+      reader.onload = () => setFotoPreview(reader.result);
       reader.readAsDataURL(file);
     }
   };
@@ -86,7 +83,8 @@ const AdicionarProposta = () => {
         prazo_candidatura: prazocandidaturas,
         competencias_tecnicas: competenciastecnicas,
         email,
-        id_departamento: departamento
+        id_departamento: departamento,
+        id_softskill: Softskillsescolhida // ✅ Adicionado
       });
 
       alert("Proposta criada com sucesso!");
@@ -101,7 +99,6 @@ const AdicionarProposta = () => {
   return (
     <div className="admin-page">
       <Navbar onSearch={null} />
-
       <SidebarAdmin activePage="adicionar-proposta" />
 
       <div className="main-content no-padding">
@@ -110,29 +107,32 @@ const AdicionarProposta = () => {
           onClick={() => document.getElementById('input-foto').click()}
           style={{ backgroundColor: fotoPreview ? "transparent" : "#b3b3b3" }}
         >
-          <input ref={fileinputref} id="input-foto" type="file" accept="image/*" onChange={handleFotoChange} style={{ display: 'none' }} />
+          <input
+            ref={fileinputref}
+            id="input-foto"
+            type="file"
+            accept="image/*"
+            onChange={handleFotoChange}
+            style={{ display: 'none' }}
+          />
           {!fotoPreview && (
             <div className="foto-placeholder">
               <i className="bi bi-image"></i>
               <span>Adicionar Foto</span>
             </div>
           )}
+          {fotoPreview && (
+            <img src={fotoPreview} alt="Preview" className="w-100 h-100" style={{ objectFit: "cover" }} />
+          )}
         </div>
 
         <div className="formulario-proposta">
-          <div className="form-linha">
-            <label>Nome da Proposta</label>
-            <input type="text" value={nomeproposta} onChange={(e) => setnomeproposta(e.target.value)} />
-          </div>
-
-          <div className="form-linha">
-            <label>Descrição</label>
-            <textarea value={descricao} onChange={(e) => setdescricao(e.target.value)} />
-          </div>
+          <div className="form-linha"><label>Nome da Proposta</label><input type="text" value={nomeproposta} onChange={e => setnomeproposta(e.target.value)} /></div>
+          <div className="form-linha"><label>Descrição</label><textarea value={descricao} onChange={e => setdescricao(e.target.value)} /></div>
 
           <div className="form-linha">
             <label>Perfil do Candidato</label>
-            <select value={departamento} onChange={(e) => setDepartamento(e.target.value)}>
+            <select value={departamento} onChange={e => setDepartamento(e.target.value)}>
               <option value="">Selecione um perfil</option>
               {departamentos.map(dep => (
                 <option key={dep.id_departamento} value={dep.id_departamento}>{dep.nome_departamento}</option>
@@ -142,7 +142,7 @@ const AdicionarProposta = () => {
 
           <div className="form-linha">
             <label>Tipo de Contrato</label>
-            <select value={tipocontrato} onChange={(e) => settipocontrato(e.target.value)}>
+            <select value={tipocontrato} onChange={e => settipocontrato(e.target.value)}>
               <option value="">Selecione um tipo de contrato</option>
               {tiposContrato.map(tipo => (
                 <option key={tipo.id_tipocontrato} value={tipo.id_tipocontrato}>{tipo.tipocontrato}</option>
@@ -150,24 +150,13 @@ const AdicionarProposta = () => {
             </select>
           </div>
 
-          <div className="form-linha">
-            <label>Local de Trabalho</label>
-            <input type="text" value={localtrabalho} onChange={(e) => setlocaltrabalho(e.target.value)} />
-          </div>
-
-          <div className="form-linha">
-            <label>Prazo para Candidaturas</label>
-            <input type="date" value={prazocandidaturas} onChange={(e) => setprazocandidaturas(e.target.value)} />
-          </div>
-
-          <div className="form-linha">
-            <label>Competências Técnicas</label>
-            <textarea value={competenciastecnicas} onChange={(e) => setcompetenciastecnicas(e.target.value)} />
-          </div>
+          <div className="form-linha"><label>Local de Trabalho</label><input type="text" value={localtrabalho} onChange={e => setlocaltrabalho(e.target.value)} /></div>
+          <div className="form-linha"><label>Prazo para Candidaturas</label><input type="date" value={prazocandidaturas} onChange={e => setprazocandidaturas(e.target.value)} /></div>
+          <div className="form-linha"><label>Competências Técnicas</label><textarea value={competenciastecnicas} onChange={e => setcompetenciastecnicas(e.target.value)} /></div>
 
           <div className="form-linha">
             <label>Competências Softskills</label>
-            <select value={Softskillsescolhida} onChange={(e) => setSoftskillsescolhida(e.target.value)}>
+            <select value={Softskillsescolhida} onChange={e => setSoftskillsescolhida(e.target.value)}>
               <option value="">Selecione uma opção</option>
               {Softskills.map(s => (
                 <option key={s.id_competencia_skill} value={s.id_competencia_skill}>{s.nome_competencia_skill}</option>
@@ -176,16 +165,8 @@ const AdicionarProposta = () => {
           </div>
 
           <h4 style={{ color: "#3d5278", marginTop: "1rem" }}>Contacto para Entrevista</h4>
-
-          <div className="form-linha">
-            <label>Nome</label>
-            <input type="text" value={nomeentrevista} onChange={(e) => setnomentrevista(e.target.value)} />
-          </div>
-
-          <div className="form-linha">
-            <label>Email</label>
-            <input type="email" value={email} onChange={(e) => setemail(e.target.value)} />
-          </div>
+          <div className="form-linha"><label>Nome</label><input type="text" value={nomeentrevista} onChange={e => setnomentrevista(e.target.value)} /></div>
+          <div className="form-linha"><label>Email</label><input type="email" value={email} onChange={e => setemail(e.target.value)} /></div>
 
           <div className="botoes-form">
             <button onClick={handleVoltar}>Voltar</button>
