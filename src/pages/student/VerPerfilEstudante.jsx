@@ -14,7 +14,7 @@ const VisualizarPerfil = () => {
   
   // Get user ID from localStorage
   const userData = localStorage.getItem('userData');
-  const id = JSON.parse(userData).user_id;
+  const id = userData ? JSON.parse(userData).user_id : null;
 
   // States
   const [nomeCompleto, setNomeCompleto] = useState("");
@@ -41,10 +41,15 @@ const VisualizarPerfil = () => {
   const [previewUrl, setPreviewUrl] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
 
+  // Fetch student data
   useEffect(() => {
     const fetchEstudante = async () => {
       try {
-        if (!id) return;
+        if (!id) {
+          console.error("ID do estudante não encontrado");
+          return;
+        }
+        
         console.log("ID do estudante:", id);
         const response = await axios.get(`http://localhost:8000/users/${id}`);
         const estudanteData = response.data;
@@ -53,8 +58,9 @@ const VisualizarPerfil = () => {
         setIdade(estudanteData.Idade || "");
         setEmail(estudanteData.email || "");
         setContacto(estudanteData.Contacto || "");
-        console.log("Dados do estudante:", estudanteData);
         setProfilePic(estudanteData.profile_pic || "");
+        
+        console.log("Dados do estudante:", estudanteData);
         
         // Set edit data
         setEditData({
@@ -73,9 +79,62 @@ const VisualizarPerfil = () => {
         });
       }
     };
+    
     fetchEstudante();
   }, [id]);
 
+  // Fetch courses
+  useEffect(() => {
+    const fetchCursos = async () => {
+      try {
+        const response = await axios.get("http://localhost:8000/cursos");
+        setCursos(response.data);
+      } catch (error) {
+        console.error("Erro ao buscar cursos:", error);
+        Swal.fire({
+          icon: "error",
+          title: "Erro",
+          text: "Não foi possível carregar os cursos.",
+        });
+      }
+    };
+    
+    fetchCursos();
+  }, []);
+
+  // Fetch student's course
+  useEffect(() => {
+    const fetchCurso = async () => {
+      try {
+        if (!id) return;
+        
+        const response = await axios.get(`http://localhost:8000/aluno_curso`);
+        const numberID = parseInt(id, 10);
+        const alunoCurso = response.data.find((ac) => ac.user_id === numberID);
+        
+        console.log("Curso do aluno:", alunoCurso);
+        
+        if (alunoCurso) {
+          setCurso(alunoCurso.id_curso);
+          setEditData(prev => ({ ...prev, curso: alunoCurso.id_curso }));
+        } else {
+          setCurso("");
+          setEditData(prev => ({ ...prev, curso: "" }));
+        }
+      } catch (error) {
+        console.error("Erro ao buscar curso do aluno:", error);
+        Swal.fire({
+          icon: "error",
+          title: "Erro",
+          text: "Não foi possível carregar o curso do aluno.",
+        });
+      }
+    };
+    
+    fetchCurso();
+  }, [id]);
+
+  // Handle profile removal
   const handleRemoverPerfil = async (userId) => {
     try {
       const verificacao = await axios.get(
@@ -84,6 +143,7 @@ const VisualizarPerfil = () => {
       const existeRemocao = verificacao.data.some(
         (remocao) => remocao.user_id === userId
       );
+      
       if (existeRemocao) {
         Swal.fire({
           icon: "warning",
@@ -99,6 +159,7 @@ const VisualizarPerfil = () => {
             VALIDACAO_REMOCAO: false,
           }
         );
+        
         if (response.status === 201) {
           Swal.fire({
             icon: "success",
@@ -117,50 +178,6 @@ const VisualizarPerfil = () => {
       });
     }
   };
-
-  useEffect(() => {
-    const fetchCursos = async () => {
-      try {
-        const response = await axios.get("http://localhost:8000/cursos");
-        setCursos(response.data);
-      } catch (error) {
-        console.error("Erro ao buscar cursos:", error);
-        Swal.fire({
-          icon: "error",
-          title: "Erro",
-          text: "Não foi possível carregar os cursos.",
-        });
-      }
-    };
-    fetchCursos();
-  }, []);
-
-  useEffect(() => {
-    const fetchCurso = async () => {
-      try {
-        if (!id) return;
-        const response = await axios.get(`http://localhost:8000/aluno_curso`);
-        let numberID = parseInt(id, 10);
-        const alunoCurso = response.data.find((ac) => ac.user_id === numberID);
-        console.log("Curso do aluno:", alunoCurso);
-        if (alunoCurso) {
-          setCurso(alunoCurso.id_curso);
-          setEditData(prev => ({ ...prev, curso: alunoCurso.id_curso }));
-        } else {
-          setCurso("");
-          setEditData(prev => ({ ...prev, curso: "" }));
-        }
-      } catch (error) {
-        console.error("Erro ao buscar curso do aluno:", error);
-        Swal.fire({
-          icon: "error",
-          title: "Erro",
-          text: "Não foi possível carregar o curso do aluno.",
-        });
-      }
-    };
-    fetchCurso();
-  }, [id]);
 
   // Function to get course name by ID
   const getCursoNome = (cursoId) => {
@@ -229,38 +246,14 @@ const VisualizarPerfil = () => {
     }
   };
 
-  // Handle profile picture upload
-  const handleProfilePictureUpload = async () => {
-    if (!selectedFile) return null;
-
-    setIsUploading(true);
-    const formData = new FormData();
-    formData.append('profile_pic', selectedFile);
-
-    try {
-      const response = await axios.post(
-        `http://localhost:8000/upload_profile_pic/${id}`,
-        formData,
-        {
-          headers: {
-            'Content-Type': 'multipart/form-data',
-          },
-        }
-      );
-      
-      setIsUploading(false);
-      return response.data.filename;
-    } catch (error) {
-      console.error("Erro ao fazer upload da foto:", error);
-      setIsUploading(false);
-      throw error;
-    }
-  };
-
   // Handle remove profile picture
   const handleRemoveProfilePicture = () => {
     setSelectedFile(null);
     setPreviewUrl(null);
+    // Reset file input
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
   };
 
   // Handle save changes
@@ -278,17 +271,26 @@ const VisualizarPerfil = () => {
 
       setIsUploading(true);
 
+      let profilePicFilename = profile_pic;
+
       // Upload profile picture if selected
-      const photoFormData = new FormData();
-      photoFormData.append("image", fileInputRef.current.files[0]);
-      const uploadResponse = await axios.post("http://localhost:8000/upload/upload", photoFormData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
+      if (selectedFile) {
+        const photoFormData = new FormData();
+        photoFormData.append("image", selectedFile);
+        
+        const uploadResponse = await axios.post(
+          "http://localhost:8000/upload/upload", 
+          photoFormData, 
+          {
+            headers: {
+              "Content-Type": "multipart/form-data",
+            },
+          }
+        );
 
-      console.log("Upload response:", uploadResponse.data);
-
+        console.log("Upload response:", uploadResponse.data);
+        profilePicFilename = uploadResponse.data.file.filename;
+      }
 
       // Update user data
       const updateUserResponse = await axios.put(`http://localhost:8000/users/${id}`, {
@@ -296,13 +298,19 @@ const VisualizarPerfil = () => {
         Idade: editData.idade,
         email: editData.email,
         Contacto: editData.contacto,
-        profile_pic: uploadResponse.data.file.filename
+        profile_pic: profilePicFilename
       });
+
+      console.log("User update response:", updateUserResponse.data);
 
       // Update course if changed
       if (editData.curso !== curso) {
-        // First, remove existing course association
-        await axios.delete(`http://localhost:8000/aluno_curso/${id}`);
+        try {
+          // First, remove existing course association
+          await axios.delete(`http://localhost:8000/aluno_curso/${id}`);
+        } catch (deleteError) {
+          console.log("No existing course association to delete:", deleteError);
+        }
         
         // Then add new course association if a course is selected
         if (editData.curso) {
@@ -319,6 +327,7 @@ const VisualizarPerfil = () => {
       setEmail(editData.email);
       setContacto(editData.contacto);
       setCurso(editData.curso);
+      setProfilePic(profilePicFilename);
 
       // Reset edit states
       setIsEditMode(false);
@@ -341,8 +350,21 @@ const VisualizarPerfil = () => {
         text: "Não foi possível atualizar o perfil.",
       });
     }
-    window.location.reload();
   };
+
+  // Don't render if no user ID is available
+  if (!id) {
+    return (
+      <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
+        <Navbar />
+        <div className="main-content full-height">
+          <div className="perfil-container">
+            <p>Erro: Usuário não encontrado. Por favor, faça login novamente.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
@@ -527,7 +549,7 @@ const VisualizarPerfil = () => {
                 {isEditMode ? (
                   <select
                     value={editData.curso}
-                    onChange={(e) => handleInputChange('curso', parseInt(e.target.value))}
+                    onChange={(e) => handleInputChange('curso', parseInt(e.target.value) || "")}
                     className="edit-input"
                   >
                     <option value="">Selecione um curso</option>
