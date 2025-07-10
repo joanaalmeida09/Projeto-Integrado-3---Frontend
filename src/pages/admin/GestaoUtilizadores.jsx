@@ -140,7 +140,7 @@ const GestaoUtilizadores = () => {
                     curso={getCursoNome(user.user_id)}
                     papel="Estudante"
                     imagem="https://i.pinimg.com/736x/5b/51/54/5b5154ffde8b42cf157cbf2cf8add97f.jpg"
-                    onEditar={() => navigate(`/editarPerfil/${user.user_id}`)}
+                    onEditar={() => navigate(`/editarPerfilAluno/${user.user_id}`)}
                     onVisualizar={() => navigate(`/verPerfil/${user.user_id}`)}
                   />
                 ))}
