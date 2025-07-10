@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { FiArrowLeft } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import "./verPerfilEstudante.css";
 import axios from 'axios';
 import Swal from 'sweetalert2';
-import { FaUserCircle, FaEdit } from 'react-icons/fa';
+import { FaUserCircle, FaEdit, FaSave, FaTimes, FaCamera, FaTrash } from 'react-icons/fa';
 import { CiLogout } from 'react-icons/ci';
 import SidebarEstudante from "./SidebarEstudante";
 import Navbar from "../../components/navbar";
@@ -24,6 +24,22 @@ const VisualizarPerfil = () => {
   const [curso, setCurso] = useState("");
   const [cursos, setCursos] = useState([]);
   const [profile_pic, setProfilePic] = useState("");
+  const fileInputRef = useRef(null);
+  
+  // Edit mode states
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [editData, setEditData] = useState({
+    nomeCompleto: "",
+    idade: "",
+    email: "",
+    contacto: "",
+    curso: ""
+  });
+  
+  // Profile picture states
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState(null);
+  const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
     const fetchEstudante = async () => {
@@ -37,7 +53,17 @@ const VisualizarPerfil = () => {
         setIdade(estudanteData.Idade || "");
         setEmail(estudanteData.email || "");
         setContacto(estudanteData.Contacto || "");
+        console.log("Dados do estudante:", estudanteData);
         setProfilePic(estudanteData.profile_pic || "");
+        
+        // Set edit data
+        setEditData({
+          nomeCompleto: estudanteData.nome_user || "",
+          idade: estudanteData.Idade || "",
+          email: estudanteData.email || "",
+          contacto: estudanteData.Contacto || "",
+          curso: ""
+        });
       } catch (error) {
         console.error("Erro ao buscar estudante:", error);
         Swal.fire({
@@ -119,8 +145,10 @@ const VisualizarPerfil = () => {
         console.log("Curso do aluno:", alunoCurso);
         if (alunoCurso) {
           setCurso(alunoCurso.id_curso);
+          setEditData(prev => ({ ...prev, curso: alunoCurso.id_curso }));
         } else {
           setCurso("");
+          setEditData(prev => ({ ...prev, curso: "" }));
         }
       } catch (error) {
         console.error("Erro ao buscar curso do aluno:", error);
@@ -140,6 +168,182 @@ const VisualizarPerfil = () => {
     return cursoEncontrado ? cursoEncontrado.nome_curso : "";
   };
 
+  // Handle edit mode toggle
+  const handleEditClick = () => {
+    setIsEditMode(true);
+  };
+
+  // Handle cancel edit
+  const handleCancelEdit = () => {
+    setIsEditMode(false);
+    // Reset edit data to original values
+    setEditData({
+      nomeCompleto: nomeCompleto,
+      idade: idade,
+      email: email,
+      contacto: contacto,
+      curso: curso
+    });
+    // Reset profile picture states
+    setSelectedFile(null);
+    setPreviewUrl(null);
+  };
+
+  // Handle input changes
+  const handleInputChange = (field, value) => {
+    setEditData(prev => ({ ...prev, [field]: value }));
+  };
+
+  // Handle file selection
+  const handleFileSelect = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      // Validate file type
+      if (!file.type.startsWith('image/')) {
+        Swal.fire({
+          icon: "error",
+          title: "Erro",
+          text: "Por favor, selecione apenas arquivos de imagem.",
+        });
+        return;
+      }
+
+      // Validate file size (max 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        Swal.fire({
+          icon: "error",
+          title: "Erro",
+          text: "O arquivo deve ter no máximo 5MB.",
+        });
+        return;
+      }
+
+      setSelectedFile(file);
+      
+      // Create preview URL
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setPreviewUrl(e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Handle profile picture upload
+  const handleProfilePictureUpload = async () => {
+    if (!selectedFile) return null;
+
+    setIsUploading(true);
+    const formData = new FormData();
+    formData.append('profile_pic', selectedFile);
+
+    try {
+      const response = await axios.post(
+        `http://localhost:8000/upload_profile_pic/${id}`,
+        formData,
+        {
+          headers: {
+            'Content-Type': 'multipart/form-data',
+          },
+        }
+      );
+      
+      setIsUploading(false);
+      return response.data.filename;
+    } catch (error) {
+      console.error("Erro ao fazer upload da foto:", error);
+      setIsUploading(false);
+      throw error;
+    }
+  };
+
+  // Handle remove profile picture
+  const handleRemoveProfilePicture = () => {
+    setSelectedFile(null);
+    setPreviewUrl(null);
+  };
+
+  // Handle save changes
+  const handleSaveChanges = async () => {
+    try {
+      // Validate required fields
+      if (!editData.nomeCompleto || !editData.email) {
+        Swal.fire({
+          icon: "error",
+          title: "Erro",
+          text: "Nome completo e email são obrigatórios.",
+        });
+        return;
+      }
+
+      setIsUploading(true);
+
+      // Upload profile picture if selected
+      const photoFormData = new FormData();
+      photoFormData.append("image", fileInputRef.current.files[0]);
+      const uploadResponse = await axios.post("http://localhost:8000/upload/upload", photoFormData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+
+      console.log("Upload response:", uploadResponse.data);
+
+
+      // Update user data
+      const updateUserResponse = await axios.put(`http://localhost:8000/users/${id}`, {
+        nome_user: editData.nomeCompleto,
+        Idade: editData.idade,
+        email: editData.email,
+        Contacto: editData.contacto,
+        profile_pic: uploadResponse.data.file.filename
+      });
+
+      // Update course if changed
+      if (editData.curso !== curso) {
+        // First, remove existing course association
+        await axios.delete(`http://localhost:8000/aluno_curso/${id}`);
+        
+        // Then add new course association if a course is selected
+        if (editData.curso) {
+          await axios.post(`http://localhost:8000/aluno_curso/`, {
+            user_id: parseInt(id, 10),
+            id_curso: editData.curso
+          });
+        }
+      }
+
+      // Update local state
+      setNomeCompleto(editData.nomeCompleto);
+      setIdade(editData.idade);
+      setEmail(editData.email);
+      setContacto(editData.contacto);
+      setCurso(editData.curso);
+
+      // Reset edit states
+      setIsEditMode(false);
+      setSelectedFile(null);
+      setPreviewUrl(null);
+      setIsUploading(false);
+
+      Swal.fire({
+        icon: "success",
+        title: "Sucesso",
+        text: "Perfil atualizado com sucesso!",
+      });
+
+    } catch (error) {
+      console.error("Erro ao atualizar perfil:", error);
+      setIsUploading(false);
+      Swal.fire({
+        icon: "error",
+        title: "Erro",
+        text: "Não foi possível atualizar o perfil.",
+      });
+    }
+    window.location.reload();
+  };
+
   return (
     <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
       <Navbar />
@@ -157,34 +361,90 @@ const VisualizarPerfil = () => {
                 <FiArrowLeft />
               </button>
 
-              {profile_pic && (
-                <img
-                  src={`http://localhost:8000/uploads/${profile_pic}`}
-                  alt="Foto de Perfil"
-                  className="perfil-foto"
-                />
-              )}
-              {!profile_pic && (
-                <img
-                  src={"https://openclipart.org/image/800px/346569"}
-                  alt="Foto de Perfil"
-                  className="perfil-foto"
-                />
-              )}
+              <div className="profile-picture-container">
+                {previewUrl ? (
+                  <img
+                    src={previewUrl}
+                    alt="Preview da Foto de Perfil"
+                    className="perfil-foto"
+                  />
+                ) : profile_pic ? (
+                  <img
+                    src={`http://localhost:8000/uploads/${profile_pic}`}
+                    alt="Foto de Perfil"
+                    className="perfil-foto"
+                  />
+                ) : (
+                  <img
+                    src={"https://openclipart.org/image/800px/346569"}
+                    alt="Foto de Perfil"
+                    className="perfil-foto"
+                  />
+                )}
+                
+                {isEditMode && (
+                  <div className="profile-picture-controls">
+                    <input
+                      type="file"
+                      id="profile-pic-input"
+                      accept="image/*"
+                      ref={fileInputRef}
+                      onChange={handleFileSelect}
+                      style={{ display: 'none' }}
+                    />
+                    <label htmlFor="profile-pic-input" className="profile-btn upload-btn">
+                      <FaCamera className="icon" />
+                      Alterar Foto
+                    </label>
+                    {(selectedFile || profile_pic) && (
+                      <button 
+                        className="profile-btn remove-btn"
+                        onClick={handleRemoveProfilePicture}
+                        type="button"
+                      >
+                        <FaTrash className="icon" />
+                        Remover Foto
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+
               <h2 className="nome" id="nome">
-                {nomeCompleto}
+                {isEditMode ? editData.nomeCompleto : nomeCompleto}
               </h2>
               <p className="funcao">Estudante</p>
 
               <div className="menu-buttons">
-                <button className="menu-btn active">
+                <button className={`menu-btn ${!isEditMode ? 'active' : ''}`}>
                   <span className="menu-icon"><FaUserCircle className="icon" /></span>
                   Informação Pessoal
                 </button>
-                <button className="menu-btn">
-                  <span className="menu-icon"><FaEdit className="icon" /></span>
-                  Editar Perfil
-                </button>
+                {!isEditMode ? (
+                  <button className="menu-btn" onClick={handleEditClick}>
+                    <span className="menu-icon"><FaEdit className="icon" /></span>
+                    Editar Perfil
+                  </button>
+                ) : (
+                  <>
+                    <button 
+                      className="menu-btn active" 
+                      onClick={handleSaveChanges}
+                      disabled={isUploading}
+                    >
+                      <span className="menu-icon"><FaSave className="icon" /></span>
+                      {isUploading ? 'Guardando...' : 'Guardar Alterações'}
+                    </button>
+                    <button 
+                      className="menu-btn" 
+                      onClick={handleCancelEdit}
+                      disabled={isUploading}
+                    >
+                      <span className="menu-icon"><FaTimes className="icon" /></span>
+                      Cancelar
+                    </button>
+                  </>
+                )}
                 <button
                   className="menu-btn"
                   onClick={() => {
@@ -198,31 +458,88 @@ const VisualizarPerfil = () => {
             </div>
 
             <div className="perfil-lado-direito">
-              <h2>Informação Pessoal</h2>
+              <h2>{isEditMode ? 'Editar Perfil' : 'Informação Pessoal'}</h2>
 
               <div className="info-linha">
                 <strong>Nome Completo</strong>
-                <p>{nomeCompleto}</p>
+                {isEditMode ? (
+                  <input
+                    type="text"
+                    value={editData.nomeCompleto}
+                    onChange={(e) => handleInputChange('nomeCompleto', e.target.value)}
+                    className="edit-input"
+                    placeholder="Digite o nome completo"
+                  />
+                ) : (
+                  <p>{nomeCompleto}</p>
+                )}
               </div>
 
               <div className="info-linha">
                 <strong>Idade</strong>
-                <p>{idade}</p>
+                {isEditMode ? (
+                  <input
+                    type="number"
+                    value={editData.idade}
+                    onChange={(e) => handleInputChange('idade', e.target.value)}
+                    className="edit-input"
+                    placeholder="Digite a idade"
+                    min="16"
+                    max="100"
+                  />
+                ) : (
+                  <p>{idade}</p>
+                )}
               </div>
 
               <div className="info-linha">
                 <strong>Email</strong>
-                <p>{email}</p>
+                {isEditMode ? (
+                  <input
+                    type="email"
+                    value={editData.email}
+                    onChange={(e) => handleInputChange('email', e.target.value)}
+                    className="edit-input"
+                    placeholder="Digite o email"
+                  />
+                ) : (
+                  <p>{email}</p>
+                )}
               </div>
 
               <div className="info-linha">
                 <strong>Contacto</strong>
-                <p>{contacto}</p>
+                {isEditMode ? (
+                  <input
+                    type="text"
+                    value={editData.contacto}
+                    onChange={(e) => handleInputChange('contacto', e.target.value)}
+                    className="edit-input"
+                    placeholder="Digite o contacto"
+                  />
+                ) : (
+                  <p>{contacto}</p>
+                )}
               </div>
 
               <div className="info-linha">
                 <strong>Curso</strong>
-                <p>{getCursoNome(curso)}</p>
+                {isEditMode ? (
+                  <select
+                    value={editData.curso}
+                    onChange={(e) => handleInputChange('curso', parseInt(e.target.value))}
+                    className="edit-input"
+                  >
+                    <option value="">Selecione um curso</option>
+                    {cursos.map((cursoOption) => (
+                      <option key={cursoOption.id_curso} value={cursoOption.id_curso}>
+                        {cursoOption.nome_curso}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <p>{getCursoNome(curso)}</p>
+                )}
               </div>
 
               <div className="info-linha">

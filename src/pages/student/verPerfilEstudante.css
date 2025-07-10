@@ -102,3 +102,9 @@
     margin-left: 0 !important;
     margin-top: 0 !important;
   }
+
+  .edit-input{
+    background-color: #F6F7F9;
+    color: #344767;
+    border: 1px solid #90A3BF;
+  }
