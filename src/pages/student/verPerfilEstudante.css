@@ -76,3 +76,12 @@
   font-size: 1.2rem;
   color: #3D5278;
 }
+
+.edit-input{
+  background-color: #F6F7F9;
+  color:#3D5278;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 14px;
+}

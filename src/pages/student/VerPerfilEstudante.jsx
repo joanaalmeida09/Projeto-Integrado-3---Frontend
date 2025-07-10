@@ -2,19 +2,26 @@ import React, { useState, useEffect, useRef } from "react";
 import { FiArrowLeft } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import "./verPerfilEstudante.css";
-import axios from 'axios';
-import Swal from 'sweetalert2';
-import { FaUserCircle, FaEdit, FaSave, FaTimes, FaCamera, FaTrash } from 'react-icons/fa';
-import { CiLogout } from 'react-icons/ci';
+import axios from "axios";
+import Swal from "sweetalert2";
+import {
+  FaUserCircle,
+  FaEdit,
+  FaSave,
+  FaTimes,
+  FaCamera,
+  FaTrash,
+} from "react-icons/fa";
+import { CiLogout } from "react-icons/ci";
 import SidebarEstudante from "./SidebarEstudante";
 import Navbar from "../../components/navbar";
 
 const VisualizarPerfil = () => {
   const navigate = useNavigate();
-  
+
   // Get user ID from localStorage
-  const userData = localStorage.getItem('userData');
-  const id = JSON.parse(userData).user_id;
+  const userData = localStorage.getItem("userData");
+  const id = userData ? JSON.parse(userData).user_id : null;
 
   // States
   const [nomeCompleto, setNomeCompleto] = useState("");
@@ -25,7 +32,7 @@ const VisualizarPerfil = () => {
   const [cursos, setCursos] = useState([]);
   const [profile_pic, setProfilePic] = useState("");
   const fileInputRef = useRef(null);
-  
+
   // Edit mode states
   const [isEditMode, setIsEditMode] = useState(false);
   const [editData, setEditData] = useState({
@@ -33,18 +40,23 @@ const VisualizarPerfil = () => {
     idade: "",
     email: "",
     contacto: "",
-    curso: ""
+    curso: "",
   });
-  
+
   // Profile picture states
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
 
+  // Fetch student data
   useEffect(() => {
     const fetchEstudante = async () => {
       try {
-        if (!id) return;
+        if (!id) {
+          console.error("ID do estudante não encontrado");
+          return;
+        }
+
         console.log("ID do estudante:", id);
         const response = await axios.get(`http://localhost:8000/users/${id}`);
         const estudanteData = response.data;
@@ -53,16 +65,18 @@ const VisualizarPerfil = () => {
         setIdade(estudanteData.Idade || "");
         setEmail(estudanteData.email || "");
         setContacto(estudanteData.Contacto || "");
-        console.log("Dados do estudante:", estudanteData);
+        console.log("Profile picture:", estudanteData);
         setProfilePic(estudanteData.profile_pic || "");
-        
+
+        console.log("Dados do estudante:", estudanteData);
+
         // Set edit data
         setEditData({
           nomeCompleto: estudanteData.nome_user || "",
           idade: estudanteData.Idade || "",
           email: estudanteData.email || "",
           contacto: estudanteData.Contacto || "",
-          curso: ""
+          curso: "",
         });
       } catch (error) {
         console.error("Erro ao buscar estudante:", error);
@@ -73,9 +87,62 @@ const VisualizarPerfil = () => {
         });
       }
     };
+
     fetchEstudante();
   }, [id]);
 
+  // Fetch courses
+  useEffect(() => {
+    const fetchCursos = async () => {
+      try {
+        const response = await axios.get("http://localhost:8000/cursos");
+        setCursos(response.data);
+      } catch (error) {
+        console.error("Erro ao buscar cursos:", error);
+        Swal.fire({
+          icon: "error",
+          title: "Erro",
+          text: "Não foi possível carregar os cursos.",
+        });
+      }
+    };
+
+    fetchCursos();
+  }, []);
+
+  // Fetch student's course
+  useEffect(() => {
+    const fetchCurso = async () => {
+      try {
+        if (!id) return;
+
+        const response = await axios.get(`http://localhost:8000/aluno_curso`);
+        const numberID = parseInt(id, 10);
+        const alunoCurso = response.data.find((ac) => ac.user_id === numberID);
+
+        console.log("Curso do aluno:", alunoCurso);
+
+        if (alunoCurso) {
+          setCurso(alunoCurso.id_curso);
+          setEditData((prev) => ({ ...prev, curso: alunoCurso.id_curso }));
+        } else {
+          setCurso("");
+          setEditData((prev) => ({ ...prev, curso: "" }));
+        }
+      } catch (error) {
+        console.error("Erro ao buscar curso do aluno:", error);
+        Swal.fire({
+          icon: "error",
+          title: "Erro",
+          text: "Não foi possível carregar o curso do aluno.",
+        });
+      }
+    };
+
+    fetchCurso();
+  }, [id]);
+
+  // Handle profile removal
   const handleRemoverPerfil = async (userId) => {
     try {
       const verificacao = await axios.get(
@@ -84,6 +151,7 @@ const VisualizarPerfil = () => {
       const existeRemocao = verificacao.data.some(
         (remocao) => remocao.user_id === userId
       );
+
       if (existeRemocao) {
         Swal.fire({
           icon: "warning",
@@ -99,6 +167,7 @@ const VisualizarPerfil = () => {
             VALIDACAO_REMOCAO: false,
           }
         );
+
         if (response.status === 201) {
           Swal.fire({
             icon: "success",
@@ -117,50 +186,6 @@ const VisualizarPerfil = () => {
       });
     }
   };
-
-  useEffect(() => {
-    const fetchCursos = async () => {
-      try {
-        const response = await axios.get("http://localhost:8000/cursos");
-        setCursos(response.data);
-      } catch (error) {
-        console.error("Erro ao buscar cursos:", error);
-        Swal.fire({
-          icon: "error",
-          title: "Erro",
-          text: "Não foi possível carregar os cursos.",
-        });
-      }
-    };
-    fetchCursos();
-  }, []);
-
-  useEffect(() => {
-    const fetchCurso = async () => {
-      try {
-        if (!id) return;
-        const response = await axios.get(`http://localhost:8000/aluno_curso`);
-        let numberID = parseInt(id, 10);
-        const alunoCurso = response.data.find((ac) => ac.user_id === numberID);
-        console.log("Curso do aluno:", alunoCurso);
-        if (alunoCurso) {
-          setCurso(alunoCurso.id_curso);
-          setEditData(prev => ({ ...prev, curso: alunoCurso.id_curso }));
-        } else {
-          setCurso("");
-          setEditData(prev => ({ ...prev, curso: "" }));
-        }
-      } catch (error) {
-        console.error("Erro ao buscar curso do aluno:", error);
-        Swal.fire({
-          icon: "error",
-          title: "Erro",
-          text: "Não foi possível carregar o curso do aluno.",
-        });
-      }
-    };
-    fetchCurso();
-  }, [id]);
 
   // Function to get course name by ID
   const getCursoNome = (cursoId) => {
@@ -182,7 +207,7 @@ const VisualizarPerfil = () => {
       idade: idade,
       email: email,
       contacto: contacto,
-      curso: curso
+      curso: curso,
     });
     // Reset profile picture states
     setSelectedFile(null);
@@ -191,7 +216,7 @@ const VisualizarPerfil = () => {
 
   // Handle input changes
   const handleInputChange = (field, value) => {
-    setEditData(prev => ({ ...prev, [field]: value }));
+    setEditData((prev) => ({ ...prev, [field]: value }));
   };
 
   // Handle file selection
@@ -199,7 +224,7 @@ const VisualizarPerfil = () => {
     const file = event.target.files[0];
     if (file) {
       // Validate file type
-      if (!file.type.startsWith('image/')) {
+      if (!file.type.startsWith("image/")) {
         Swal.fire({
           icon: "error",
           title: "Erro",
@@ -219,7 +244,7 @@ const VisualizarPerfil = () => {
       }
 
       setSelectedFile(file);
-      
+
       // Create preview URL
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -229,38 +254,14 @@ const VisualizarPerfil = () => {
     }
   };
 
-  // Handle profile picture upload
-  const handleProfilePictureUpload = async () => {
-    if (!selectedFile) return null;
-
-    setIsUploading(true);
-    const formData = new FormData();
-    formData.append('profile_pic', selectedFile);
-
-    try {
-      const response = await axios.post(
-        `http://localhost:8000/upload_profile_pic/${id}`,
-        formData,
-        {
-          headers: {
-            'Content-Type': 'multipart/form-data',
-          },
-        }
-      );
-      
-      setIsUploading(false);
-      return response.data.filename;
-    } catch (error) {
-      console.error("Erro ao fazer upload da foto:", error);
-      setIsUploading(false);
-      throw error;
-    }
-  };
-
   // Handle remove profile picture
   const handleRemoveProfilePicture = () => {
     setSelectedFile(null);
     setPreviewUrl(null);
+    // Reset file input
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
   };
 
   // Handle save changes
@@ -278,37 +279,56 @@ const VisualizarPerfil = () => {
 
       setIsUploading(true);
 
+      let profilePicFilename = profile_pic;
+
       // Upload profile picture if selected
-      const photoFormData = new FormData();
-      photoFormData.append("image", fileInputRef.current.files[0]);
-      const uploadResponse = await axios.post("http://localhost:8000/upload/upload", photoFormData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
+      if (selectedFile) {
+        const photoFormData = new FormData();
+        photoFormData.append("image", selectedFile);
 
-      console.log("Upload response:", uploadResponse.data);
+        const uploadResponse = await axios.post(
+          "http://localhost:8000/upload/upload",
+          photoFormData,
+          {
+            headers: {
+              "Content-Type": "multipart/form-data",
+            },
+          }
+        );
 
+        console.log("Upload response:", uploadResponse.data);
+        profilePicFilename = uploadResponse.data.file.filename;
+        console.log("Profile picture filename:", profilePicFilename);
+      }
 
       // Update user data
-      const updateUserResponse = await axios.put(`http://localhost:8000/users/${id}`, {
-        nome_user: editData.nomeCompleto,
-        Idade: editData.idade,
-        email: editData.email,
-        Contacto: editData.contacto,
-        profile_pic: uploadResponse.data.file.filename
-      });
+      const updateUserResponse = await axios.put(
+        `http://localhost:8000/users/${id}`,
+        {
+          nome_user: editData.nomeCompleto,
+          Idade: editData.idade,
+          email: editData.email,
+          Contacto: editData.contacto,
+          profile_pic: profilePicFilename,
+        }
+      );
+
+      console.log("User update response:", updateUserResponse.data);
 
       // Update course if changed
       if (editData.curso !== curso) {
-        // First, remove existing course association
-        await axios.delete(`http://localhost:8000/aluno_curso/${id}`);
-        
+        try {
+          // First, remove existing course association
+          await axios.delete(`http://localhost:8000/aluno_curso/${id}`);
+        } catch (deleteError) {
+          console.log("No existing course association to delete:", deleteError);
+        }
+
         // Then add new course association if a course is selected
         if (editData.curso) {
           await axios.post(`http://localhost:8000/aluno_curso/`, {
             user_id: parseInt(id, 10),
-            id_curso: editData.curso
+            id_curso: editData.curso,
           });
         }
       }
@@ -319,6 +339,7 @@ const VisualizarPerfil = () => {
       setEmail(editData.email);
       setContacto(editData.contacto);
       setCurso(editData.curso);
+      setProfilePic(profilePicFilename);
 
       // Reset edit states
       setIsEditMode(false);
@@ -331,7 +352,6 @@ const VisualizarPerfil = () => {
         title: "Sucesso",
         text: "Perfil atualizado com sucesso!",
       });
-
     } catch (error) {
       console.error("Erro ao atualizar perfil:", error);
       setIsUploading(false);
@@ -341,8 +361,23 @@ const VisualizarPerfil = () => {
         text: "Não foi possível atualizar o perfil.",
       });
     }
-    window.location.reload();
   };
+
+  // Don't render if no user ID is available
+  if (!id) {
+    return (
+      <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
+        <Navbar />
+        <div className="main-content full-height">
+          <div className="perfil-container">
+            <p>
+              Erro: Usuário não encontrado. Por favor, faça login novamente.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
@@ -362,13 +397,7 @@ const VisualizarPerfil = () => {
               </button>
 
               <div className="profile-picture-container">
-                {previewUrl ? (
-                  <img
-                    src={previewUrl}
-                    alt="Preview da Foto de Perfil"
-                    className="perfil-foto"
-                  />
-                ) : profile_pic ? (
+                {profile_pic != "" ? (
                   <img
                     src={`http://localhost:8000/uploads/${profile_pic}`}
                     alt="Foto de Perfil"
@@ -377,11 +406,11 @@ const VisualizarPerfil = () => {
                 ) : (
                   <img
                     src={"https://openclipart.org/image/800px/346569"}
-                    alt="Foto de Perfil"
+                    alt="Preview da Foto de Perfil"
                     className="perfil-foto"
                   />
                 )}
-                
+
                 {isEditMode && (
                   <div className="profile-picture-controls">
                     <input
@@ -390,14 +419,17 @@ const VisualizarPerfil = () => {
                       accept="image/*"
                       ref={fileInputRef}
                       onChange={handleFileSelect}
-                      style={{ display: 'none' }}
+                      style={{ display: "none" }}
                     />
-                    <label htmlFor="profile-pic-input" className="profile-btn upload-btn">
+                    <label
+                      htmlFor="profile-pic-input"
+                      className="profile-btn upload-btn"
+                    >
                       <FaCamera className="icon" />
                       Alterar Foto
                     </label>
                     {(selectedFile || profile_pic) && (
-                      <button 
+                      <button
                         className="profile-btn remove-btn"
                         onClick={handleRemoveProfilePicture}
                         type="button"
@@ -416,31 +448,39 @@ const VisualizarPerfil = () => {
               <p className="funcao">Estudante</p>
 
               <div className="menu-buttons">
-                <button className={`menu-btn ${!isEditMode ? 'active' : ''}`}>
-                  <span className="menu-icon"><FaUserCircle className="icon" /></span>
+                <button className={`menu-btn ${!isEditMode ? "active" : ""}`}>
+                  <span className="menu-icon">
+                    <FaUserCircle className="icon" />
+                  </span>
                   Informação Pessoal
                 </button>
                 {!isEditMode ? (
                   <button className="menu-btn" onClick={handleEditClick}>
-                    <span className="menu-icon"><FaEdit className="icon" /></span>
+                    <span className="menu-icon">
+                      <FaEdit className="icon" />
+                    </span>
                     Editar Perfil
                   </button>
                 ) : (
                   <>
-                    <button 
-                      className="menu-btn active" 
+                    <button
+                      className="menu-btn active"
                       onClick={handleSaveChanges}
                       disabled={isUploading}
                     >
-                      <span className="menu-icon"><FaSave className="icon" /></span>
-                      {isUploading ? 'Guardando...' : 'Guardar Alterações'}
+                      <span className="menu-icon">
+                        <FaSave className="icon" />
+                      </span>
+                      {isUploading ? "Guardando..." : "Guardar Alterações"}
                     </button>
-                    <button 
-                      className="menu-btn" 
+                    <button
+                      className="menu-btn"
                       onClick={handleCancelEdit}
                       disabled={isUploading}
                     >
-                      <span className="menu-icon"><FaTimes className="icon" /></span>
+                      <span className="menu-icon">
+                        <FaTimes className="icon" />
+                      </span>
                       Cancelar
                     </button>
                   </>
@@ -451,14 +491,16 @@ const VisualizarPerfil = () => {
                     handleRemoverPerfil(id);
                   }}
                 >
-                  <span className="menu-icon"><CiLogout className="icon" /></span>
+                  <span className="menu-icon">
+                    <CiLogout className="icon" />
+                  </span>
                   Remover Perfil
                 </button>
               </div>
             </div>
 
             <div className="perfil-lado-direito">
-              <h2>{isEditMode ? 'Editar Perfil' : 'Informação Pessoal'}</h2>
+              <h2>{isEditMode ? "Editar Perfil" : "Informação Pessoal"}</h2>
 
               <div className="info-linha">
                 <strong>Nome Completo</strong>
@@ -466,7 +508,9 @@ const VisualizarPerfil = () => {
                   <input
                     type="text"
                     value={editData.nomeCompleto}
-                    onChange={(e) => handleInputChange('nomeCompleto', e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("nomeCompleto", e.target.value)
+                    }
                     className="edit-input"
                     placeholder="Digite o nome completo"
                   />
@@ -481,7 +525,7 @@ const VisualizarPerfil = () => {
                   <input
                     type="number"
                     value={editData.idade}
-                    onChange={(e) => handleInputChange('idade', e.target.value)}
+                    onChange={(e) => handleInputChange("idade", e.target.value)}
                     className="edit-input"
                     placeholder="Digite a idade"
                     min="16"
@@ -498,7 +542,7 @@ const VisualizarPerfil = () => {
                   <input
                     type="email"
                     value={editData.email}
-                    onChange={(e) => handleInputChange('email', e.target.value)}
+                    onChange={(e) => handleInputChange("email", e.target.value)}
                     className="edit-input"
                     placeholder="Digite o email"
                   />
@@ -513,7 +557,9 @@ const VisualizarPerfil = () => {
                   <input
                     type="text"
                     value={editData.contacto}
-                    onChange={(e) => handleInputChange('contacto', e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("contacto", e.target.value)
+                    }
                     className="edit-input"
                     placeholder="Digite o contacto"
                   />
@@ -527,12 +573,17 @@ const VisualizarPerfil = () => {
                 {isEditMode ? (
                   <select
                     value={editData.curso}
-                    onChange={(e) => handleInputChange('curso', parseInt(e.target.value))}
+                    onChange={(e) =>
+                      handleInputChange("curso", parseInt(e.target.value) || "")
+                    }
                     className="edit-input"
                   >
                     <option value="">Selecione um curso</option>
                     {cursos.map((cursoOption) => (
-                      <option key={cursoOption.id_curso} value={cursoOption.id_curso}>
+                      <option
+                        key={cursoOption.id_curso}
+                        value={cursoOption.id_curso}
+                      >
                         {cursoOption.nome_curso}
                       </option>
                     ))}
