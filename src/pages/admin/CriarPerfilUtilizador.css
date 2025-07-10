@@ -29,7 +29,6 @@
   position: relative;
 }
 
-/* Seta moderna (react-icons) */
 .voltar-button {
   position: absolute;
   top: 16px;
@@ -43,12 +42,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.voltar-button svg {
-  width: 22px;
-  height: 22px;
-  stroke: #1d3e81;
+  color: #1d3e81;
 }
 
 .voltar-button:hover {
@@ -56,8 +50,7 @@
   transform: scale(1.05);
 }
 
-/* Foto de perfil */
-.foto-perfil {
+.perfil-foto {
   width: 140px;
   height: 140px;
   border-radius: 50%;
@@ -66,7 +59,6 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Nome e função */
 .nome {
   font-size: clamp(18px, 2vw, 22px);
   margin-top: 15px;
@@ -77,6 +69,43 @@
 .funcao {
   color: #555;
   font-size: clamp(13px, 1.3vw, 16px);
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  color: #2c3e50;
+  text-align: left;
+}
+
+.menu-btn:hover {
+  background: #f8f9fa;
+}
+
+.menu-btn.active {
+  background: #3D5278;
+  color: white;
+}
+
+.menu-icon {
+  width: 18px;
+  height: 18px;
 }
 
 /* Informações pessoais */
@@ -114,7 +143,7 @@
   padding-left: 5px;
 }
 
-/* Responsivo */
+/* Responsive */
 @media (max-width: 768px) {
   .perfil-container {
     padding: 20px;
@@ -133,18 +162,23 @@
     padding-left: 0;
   }
 
-  .foto-perfil {
+  .perfil-foto {
     width: 100px;
     height: 100px;
   }
 }
 
-
-.space{
+.space {
   margin-top: 35px;
   margin-bottom: 35px;
 }
 
-input{
-  width: 700px
+input {
+  width: 700px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
 }
