@@ -74,10 +74,13 @@
 
 /* Área do conteúdo que muda por tab */
 .conteudo-empresas {
-  padding: 30px;
+  padding: 0px;
+  padding-top:40px; /* ou 40px, conforme o espaço que quiseres acima da tabela */
   background-color: #F6F7F9;
-  min-height: 400px;
+  min-height: 100vh;
+  margin-top: 0;
 }
+
 
 /* Gestão de Empresas Styles */
 .titulo-empresas {
@@ -85,10 +88,6 @@
   font-size: 1.5rem;
   font-weight: 600;
   color: #1f2937;
-}
-
-.conteudo-empresas {
-  padding: 24px;
 }
 
 .empresas-table {

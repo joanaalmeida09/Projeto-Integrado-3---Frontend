@@ -74,12 +74,20 @@
 
 /* Área do conteúdo que muda por tab */
 .conteudo-utilizadores {
-  padding: 30px;
+  margin-top: -130px; /* ou ajusta conforme necessário */
+  padding: 150px 30px 30px 30px; /* padding extra no topo para não sobrepor o título */
   background-color: #F6F7F9;
-  min-height: 400px;
+  min-height: calc(100vh + 50px); /* garante altura total mais o que subiste */
+  border-radius: 10px; /* opcional: só se quiseres cantos arredondados */
 }
 
-/* Additional CSS to add to your gestaoutilizadores.css file */
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  background-color: #F6F7F9; /* mesma cor do fundo */
+}
+
 
 .main-content.full-height {
   margin-left: 280px; /* Adjust based on your sidebar width */
@@ -89,6 +97,7 @@
   width: calc(100% - 280px);
   background-color: #ffffff;
   overflow: hidden;
+  
 }
 
 /* Remove any existing padding/margin from admin-page when showing profile */
