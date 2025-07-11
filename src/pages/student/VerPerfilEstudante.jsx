@@ -43,12 +43,12 @@ const VisualizarPerfil = () => {
     email: "",
     contacto: "",
     curso: "",
+    removeProfilePic: false,
   });
 
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
-
 
   // Fetch student data
   useEffect(() => {
@@ -79,6 +79,7 @@ const VisualizarPerfil = () => {
           email: estudanteData.email || "",
           contacto: estudanteData.contacto || "",
           curso: "",
+          removeProfilePic: false,
         });
       } catch (error) {
         console.error("Erro ao buscar estudante:", error);
@@ -207,6 +208,7 @@ const VisualizarPerfil = () => {
       email: email,
       contacto: contacto,
       curso: curso,
+      removeProfilePic: false,
     });
     // Reset profile picture states
     setSelectedFile(null);
@@ -218,8 +220,6 @@ const VisualizarPerfil = () => {
     setEditData((prev) => ({ ...prev, [field]: value }));
     validateField(field, value);
   };
-
-
 
   // Handle file selection
   const handleFileSelect = (event) => {
@@ -246,6 +246,7 @@ const VisualizarPerfil = () => {
       }
 
       setSelectedFile(file);
+      setEditData(prev => ({ ...prev, removeProfilePic: false }));
 
       // Create preview URL
       const reader = new FileReader();
@@ -260,6 +261,12 @@ const VisualizarPerfil = () => {
   const handleRemoveProfilePicture = () => {
     setSelectedFile(null);
     setPreviewUrl(null);
+    
+    // If we're removing an existing profile picture, mark it for deletion
+    if (profile_pic && !selectedFile) {
+      setEditData(prev => ({ ...prev, removeProfilePic: true }));
+    }
+    
     // Reset file input
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
@@ -283,8 +290,12 @@ const VisualizarPerfil = () => {
 
       let profilePicFilename = profile_pic;
 
-      // Upload profile picture if selected
-      if (selectedFile) {
+      // Handle profile picture removal
+      if (editData.removeProfilePic) {
+        profilePicFilename = "";
+      }
+      // Upload new profile picture if selected
+      else if (selectedFile) {
         const photoFormData = new FormData();
         photoFormData.append("image", selectedFile);
 
@@ -309,7 +320,7 @@ const VisualizarPerfil = () => {
           nome_user: editData.nomeCompleto,
           Idade: editData.idade,
           email: editData.email,
-          Contacto: editData.contacto, // <- usa o mesmo que está no fetch
+          Contacto: editData.contacto,
           profile_pic: profilePicFilename,
         }
       );
@@ -336,7 +347,7 @@ const VisualizarPerfil = () => {
         }
       }
 
-      // Update local state
+      // Update local state - this will immediately show the new image
       setNomeCompleto(editData.nomeCompleto);
       setIdade(editData.idade);
       setEmail(editData.email);
@@ -397,12 +408,9 @@ const VisualizarPerfil = () => {
     setErrors((prev) => ({ ...prev, [field]: error }));
   };
 
-
   const hasValidationErrors = () => {
     return Object.values(errors).some((e) => e !== "");
   };
-
-
 
   // Don't render if no user ID is available
   if (!id) {
@@ -437,9 +445,9 @@ const VisualizarPerfil = () => {
                 className="voltar-button"
                 onClick={() => {
                   if (isEditMode) {
-                    setIsEditMode(false); // Volta para "Informação Pessoal"
+                    setIsEditMode(false);
                   } else {
-                    navigate("/estudante"); // Vai para a página de propostas
+                    navigate("/estudante");
                   }
                 }}
               >
@@ -447,7 +455,20 @@ const VisualizarPerfil = () => {
               </button>
 
               <div className="profile-picture-container">
-                {profile_pic != "" ? (
+                {/* Show preview if available (during edit), otherwise show current profile pic */}
+                {previewUrl ? (
+                  <img
+                    src={previewUrl}
+                    alt="Preview da Foto de Perfil"
+                    className="perfil-foto"
+                  />
+                ) : editData.removeProfilePic ? (
+                  <img
+                    src={"https://openclipart.org/image/800px/346569"}
+                    alt="Foto de Perfil Padrão"
+                    className="perfil-foto"
+                  />
+                ) : profile_pic !== "" ? (
                   <img
                     src={`http://localhost:8000/uploads/${profile_pic}`}
                     alt="Foto de Perfil"
@@ -456,7 +477,7 @@ const VisualizarPerfil = () => {
                 ) : (
                   <img
                     src={"https://openclipart.org/image/800px/346569"}
-                    alt="Preview da Foto de Perfil"
+                    alt="Foto de Perfil Padrão"
                     className="perfil-foto"
                   />
                 )}
@@ -478,7 +499,7 @@ const VisualizarPerfil = () => {
                       <FaCamera className="icon" />
                       Alterar Foto
                     </label>
-                    {(selectedFile || profile_pic) && (
+                    {(selectedFile || profile_pic || previewUrl) && (
                       <button
                         className="profile-btn remove-btn"
                         onClick={handleRemoveProfilePicture}
@@ -616,7 +637,6 @@ const VisualizarPerfil = () => {
                 )}
               </div>
 
-
               <div className="info-linha">
                 <strong>Contacto</strong>
                 {isEditMode ? (
@@ -638,7 +658,6 @@ const VisualizarPerfil = () => {
                   <p>{contacto}</p>
                 )}
               </div>
-
 
               <div className="info-linha">
                 <strong>Curso</strong>
@@ -673,7 +692,7 @@ const VisualizarPerfil = () => {
           </div>
         </div>
       </div>
-    </div >
+    </div>
   );
 };
 
