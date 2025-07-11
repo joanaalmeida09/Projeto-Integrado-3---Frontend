@@ -22,7 +22,13 @@ function PaginaCompany() {
   useEffect(() => {
     axios
       .get("http://localhost:8000/propostas")
-      .then((res) => setPropostas(res.data))
+
+      .then((res) => {
+        const PropostasValidadas = res.data.filter(
+          (p) => p.validada === true
+        );
+        setPropostas(PropostasValidadas);
+      })
       .catch((err) => console.error("Erro ao buscar propostas:", err));
 
     if (empresaId) {

@@ -31,8 +31,8 @@ const PaginaAdministrador = () => {
           axios.get("http://localhost:8000/propostas"),
           axios.get(`http://localhost:8000/propostas-ocultas/admin/${adminId}`)
         ]);
-
-        setPropostas(resPropostas.data);
+        const newPropostas  = resPropostas.data.filter(p => p.validada === true);
+        setPropostas(newPropostas);
         setPropostasOcultas(resOcultas.data.map(p => p.id_proposta));
       } catch (error) {
         console.error("Erro ao buscar dados:", error);
