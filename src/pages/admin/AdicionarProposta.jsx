@@ -19,10 +19,16 @@ const AdicionarProposta = () => {
   const [email, setemail] = useState("");
   const [departamento, setDepartamento] = useState("");
   const [departamentos, setDepartamentos] = useState([]);
-  const fileinputref = useRef(null);
   const [tiposContrato, settiposContrato] = useState([]);
-
+  const fileinputref = useRef(null);
   const navigate = useNavigate();
+
+  const [errors, setErrors] = useState({
+    nomeproposta: "",
+    prazocandidaturas: "",
+    nomeentrevista: "",
+    email: ""
+  });
 
   useEffect(() => {
     axios.get("http://localhost:8000/tipo_contrato")
@@ -38,6 +44,39 @@ const AdicionarProposta = () => {
       .catch(err => console.error(err));
   }, []);
 
+  // Validações em tempo real
+  useEffect(() => {
+    const novoErros = { ...errors };
+
+    if (nomeproposta && !/^[A-Za-zÀ-ÿ\s]+$/.test(nomeproposta)) {
+      novoErros.nomeproposta = "O nome da proposta deve conter apenas letras.";
+    } else {
+      novoErros.nomeproposta = "";
+    }
+
+    if (nomeentrevista && !/^[A-Za-zÀ-ÿ\s]+$/.test(nomeentrevista)) {
+      novoErros.nomeentrevista = "O nome do contacto deve conter apenas letras.";
+    } else {
+      novoErros.nomeentrevista = "";
+    }
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      novoErros.email = "Email inválido.";
+    } else {
+      novoErros.email = "";
+    }
+
+    const hoje = new Date();
+    const prazo = new Date(prazocandidaturas);
+    if (prazocandidaturas && prazo <= hoje) {
+      novoErros.prazocandidaturas = "A data deve ser posterior a hoje.";
+    } else {
+      novoErros.prazocandidaturas = "";
+    }
+
+    setErrors(novoErros);
+  }, [nomeproposta, nomeentrevista, email, prazocandidaturas]);
+
   const handleFotoChange = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -50,6 +89,12 @@ const AdicionarProposta = () => {
   const handleVoltar = () => navigate(-1);
 
   const handleAdicionar = async () => {
+    const temErros = Object.values(errors).some(msg => msg !== "");
+    if (temErros) {
+      alert("Por favor corrija os erros antes de continuar.");
+      return;
+    }
+
     if (!nomeproposta || !descricao || !tipocontrato || !localtrabalho || !nomeentrevista) {
       alert("Por favor, preencha todos os campos obrigatórios.");
       return;
@@ -84,7 +129,7 @@ const AdicionarProposta = () => {
         competencias_tecnicas: competenciastecnicas,
         email,
         id_departamento: departamento,
-        id_softskill: Softskillsescolhida // ✅ Adicionado
+        id_softskill: Softskillsescolhida
       });
 
       alert("Proposta criada com sucesso!");
@@ -100,7 +145,6 @@ const AdicionarProposta = () => {
     <div className="admin-page">
       <Navbar onSearch={null} />
       <SidebarAdmin activePage="adicionar-proposta" />
-
       <div className="main-content no-padding">
         <div
           className="foto-preview"
@@ -115,20 +159,27 @@ const AdicionarProposta = () => {
             onChange={handleFotoChange}
             style={{ display: 'none' }}
           />
-          {!fotoPreview && (
+          {!fotoPreview ? (
             <div className="foto-placeholder">
               <i className="bi bi-image"></i>
               <span>Adicionar Foto</span>
             </div>
-          )}
-          {fotoPreview && (
+          ) : (
             <img src={fotoPreview} alt="Preview" className="w-100 h-100" style={{ objectFit: "cover" }} />
           )}
         </div>
 
         <div className="formulario-proposta">
-          <div className="form-linha"><label>Nome da Proposta</label><input type="text" value={nomeproposta} onChange={e => setnomeproposta(e.target.value)} /></div>
-          <div className="form-linha"><label>Descrição</label><textarea value={descricao} onChange={e => setdescricao(e.target.value)} /></div>
+          <div className="form-linha">
+            <label>Nome da Proposta</label>
+            <input type="text" value={nomeproposta} onChange={e => setnomeproposta(e.target.value)} />
+            {errors.nomeproposta && <p className="erro-campo">{errors.nomeproposta}</p>}
+          </div>
+
+          <div className="form-linha">
+            <label>Descrição</label>
+            <textarea value={descricao} onChange={e => setdescricao(e.target.value)} />
+          </div>
 
           <div className="form-linha">
             <label>Perfil do Candidato</label>
@@ -150,9 +201,21 @@ const AdicionarProposta = () => {
             </select>
           </div>
 
-          <div className="form-linha"><label>Local de Trabalho</label><input type="text" value={localtrabalho} onChange={e => setlocaltrabalho(e.target.value)} /></div>
-          <div className="form-linha"><label>Prazo para Candidaturas</label><input type="date" value={prazocandidaturas} onChange={e => setprazocandidaturas(e.target.value)} /></div>
-          <div className="form-linha"><label>Competências Técnicas</label><textarea value={competenciastecnicas} onChange={e => setcompetenciastecnicas(e.target.value)} /></div>
+          <div className="form-linha">
+            <label>Local de Trabalho</label>
+            <input type="text" value={localtrabalho} onChange={e => setlocaltrabalho(e.target.value)} />
+          </div>
+
+          <div className="form-linha">
+            <label>Prazo para Candidaturas</label>
+            <input type="date" value={prazocandidaturas} onChange={e => setprazocandidaturas(e.target.value)} />
+            {errors.prazocandidaturas && <p className="erro-campo">{errors.prazocandidaturas}</p>}
+          </div>
+
+          <div className="form-linha">
+            <label>Competências Técnicas</label>
+            <textarea value={competenciastecnicas} onChange={e => setcompetenciastecnicas(e.target.value)} />
+          </div>
 
           <div className="form-linha">
             <label>Competências Softskills</label>
@@ -165,8 +228,18 @@ const AdicionarProposta = () => {
           </div>
 
           <h4 style={{ color: "#3d5278", marginTop: "1rem" }}>Contacto para Entrevista</h4>
-          <div className="form-linha"><label>Nome</label><input type="text" value={nomeentrevista} onChange={e => setnomentrevista(e.target.value)} /></div>
-          <div className="form-linha"><label>Email</label><input type="email" value={email} onChange={e => setemail(e.target.value)} /></div>
+
+          <div className="form-linha">
+            <label>Nome</label>
+            <input type="text" value={nomeentrevista} onChange={e => setnomentrevista(e.target.value)} />
+            {errors.nomeentrevista && <p className="erro-campo">{errors.nomeentrevista}</p>}
+          </div>
+
+          <div className="form-linha">
+            <label>Email</label>
+            <input type="email" value={email} onChange={e => setemail(e.target.value)} />
+            {errors.email && <p className="erro-campo">{errors.email}</p>}
+          </div>
 
           <div className="botoes-form">
             <button onClick={handleVoltar}>Voltar</button>

@@ -228,3 +228,9 @@
   background-color: #2e3f5c;
 }
 
+.erro-campo {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+

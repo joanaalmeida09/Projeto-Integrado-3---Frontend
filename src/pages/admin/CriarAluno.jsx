@@ -23,6 +23,7 @@ const PerfilAluno = () => {
     curso: ""
   });
 
+
   useEffect(() => {
     const fetchCursos = async () => {
       try {
@@ -35,64 +36,42 @@ const PerfilAluno = () => {
     fetchCursos();
   }, []);
 
-  const validarNome = (valor) => {
-    const regex = /^[A-Za-zÀ-ÿ\s]+$/;
-    if (!valor.trim()) return "O nome é obrigatório.";
-    if (!regex.test(valor)) return "O nome deve conter apenas letras e espaços.";
-    return "";
-  };
-
-  const validarIdade = (valor) => {
-    if (!valor) return "A idade é obrigatória.";
-    if (isNaN(valor) || parseInt(valor) <= 0) return "A idade deve ser um número válido.";
-    return "";
-  };
-
-  const validarEmail = (valor) => {
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!valor.trim()) return "O email é obrigatório.";
-    if (!regex.test(valor)) return "Insira um email válido.";
-    return "";
-  };
-
-  const validarContacto = (valor) => {
-    const regex = /^(9|2)\d{8}$/;
-    if (!valor.trim()) return "O contacto é obrigatório.";
-    if (!regex.test(valor)) return "O contacto deve ter 9 dígitos e começar por 2 ou 9.";
-    return "";
-  };
-
-  const validarCurso = (valor) => {
-    if (!valor) return "Selecione um curso.";
-    return "";
-  };
-
   const AdicionarAluno = async () => {
-    const nomeErr = validarNome(nomeCompleto);
-    const idadeErr = validarIdade(idade);
-    const emailErr = validarEmail(email);
-    const contactoErr = validarContacto(contacto);
-    const cursoErr = validarCurso(curso);
+    // Validações
+    const nomeRegex = /^[A-Za-zÀ-ÿ\s]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const contactoRegex = /^(9|2)\d{8}$/;
 
-    const novosErros = {
-      nome: nomeErr,
-      idade: idadeErr,
-      email: emailErr,
-      contacto: contactoErr,
-      curso: cursoErr,
-    };
+    if (!nomeCompleto || !nomeRegex.test(nomeCompleto)) {
+      return Swal.fire("Erro", "O nome deve conter apenas letras e espaços.", "error");
+    }
 
-    setErrors(novosErros);
+    if (!idade || isNaN(idade) || parseInt(idade) <= 0) {
+      return Swal.fire("Erro", "A idade deve ser um número válido maior que 0.", "error");
+    }
 
-    const temErro = Object.values(novosErros).some((msg) => msg !== "");
-    if (temErro) return;
+    if (!emailRegex.test(email)) {
+      return Swal.fire("Erro", "Insira um email válido.", "error");
+    }
+
+    if (!contactoRegex.test(contacto)) {
+      return Swal.fire("Erro", "O contacto deve ter 9 dígitos e começar por 2 ou 9.", "error");
+    }
+
+    if (!curso) {
+      return Swal.fire("Erro", "Por favor, selecione um curso.", "error");
+    }
+
+    const nomeSemEspacos = nomeCompleto.replace(/\s+/g, "");
+    const numerosAleatorios = Math.floor(1000 + Math.random() * 9000);
+    const passwordGerada = nomeSemEspacos + numerosAleatorios;
 
     const alunoData = {
       nome_user: nomeCompleto,
       roleid: 2,
       Idade: idade,
       email: email,
-      password_hash: "1234",
+      password_hash: passwordGerada,
       contacto: contacto,
       curso: curso
     };
@@ -137,83 +116,63 @@ const PerfilAluno = () => {
             <button className="voltar-button" onClick={handleVoltar}>
               <FiArrowLeft />
             </button>
-            <img src="/default-avatar.png" alt="Profile Picture" className="foto-perfil" />
+            <img
+              src="/default-avatar.png"
+              alt="Profile Picture"
+              className="foto-perfil"
+            />
             <h2 className="nome" id="nome">{nomeCompleto}</h2>
             <p className="funcao">Estudante</p>
           </div>
 
           <div className="perfil-lado-direito">
             <h2>Informação Pessoal</h2>
-
             <div className="form-linha">
               <label><strong>Nome Completo</strong></label>
+              <span className="space" />
               <input
                 type="text"
                 placeholder="Escreva o nome completo..."
                 value={nomeCompleto}
-                className={errors.nome ? "erro" : ""}
-                onChange={(e) => {
-                  setNomeCompleto(e.target.value);
-                  setErrors(prev => ({ ...prev, nome: validarNome(e.target.value) }));
-                }}
+                onChange={(e) => setNomeCompleto(e.target.value)}
               />
-              {errors.nome && <span className="erro-msg">{errors.nome}</span>}
             </div>
-
             <div className="form-linha">
               <label><strong>Idade</strong></label>
+              <span className="space" />
               <input
                 type="number"
                 placeholder="Escreva a idade..."
                 value={idade}
-                className={errors.idade ? "erro" : ""}
-                onChange={(e) => {
-                  setIdade(e.target.value);
-                  setErrors(prev => ({ ...prev, idade: validarIdade(e.target.value) }));
-                }}
+                onChange={(e) => setIdade(e.target.value)}
               />
-              {errors.idade && <span className="erro-msg">{errors.idade}</span>}
             </div>
-
             <div className="form-linha">
               <label><strong>Email</strong></label>
+              <span className="space" />
               <input
                 type="email"
                 placeholder="Escreva o email..."
                 value={email}
-                className={errors.email ? "erro" : ""}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  setErrors(prev => ({ ...prev, email: validarEmail(e.target.value) }));
-                }}
+                onChange={(e) => setEmail(e.target.value)}
               />
-              {errors.email && <span className="erro-msg">{errors.email}</span>}
             </div>
-
             <div className="form-linha">
               <label><strong>Contacto</strong></label>
+              <span className="space" />
               <input
                 type="tel"
                 placeholder="Escreva o contacto..."
                 value={contacto}
-                className={errors.contacto ? "erro" : ""}
-                onChange={(e) => {
-                  setContacto(e.target.value);
-                  setErrors(prev => ({ ...prev, contacto: validarContacto(e.target.value) }));
-                }}
+                onChange={(e) => setContacto(e.target.value)}
               />
-              {errors.contacto && <span className="erro-msg">{errors.contacto}</span>}
             </div>
-
             <div className="form-linha">
               <label><strong>Curso</strong></label>
+              <span className="space" />
               <select
                 value={curso}
-                className={errors.curso ? "erro" : ""}
-                onChange={(e) => {
-                  setCurso(e.target.value);
-                  setErrors(prev => ({ ...prev, curso: validarCurso(e.target.value) }));
-                }}
+                onChange={(e) => setCurso(e.target.value)}
               >
                 <option value="" disabled>Selecione um curso</option>
                 {cursos.map((curso2) => (
@@ -222,7 +181,6 @@ const PerfilAluno = () => {
                   </option>
                 ))}
               </select>
-              {errors.curso && <span className="erro-msg">{errors.curso}</span>}
             </div>
 
             <div className="botoes-form">

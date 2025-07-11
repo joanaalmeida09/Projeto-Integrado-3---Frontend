@@ -23,6 +23,7 @@ const EditarProposta = () => {
   const [tiposContrato, settiposContrato] = useState([]);
   const [departamentos, setDepartamentos] = useState([]);
   const [departamentoSelecionado, setDepartamentoSelecionado] = useState("");
+  const [errors, setErrors] = useState({});
 
   const fileInputRef = useRef(null);
 
@@ -44,12 +45,38 @@ const EditarProposta = () => {
       setDepartamentoSelecionado(data.id_departamento);
       setSoftskillSelecionada(data.id_softskill || '');
       setFotoPreview(data.photo_path ? `http://localhost:8000/uploads/${data.photo_path}` : null);
-    }).catch(() => {
-      alert("Erro ao carregar dados da proposta.");
     });
   }, [id]);
 
+  const validateField = (field, value) => {
+    const today = new Date();
+    const errorsCopy = { ...errors };
+
+    switch (field) {
+      case "nomeproposta":
+        errorsCopy.nomeproposta = /^[A-Za-zÀ-ÿ\s]+$/.test(value) ? "" : "Apenas letras são permitidas.";
+        break;
+      case "nomeentrevista":
+        errorsCopy.nomeentrevista = /^[A-Za-zÀ-ÿ\s]+$/.test(value) ? "" : "Nome inválido.";
+        break;
+      case "email":
+        errorsCopy.email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? "" : "Email inválido.";
+        break;
+      case "prazocandidaturas":
+        const prazo = new Date(value);
+        errorsCopy.prazocandidaturas = prazo > today ? "" : "Data deve ser futura.";
+        break;
+      default:
+        break;
+    }
+
+    setErrors(errorsCopy);
+  };
+
   const handleAtualizar = async () => {
+    const temErro = Object.values(errors).some(e => e);
+    if (temErro) return alert("Corrige os erros antes de submeter.");
+
     try {
       const file = fileInputRef.current?.files?.[0];
       let filename = null;
@@ -57,9 +84,7 @@ const EditarProposta = () => {
       if (file) {
         const formData = new FormData();
         formData.append("image", file);
-        const uploadRes = await axios.post("http://localhost:8000/upload/upload", formData, {
-          headers: { "Content-Type": "multipart/form-data" }
-        });
+        const uploadRes = await axios.post("http://localhost:8000/upload/upload", formData);
         filename = uploadRes.data?.file?.filename;
       }
 
@@ -93,40 +118,27 @@ const EditarProposta = () => {
     <div className="admin-page">
       <Navbar />
       <SidebarAdmin activePage="editar-proposta" />
-
       <div className="main-content no-padding">
-        <div
-          className="foto-preview"
-          onClick={() => document.getElementById('input-foto').click()}
-          style={{ backgroundColor: fotoPreview ? "transparent" : "#b3b3b3" }}
-        >
-          <input
-            ref={fileInputRef}
-            id="input-foto"
-            type="file"
-            accept="image/*"
-            onChange={e => {
-              const file = e.target.files[0];
-              if (file) {
-                const reader = new FileReader();
-                reader.onload = () => setFotoPreview(reader.result);
-                reader.readAsDataURL(file);
-              }
-            }}
-            style={{ display: 'none' }}
-          />
-          {fotoPreview ? (
-            <img src={fotoPreview} alt="Pré-visualização" className="w-100 h-100" style={{ objectFit: 'cover' }} />
-          ) : (
-            <div className="foto-placeholder">
-              <i className="bi bi-image"></i>
-              <span>Adicionar Foto</span>
-            </div>
-          )}
+        <div className="foto-preview" onClick={() => document.getElementById('input-foto').click()}>
+          <input ref={fileInputRef} id="input-foto" type="file" accept="image/*" style={{ display: 'none' }} onChange={e => {
+            const file = e.target.files[0];
+            if (file) {
+              const reader = new FileReader();
+              reader.onload = () => setFotoPreview(reader.result);
+              reader.readAsDataURL(file);
+            }
+          }} />
+          {fotoPreview ? <img src={fotoPreview} alt="Pré-visualização" className="w-100 h-100" style={{ objectFit: 'cover' }} /> :
+            <div className="foto-placeholder"><i className="bi bi-image"></i><span>Adicionar Foto</span></div>}
         </div>
 
         <div className="formulario-proposta">
-          <div className="form-linha"><label>Nome da Proposta</label><input type="text" value={nomeproposta} onChange={e => setnomeproposta(e.target.value)} /></div>
+          <div className="form-linha">
+            <label>Nome da Proposta</label>
+            <input type="text" value={nomeproposta} onChange={e => { setnomeproposta(e.target.value); validateField("nomeproposta", e.target.value); }} />
+            {errors.nomeproposta && <span className="erro">{errors.nomeproposta}</span>}
+          </div>
+
           <div className="form-linha"><label>Descrição</label><textarea value={descricao} onChange={e => setdescricao(e.target.value)} /></div>
 
           <div className="form-linha">
@@ -150,7 +162,13 @@ const EditarProposta = () => {
           </div>
 
           <div className="form-linha"><label>Local de Trabalho</label><input type="text" value={localtrabalho} onChange={e => setlocaltrabalho(e.target.value)} /></div>
-          <div className="form-linha"><label>Prazo para Candidaturas</label><input type="date" value={prazocandidaturas} onChange={e => setprazocandidaturas(e.target.value)} /></div>
+
+          <div className="form-linha">
+            <label>Prazo para Candidaturas</label>
+            <input type="date" value={prazocandidaturas} onChange={e => { setprazocandidaturas(e.target.value); validateField("prazocandidaturas", e.target.value); }} />
+            {errors.prazocandidaturas && <span className="erro">{errors.prazocandidaturas}</span>}
+          </div>
+
           <div className="form-linha"><label>Competências Técnicas</label><textarea value={competenciastecnicas} onChange={e => setcompetenciastecnicas(e.target.value)} /></div>
 
           <div className="form-linha">
@@ -158,16 +176,24 @@ const EditarProposta = () => {
             <select value={softskillSelecionada} onChange={e => setSoftskillSelecionada(e.target.value)}>
               <option value="">Selecione uma opção</option>
               {softskills.map(skill => (
-                <option key={skill.id_competencia_skill} value={skill.id_competencia_skill}>
-                  {skill.nome_competencia_skill}
-                </option>
+                <option key={skill.id_competencia_skill} value={skill.id_competencia_skill}>{skill.nome_competencia_skill}</option>
               ))}
             </select>
           </div>
 
           <h4 style={{ color: "#3d5278", marginTop: "1rem" }}>Contacto para Entrevista</h4>
-          <div className="form-linha"><label>Nome</label><input type="text" value={nomeentrevista} onChange={e => setnomentrevista(e.target.value)} /></div>
-          <div className="form-linha"><label>Email</label><input type="email" value={email} onChange={e => setemail(e.target.value)} /></div>
+
+          <div className="form-linha">
+            <label>Nome</label>
+            <input type="text" value={nomeentrevista} onChange={e => { setnomeentrevista(e.target.value); validateField("nomeentrevista", e.target.value); }} />
+            {errors.nomeentrevista && <span className="erro">{errors.nomeentrevista}</span>}
+          </div>
+
+          <div className="form-linha">
+            <label>Email</label>
+            <input type="email" value={email} onChange={e => { setemail(e.target.value); validateField("email", e.target.value); }} />
+            {errors.email && <span className="erro">{errors.email}</span>}
+          </div>
 
           <div className="botoes-form">
             <button onClick={() => navigate(-1)}>Voltar</button>

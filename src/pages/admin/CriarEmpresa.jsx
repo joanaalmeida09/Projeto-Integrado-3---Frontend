@@ -47,100 +47,104 @@ const CriarEmpresa = () => {
     if (temErro) return;
 
     try {
+      const nomeSemEspacos = nome.replace(/\s+/g, "");
+      const numerosAleatorios = Math.floor(1000 + Math.random() * 9000);
+      const passwordGerada = nomeSemEspacos + numerosAleatorios;
+
       await axios.post("http://localhost:8000/users", {
         nome_user: nome,
         email,
         contacto,
-        password_hash: "1234",
+        password_hash: passwordGerada,
         roleid: 1
       });
 
-      Swal.fire({
-        icon: "success",
-        title: "Empresa criada com sucesso!"
-      });
+    Swal.fire({
+      icon: "success",
+      title: "Empresa criada com sucesso!"
+    });
 
-      navigate("/gestao-utilizadores?tab=empresas");
-    } catch (error) {
-      console.error("Erro ao criar empresa:", error);
-      Swal.fire({
-        icon: "error",
-        title: "Erro",
-        text: "Não foi possível criar a empresa."
-      });
-    }
-  };
+    navigate("/gestao-utilizadores?tab=empresas");
+  } catch (error) {
+    console.error("Erro ao criar empresa:", error);
+    Swal.fire({
+      icon: "error",
+      title: "Erro",
+      text: "Não foi possível criar a empresa."
+    });
+  }
+};
 
-  return (
-    <div className="perfil-container">
-      <Navbar />
+return (
+  <div className="perfil-container">
+    <Navbar />
 
-      <div className="perfil-wrapper">
-        <div className="perfil-lado-esquerdo">
-          <button className="voltar-button" onClick={() => navigate("/gestao-utilizadores?tab=empresas")}>
-            <FiArrowLeft />
-          </button>
-          <img src="/default-avatar.png" alt="Profile" className="foto-perfil" />
-          <h2 className="nome">{nome}</h2>
-          <p className="funcao">Empresa</p>
+    <div className="perfil-wrapper">
+      <div className="perfil-lado-esquerdo">
+        <button className="voltar-button" onClick={() => navigate("/gestao-utilizadores?tab=empresas")}>
+          <FiArrowLeft />
+        </button>
+        <img src="/default-avatar.png" alt="Profile" className="foto-perfil" />
+        <h2 className="nome">{nome}</h2>
+        <p className="funcao">Empresa</p>
+      </div>
+
+      <div className="perfil-lado-direito">
+        <h2>Informação da Empresa</h2>
+
+        <div className="form-linha">
+          <label><strong>Nome</strong></label>
+          <input
+            type="text"
+            placeholder="Escreva o nome da empresa..."
+            value={nome}
+            className={errors.nome ? "erro" : ""}
+            onChange={(e) => {
+              setNome(e.target.value);
+              setErrors(prev => ({ ...prev, nome: validarNome(e.target.value) }));
+            }}
+          />
+          {errors.nome && <span className="erro-msg">{errors.nome}</span>}
         </div>
 
-        <div className="perfil-lado-direito">
-          <h2>Informação da Empresa</h2>
+        <div className="form-linha">
+          <label><strong>Email</strong></label>
+          <input
+            type="email"
+            placeholder="Escreva o email..."
+            value={email}
+            className={errors.email ? "erro" : ""}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setErrors(prev => ({ ...prev, email: validarEmail(e.target.value) }));
+            }}
+          />
+          {errors.email && <span className="erro-msg">{errors.email}</span>}
+        </div>
 
-          <div className="form-linha">
-            <label><strong>Nome</strong></label>
-            <input
-              type="text"
-              placeholder="Escreva o nome da empresa..."
-              value={nome}
-              className={errors.nome ? "erro" : ""}
-              onChange={(e) => {
-                setNome(e.target.value);
-                setErrors(prev => ({ ...prev, nome: validarNome(e.target.value) }));
-              }}
-            />
-            {errors.nome && <span className="erro-msg">{errors.nome}</span>}
-          </div>
+        <div className="form-linha">
+          <label><strong>Contacto</strong></label>
+          <input
+            type="tel"
+            placeholder="Escreva o contacto..."
+            value={contacto}
+            className={errors.contacto ? "erro" : ""}
+            onChange={(e) => {
+              setContacto(e.target.value);
+              setErrors(prev => ({ ...prev, contacto: validarContacto(e.target.value) }));
+            }}
+          />
+          {errors.contacto && <span className="erro-msg">{errors.contacto}</span>}
+        </div>
 
-          <div className="form-linha">
-            <label><strong>Email</strong></label>
-            <input
-              type="email"
-              placeholder="Escreva o email..."
-              value={email}
-              className={errors.email ? "erro" : ""}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setErrors(prev => ({ ...prev, email: validarEmail(e.target.value) }));
-              }}
-            />
-            {errors.email && <span className="erro-msg">{errors.email}</span>}
-          </div>
-
-          <div className="form-linha">
-            <label><strong>Contacto</strong></label>
-            <input
-              type="tel"
-              placeholder="Escreva o contacto..."
-              value={contacto}
-              className={errors.contacto ? "erro" : ""}
-              onChange={(e) => {
-                setContacto(e.target.value);
-                setErrors(prev => ({ ...prev, contacto: validarContacto(e.target.value) }));
-              }}
-            />
-            {errors.contacto && <span className="erro-msg">{errors.contacto}</span>}
-          </div>
-
-          <div className="botoes-form">
-            <button onClick={() => navigate("/gestao-utilizadores?tab=empresas")}>Voltar</button>
-            <button onClick={handleCriarEmpresa}>Adicionar Empresa</button>
-          </div>
+        <div className="botoes-form">
+          <button onClick={() => navigate("/gestao-utilizadores?tab=empresas")}>Voltar</button>
+          <button onClick={handleCriarEmpresa}>Adicionar Empresa</button>
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 };
 
 export default CriarEmpresa;
