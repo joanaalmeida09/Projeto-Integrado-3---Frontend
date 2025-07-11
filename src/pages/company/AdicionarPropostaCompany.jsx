@@ -69,6 +69,7 @@ const AdicionarPropostaCompany = () => {
 
       const uploadRes = await axios.post("http://localhost:8000/upload/upload", formData);
       const filename = uploadRes.data?.file?.filename;
+      if (!filename) throw new Error("Falha no upload da imagem");
 
       await axios.post("http://localhost:8000/propostas", {
         user_id: 1,
@@ -84,7 +85,8 @@ const AdicionarPropostaCompany = () => {
         prazo_candidatura: prazo,
         competencias_tecnicas: tecnicas,
         email,
-        id_departamento: perfil
+        id_departamento: perfil,
+        id_softskill: softskillsEscolhida
       });
 
       Swal.fire({

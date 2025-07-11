@@ -10,7 +10,6 @@ const SidebarEstudante = ({ activePage }) => {
         className={`btn ${activePage === "propostas" ? "active" : ""}`}
         onClick={() => navigate("/estudante")}
       >
-        <i className="bi bi-briefcase-fill"></i>
         Propostas
       </button>
 
@@ -18,7 +17,6 @@ const SidebarEstudante = ({ activePage }) => {
         className={`btn ${activePage === "favoritos" ? "active" : ""}`}
         onClick={() => navigate("/favoritos")}
       >
-        <i className="bi bi-heart-fill"></i>
         Favoritos
       </button>
     </div>

@@ -4,9 +4,11 @@ import SidebarEstudante from "./SidebarEstudante";
 import { useNavigate } from "react-router-dom";
 import BootstrapCard from "../../components/card";
 import Navbar from "../../components/navbar";
+import Swal from 'sweetalert2';
 
 const Favoritos = () => {
   const [favoritos, setFavoritos] = useState([]);
+  const [favoritosIds, setFavoritosIds] = useState([]);
   const [pesquisa, setPesquisa] = useState("");
   const navigate = useNavigate();
 
@@ -17,9 +19,9 @@ const Favoritos = () => {
       return;
     }
 
-    axios
-      .get(`http://localhost:8000/favoritos/${userData.user_id}`)
-      .then((res) => {
+    const fetchFavoritos = async () => {
+      try {
+        const res = await axios.get(`http://localhost:8000/favoritos/${userData.user_id}`);
         const vistos = new Set();
         const unicos = res.data.filter((p) => {
           if (!vistos.has(p.id_proposta)) {
@@ -30,22 +32,59 @@ const Favoritos = () => {
         });
 
         setFavoritos(unicos);
-      })
-      .catch((err) => console.error("Erro ao buscar favoritos:", err));
+        setFavoritosIds(unicos.map((p) => p.id_proposta));
+      } catch (err) {
+        console.error("Erro ao buscar favoritos:", err);
+      }
+    };
+
+    fetchFavoritos();
   }, [navigate]);
 
-  const removerFavorito = async (propostaId) => {
+  const toggleFavorito = async (propostaId) => {
     const userData = JSON.parse(localStorage.getItem("userData"));
-    try {
-      await axios.delete("http://localhost:8000/favoritos/remove", {
-        data: {
-          userId: userData.user_id,
-          propostaId: propostaId,
-        },
-      });
-      setFavoritos((prev) => prev.filter((p) => p.id_proposta !== propostaId));
-    } catch (err) {
-      console.error("Erro ao remover dos favoritos:", err);
+    if (!userData) return;
+
+    const isFavorito = favoritosIds.includes(propostaId);
+
+    const resultado = await Swal.fire({
+      title: isFavorito
+        ? "Deseja remover esta proposta dos favoritos?"
+        : "Deseja adicionar esta proposta aos favoritos?",
+      showDenyButton: true,
+      confirmButtonText: isFavorito ? "Remover" : "Adicionar",
+      denyButtonText: "Cancelar",
+      customClass: {
+        confirmButton: 'btn-swal-confirm',
+        denyButton: 'btn-swal-deny'
+      },
+      buttonsStyling: false
+    });
+
+    if (resultado.isConfirmed) {
+      try {
+        if (isFavorito) {
+          await axios.delete("http://localhost:8000/favoritos/remove", {
+            data: {
+              userId: userData.user_id,
+              propostaId: propostaId,
+            },
+          });
+          setFavoritos((prev) => prev.filter((p) => p.id_proposta !== propostaId));
+          setFavoritosIds((prev) => prev.filter((id) => id !== propostaId));
+          Swal.fire("Removida dos favoritos!", "", "success");
+        } else {
+          await axios.post("http://localhost:8000/favoritos/add", {
+            userId: userData.user_id,
+            propostaId,
+          });
+          setFavoritosIds((prev) => [...prev, propostaId]);
+          Swal.fire("Adicionada aos favoritos!", "", "success");
+        }
+      } catch (err) {
+        console.error("Erro ao alternar favorito:", err);
+        Swal.fire("Erro!", "Não foi possível alterar o favorito.", "error");
+      }
     }
   };
 
@@ -68,23 +107,23 @@ const Favoritos = () => {
                 photoUrl={p.photo_path}
                 title={p.titulo}
                 description={p.descricao}
-                onView={() =>
-                  navigate(`/proposta-estudante/${p.id_proposta}`)
-                }
+                onView={() => navigate(`/proposta-estudante/${p.id_proposta}`)}
               >
-                <button
-                  className="star-button"
+                <div
+                  className="circle-favorito"
                   onClick={(e) => {
                     e.stopPropagation();
-                    removerFavorito(p.id_proposta);
+                    toggleFavorito(p.id_proposta);
                   }}
                 >
-                  ★
-                </button>
+                  {favoritosIds.includes(p.id_proposta) ? "★" : "☆"}
+                </div>
               </BootstrapCard>
             ))
           ) : (
-            <p>Não tens propostas favoritas ainda.</p>
+            <p style={{ marginTop: '1rem', color: '#888' }}>
+              Não tens propostas favoritas ainda.
+            </p>
           )}
         </div>
       </div>

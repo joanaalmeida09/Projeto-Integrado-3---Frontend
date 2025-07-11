@@ -188,3 +188,26 @@
   transform: scale(1.2);
 }
 
+.btn-swal-confirm {
+  background-color: #000000;
+  color: white;
+  font-weight: bold;
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  margin: 0 8px;
+}
+
+.btn-swal-deny {
+  background-color: #e74c3c;
+  color: white;
+  font-weight: bold;
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  margin: 0 8px;
+}
+
+
