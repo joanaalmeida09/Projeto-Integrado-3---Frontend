@@ -18,12 +18,9 @@ import Navbar from "../../components/navbar";
 
 const VisualizarPerfil = () => {
   const navigate = useNavigate();
-
-  // Get user ID from localStorage
   const userData = localStorage.getItem("userData");
   const id = userData ? JSON.parse(userData).user_id : null;
 
-  // States
   const [nomeCompleto, setNomeCompleto] = useState("");
   const [idade, setIdade] = useState("");
   const [email, setEmail] = useState("");
@@ -32,8 +29,13 @@ const VisualizarPerfil = () => {
   const [cursos, setCursos] = useState([]);
   const [profile_pic, setProfilePic] = useState("");
   const fileInputRef = useRef(null);
+  const [errors, setErrors] = useState({
+    nomeCompleto: "",
+    idade: "",
+    email: "",
+    contacto: "",
+  });
 
-  // Edit mode states
   const [isEditMode, setIsEditMode] = useState(false);
   const [editData, setEditData] = useState({
     nomeCompleto: "",
@@ -43,10 +45,10 @@ const VisualizarPerfil = () => {
     curso: "",
   });
 
-  // Profile picture states
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
+
 
   // Fetch student data
   useEffect(() => {
@@ -64,7 +66,7 @@ const VisualizarPerfil = () => {
         setNomeCompleto(estudanteData.nome_user || "");
         setIdade(estudanteData.Idade || "");
         setEmail(estudanteData.email || "");
-        setContacto(estudanteData.Contacto || "");
+        setContacto(estudanteData.contacto || "");
         console.log("Profile picture:", estudanteData);
         setProfilePic(estudanteData.profile_pic || "");
 
@@ -75,7 +77,7 @@ const VisualizarPerfil = () => {
           nomeCompleto: estudanteData.nome_user || "",
           idade: estudanteData.Idade || "",
           email: estudanteData.email || "",
-          contacto: estudanteData.Contacto || "",
+          contacto: estudanteData.contacto || "",
           curso: "",
         });
       } catch (error) {
@@ -160,13 +162,10 @@ const VisualizarPerfil = () => {
         });
         return;
       } else {
-        const response = await axios.post(
-          `http://localhost:8000/remocao_estudante/`,
-          {
-            USER_ID: userId,
-            VALIDACAO_REMOCAO: false,
-          }
-        );
+        const response = await axios.post("http://localhost:8000/remocao_estudante/", {
+          USER_ID: userId,
+          VALIDACAO_REMOCAO: false
+        });
 
         if (response.status === 201) {
           Swal.fire({
@@ -217,7 +216,10 @@ const VisualizarPerfil = () => {
   // Handle input changes
   const handleInputChange = (field, value) => {
     setEditData((prev) => ({ ...prev, [field]: value }));
+    validateField(field, value);
   };
+
+
 
   // Handle file selection
   const handleFileSelect = (event) => {
@@ -301,14 +303,13 @@ const VisualizarPerfil = () => {
         console.log("Profile picture filename:", profilePicFilename);
       }
 
-      // Update user data
       const updateUserResponse = await axios.put(
         `http://localhost:8000/users/${id}`,
         {
           nome_user: editData.nomeCompleto,
           Idade: editData.idade,
           email: editData.email,
-          Contacto: editData.contacto,
+          Contacto: editData.contacto, // <- usa o mesmo que está no fetch
           profile_pic: profilePicFilename,
         }
       );
@@ -318,17 +319,19 @@ const VisualizarPerfil = () => {
       // Update course if changed
       if (editData.curso !== curso) {
         try {
-          // First, remove existing course association
           await axios.delete(`http://localhost:8000/aluno_curso/${id}`);
         } catch (deleteError) {
-          console.log("No existing course association to delete:", deleteError);
+          if (deleteError.response?.status !== 404) {
+            console.error("Erro inesperado ao remover curso:", deleteError);
+            throw deleteError;
+          }
         }
 
         // Then add new course association if a course is selected
         if (editData.curso) {
           await axios.post(`http://localhost:8000/aluno_curso/`, {
-            user_id: parseInt(id, 10),
-            id_curso: editData.curso,
+            ID_CURSO: editData.curso,
+            id_user: parseInt(id, 10),
           });
         }
       }
@@ -363,6 +366,44 @@ const VisualizarPerfil = () => {
     }
   };
 
+  const validateField = (field, value) => {
+    let error = "";
+
+    switch (field) {
+      case "nomeCompleto":
+        if (!/^[A-Za-zÀ-ÿ\s]+$/.test(value)) {
+          error = "O nome deve conter apenas letras.";
+        }
+        break;
+      case "idade":
+        if (!/^\d+$/.test(value) || parseInt(value, 10) <= 0) {
+          error = "A idade deve ser um número positivo.";
+        }
+        break;
+      case "email":
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          error = "Email inválido.";
+        }
+        break;
+      case "contacto":
+        if (!/^[0-9]{9}$/.test(value) || !/^(9[1236]|2[1-9])/.test(value)) {
+          error = "O contacto deve ter 9 dígitos e ser português.";
+        }
+        break;
+      default:
+        break;
+    }
+
+    setErrors((prev) => ({ ...prev, [field]: error }));
+  };
+
+
+  const hasValidationErrors = () => {
+    return Object.values(errors).some((e) => e !== "");
+  };
+
+
+
   // Don't render if no user ID is available
   if (!id) {
     return (
@@ -392,7 +433,16 @@ const VisualizarPerfil = () => {
         <div className="perfil-container">
           <div className="perfil-wrapper">
             <div className="perfil-lado-esquerdo">
-              <button className="voltar-button" onClick={() => navigate(-1)}>
+              <button
+                className="voltar-button"
+                onClick={() => {
+                  if (isEditMode) {
+                    setIsEditMode(false); // Volta para "Informação Pessoal"
+                  } else {
+                    navigate("/estudante"); // Vai para a página de propostas
+                  }
+                }}
+              >
                 <FiArrowLeft />
               </button>
 
@@ -505,15 +555,20 @@ const VisualizarPerfil = () => {
               <div className="info-linha">
                 <strong>Nome Completo</strong>
                 {isEditMode ? (
-                  <input
-                    type="text"
-                    value={editData.nomeCompleto}
-                    onChange={(e) =>
-                      handleInputChange("nomeCompleto", e.target.value)
-                    }
-                    className="edit-input"
-                    placeholder="Digite o nome completo"
-                  />
+                  <>
+                    <input
+                      type="text"
+                      value={editData.nomeCompleto}
+                      onChange={(e) =>
+                        handleInputChange("nomeCompleto", e.target.value)
+                      }
+                      className="edit-input"
+                      placeholder="Digite o nome completo"
+                    />
+                    {errors.nomeCompleto && (
+                      <span className="input-error">{errors.nomeCompleto}</span>
+                    )}
+                  </>
                 ) : (
                   <p>{nomeCompleto}</p>
                 )}
@@ -522,15 +577,20 @@ const VisualizarPerfil = () => {
               <div className="info-linha">
                 <strong>Idade</strong>
                 {isEditMode ? (
-                  <input
-                    type="number"
-                    value={editData.idade}
-                    onChange={(e) => handleInputChange("idade", e.target.value)}
-                    className="edit-input"
-                    placeholder="Digite a idade"
-                    min="16"
-                    max="100"
-                  />
+                  <>
+                    <input
+                      type="number"
+                      value={editData.idade}
+                      onChange={(e) => handleInputChange("idade", e.target.value)}
+                      className="edit-input"
+                      placeholder="Digite a idade"
+                      min="16"
+                      max="100"
+                    />
+                    {errors.idade && (
+                      <span className="input-error">{errors.idade}</span>
+                    )}
+                  </>
                 ) : (
                   <p>{idade}</p>
                 )}
@@ -539,34 +599,46 @@ const VisualizarPerfil = () => {
               <div className="info-linha">
                 <strong>Email</strong>
                 {isEditMode ? (
-                  <input
-                    type="email"
-                    value={editData.email}
-                    onChange={(e) => handleInputChange("email", e.target.value)}
-                    className="edit-input"
-                    placeholder="Digite o email"
-                  />
+                  <>
+                    <input
+                      type="email"
+                      value={editData.email}
+                      onChange={(e) => handleInputChange("email", e.target.value)}
+                      className="edit-input"
+                      placeholder="Digite o email"
+                    />
+                    {errors.email && (
+                      <span className="input-error">{errors.email}</span>
+                    )}
+                  </>
                 ) : (
                   <p>{email}</p>
                 )}
               </div>
 
+
               <div className="info-linha">
                 <strong>Contacto</strong>
                 {isEditMode ? (
-                  <input
-                    type="text"
-                    value={editData.contacto}
-                    onChange={(e) =>
-                      handleInputChange("contacto", e.target.value)
-                    }
-                    className="edit-input"
-                    placeholder="Digite o contacto"
-                  />
+                  <>
+                    <input
+                      type="text"
+                      value={editData.contacto}
+                      onChange={(e) =>
+                        handleInputChange("contacto", e.target.value)
+                      }
+                      className="edit-input"
+                      placeholder="Digite o contacto"
+                    />
+                    {errors.contacto && (
+                      <span className="input-error">{errors.contacto}</span>
+                    )}
+                  </>
                 ) : (
                   <p>{contacto}</p>
                 )}
               </div>
+
 
               <div className="info-linha">
                 <strong>Curso</strong>
@@ -601,7 +673,7 @@ const VisualizarPerfil = () => {
           </div>
         </div>
       </div>
-    </div>
+    </div >
   );
 };
 

@@ -21,6 +21,7 @@ const VerPropostaEstudante = () => {
     const fetchProposta = async () => {
       try {
         const res = await axios.get(`http://localhost:8000/propostas/${id}`);
+        console.log(res.data);
         setProposta(res.data);
       } catch (error) {
         console.error("Erro ao buscar proposta:", error);
@@ -35,7 +36,6 @@ const VerPropostaEstudante = () => {
   return (
     <div className="student-page">
       <Navbar placeholder="Proposta" />
-
       <SidebarEstudante activePage="propostas" />
 
       <div className="main-content no-padding">
@@ -43,7 +43,7 @@ const VerPropostaEstudante = () => {
           className="foto-preview"
           style={{
             backgroundImage: proposta.photo_path
-              ? `url(http://localhost:8000/uploads/${proposta.photo_path})`
+              ? `url(http://localhost:8000/uploads/${encodeURIComponent(proposta.photo_path)})`
               : "url('/assets/img/imagem_proposta.png')",
           }}
         >
@@ -59,12 +59,14 @@ const VerPropostaEstudante = () => {
           {[
             { label: "Nome da Proposta", value: proposta.titulo },
             { label: "Descrição", value: proposta.descricao },
-            { label: "Perfil do Candidato", value: proposta.perfil_candidato },
-            { label: "Tipo de Contrato", value: proposta.tipo_contrato_nome || "N/A" }, // Vem do JOIN
+            { label: "Perfil do Candidato", value: proposta.perfil_candidato || "N/A" },
+            { label: "Tipo de Contrato", value: proposta.tipo_contrato || "N/A" },
             { label: "Local de Trabalho", value: proposta.localtrabalho },
-            { label: "Prazo para Candidaturas", value: proposta.prazo_candidatura?.slice(0, 10) },
+            {
+              label: "Prazo para Candidaturas",
+              value: proposta.prazo_candidatura?.slice(0, 10),
+            },
             { label: "Competências Técnicas", value: proposta.competencias_tecnicas },
-            // { label: "Competências Softskills", value: proposta.competencias_softskills }, // ⚠️ Remover ou criar no DB
           ].map((field, i) => (
             <div className="form-linha" key={i}>
               <label>{field.label}</label>
