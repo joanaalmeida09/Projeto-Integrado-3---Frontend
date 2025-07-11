@@ -18,7 +18,9 @@ const GestaoEmpresas = () => {
     const fetchEmpresas = async () => {
       try {
         const response = await axios.get("http://localhost:8000/users");
-        const empresasData = response.data.filter(empresa => empresa.roleid === 1);
+        const empresasData = response.data.filter(
+          (empresa) => empresa.roleid === 1
+        );
         setEmpresas(empresasData);
       } catch (error) {
         console.error("Erro ao buscar empresas:", error);
@@ -32,7 +34,9 @@ const GestaoEmpresas = () => {
     const fetchPropostasPorAceitar = async () => {
       try {
         const response = await axios.get("http://localhost:8000/propostas");
-        const propostasData = response.data.filter(proposta => proposta.validada === false);
+        const propostasData = response.data.filter(
+          (proposta) => proposta.validada === false
+        );
         setPropostasPorAceitar(propostasData);
       } catch (error) {
         console.error("Erro ao buscar propostas por aceitar:", error);
@@ -46,8 +50,13 @@ const GestaoEmpresas = () => {
 
   const aprovarProposta = (proposta) => async () => {
     try {
-      await axios.put(`http://localhost:8000/propostas/${proposta.id_proposta}`, { validada: true });
-      setPropostasPorAceitar(prev => prev.filter(p => p.id_proposta !== proposta.id_proposta));
+      await axios.put(
+        `http://localhost:8000/propostas/${proposta.id_proposta}`,
+        { validada: true }
+      );
+      setPropostasPorAceitar((prev) =>
+        prev.filter((p) => p.id_proposta !== proposta.id_proposta)
+      );
       alert("Proposta aprovada com sucesso!");
     } catch (error) {
       console.error("Erro ao aprovar proposta:", error);
@@ -57,9 +66,15 @@ const GestaoEmpresas = () => {
 
   const rejeitarProposta = (proposta) => async () => {
     try {
-      await axios.delete(`http://localhost:8000/propostaCompetenciasRoute/${proposta.id_proposta}`);
-      await axios.delete(`http://localhost:8000/propostas/${proposta.id_proposta}`);
-      setPropostasPorAceitar(prev => prev.filter(p => p.id_proposta !== proposta.id_proposta));
+      await axios.delete(
+        `http://localhost:8000/propostaCompetenciasRoute/${proposta.id_proposta}`
+      );
+      await axios.delete(
+        `http://localhost:8000/propostas/${proposta.id_proposta}`
+      );
+      setPropostasPorAceitar((prev) =>
+        prev.filter((p) => p.id_proposta !== proposta.id_proposta)
+      );
       alert("Proposta rejeitada com sucesso!");
     } catch (error) {
       console.error("Erro ao rejeitar proposta:", error);
@@ -69,7 +84,9 @@ const GestaoEmpresas = () => {
 
   // Function to get proposals for a specific company
   const getPropostasForEmpresa = (empresaId) => {
-    return propostasporaceitar.filter(proposta => proposta.id_empresa === empresaId);
+    return propostasporaceitar.filter(
+      (proposta) => proposta.id_empresa === empresaId
+    );
   };
 
   // Function to toggle dropdown
@@ -78,14 +95,18 @@ const GestaoEmpresas = () => {
   };
 
   // Filter empresas based on search term
-  const filteredEmpresas = empresas.filter(empresa => 
-    empresa.nome_user.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    empresa.email.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredEmpresas = empresas.filter(
+    (empresa) =>
+      empresa.nome_user.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      empresa.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   if (loading) {
     return (
-      <div className="admin-page-wrapper" style={{ display: "flex", backgroundColor: "#F6F7F9" }}>
+      <div
+        className="admin-page-wrapper"
+        style={{ display: "flex", backgroundColor: "#F6F7F9" }}
+      >
         <SidebarAdmin activePage="gestao-empresas" />
         <div className="admin-page">
           <Navbar onSearch={setSearchTerm} />
@@ -99,7 +120,10 @@ const GestaoEmpresas = () => {
 
   if (error) {
     return (
-      <div className="admin-page-wrapper" style={{ display: "flex", backgroundColor: "#F6F7F9" }}>
+      <div
+        className="admin-page-wrapper"
+        style={{ display: "flex", backgroundColor: "#F6F7F9" }}
+      >
         <SidebarAdmin activePage="gestao-empresas" />
         <div className="admin-page">
           <Navbar onSearch={setSearchTerm} />
@@ -112,7 +136,10 @@ const GestaoEmpresas = () => {
   }
 
   return (
-    <div className="admin-page-wrapper" style={{ display: "flex", backgroundColor: "#F6F7F9" }}>
+    <div
+      className="admin-page-wrapper"
+      style={{ display: "flex", backgroundColor: "#F6F7F9" }}
+    >
       {/* Sidebar */}
       <SidebarAdmin activePage="gestao-empresas" />
 
@@ -124,7 +151,7 @@ const GestaoEmpresas = () => {
         {/* Conteúdo principal */}
         <div className="main-content no-padding">
           <h3 className="titulo-empresas">Gestão de Empresas</h3>
-          
+
           <div className="conteudo-empresas">
             <div className="empresas-table">
               {/* Table Header */}
@@ -144,9 +171,11 @@ const GestaoEmpresas = () => {
               <div className="empresas-body">
                 {filteredEmpresas.length > 0 ? (
                   filteredEmpresas.map((empresa) => {
-                    const empresaPropostas = getPropostasForEmpresa(empresa.user_id);
+                    const empresaPropostas = getPropostasForEmpresa(
+                      empresa.user_id
+                    );
                     const isExpanded = expandedEmpresa === empresa.user_id;
-                    
+
                     return (
                       <div key={empresa.user_id} className="empresa-container">
                         <div className="empresa-row">
@@ -155,7 +184,9 @@ const GestaoEmpresas = () => {
                               <Building size={20} />
                             </div>
                             <div className="empresa-details">
-                              <p className="empresa-nome">{empresa.nome_user}</p>
+                              <p className="empresa-nome">
+                                {empresa.nome_user}
+                              </p>
                               <p className="empresa-tipo">Empresa</p>
                             </div>
                           </div>
@@ -164,16 +195,20 @@ const GestaoEmpresas = () => {
                           </div>
                           <div className="empresa-propostas-count">
                             <span>{empresaPropostas.length} proposta(s)</span>
-                            <button 
+                            <button
                               className="dropdown-btn"
                               onClick={() => toggleDropdown(empresa.user_id)}
                               disabled={empresaPropostas.length === 0}
                             >
-                              {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                              {isExpanded ? (
+                                <ChevronUp size={16} />
+                              ) : (
+                                <ChevronDown size={16} />
+                              )}
                             </button>
                           </div>
                         </div>
-                        
+
                         {/* Dropdown Content */}
                         {isExpanded && (
                           <div className="dropdown-content">
@@ -183,10 +218,17 @@ const GestaoEmpresas = () => {
                                   <h4>Propostas Submetidas</h4>
                                 </div>
                                 {empresaPropostas.map((proposta) => (
-                                  <div key={proposta.id_proposta} className="proposta-card">
+                                  <div
+                                    key={proposta.id_proposta}
+                                    className="proposta-card"
+                                  >
                                     <div className="proposta-image">
-                                      <img 
-                                        src={proposta.photo_path ? `http://localhost:8000/uploads/${proposta.photo_path}` : defaultImg}
+                                      <img
+                                        src={
+                                          proposta.photo_path
+                                            ? `http://localhost:8000/uploads/${proposta.photo_path}`
+                                            : defaultImg
+                                        }
                                         alt={proposta.titulo || "Proposta"}
                                         onError={(e) => {
                                           e.target.src = defaultImg;
@@ -194,15 +236,34 @@ const GestaoEmpresas = () => {
                                       />
                                     </div>
                                     <div className="proposta-details">
-                                      <h5 className="proposta-title">{proposta.titulo || "Título da Proposta"}</h5>
-                                      <p className="proposta-category">{proposta.categoria || "Categoria da Proposta"}</p>
+                                      <h5 className="proposta-title">
+                                        {proposta.titulo ||
+                                          "Título da Proposta"}
+                                      </h5>
+                                      <p className="proposta-category">
+                                        {proposta.categoria ||
+                                          "Categoria da Proposta"}
+                                      </p>
                                     </div>
                                     <div className="proposta-actions">
-                                      <button className="btn-ver-proposta" href={`proposta/${proposta.id_proposta} `}>Ver Proposta</button>
-                                      <button className="btn-aprovar" onClick={aprovarProposta(proposta)}>
+                                      <button
+                                        className="btn-ver-proposta"
+                                        onClick={() =>
+                                          (window.location.href = `/proposta/${proposta.id_proposta} `)
+                                        }
+                                      >
+                                        Ver Proposta
+                                      </button>
+                                      <button
+                                        className="btn-aprovar"
+                                        onClick={aprovarProposta(proposta)}
+                                      >
                                         Aprovar Proposta
                                       </button>
-                                      <button className="btn-rejeitar" onClick={rejeitarProposta(proposta)}>
+                                      <button
+                                        className="btn-rejeitar"
+                                        onClick={rejeitarProposta(proposta)}
+                                      >
                                         Rejeitar Proposta
                                       </button>
                                     </div>
