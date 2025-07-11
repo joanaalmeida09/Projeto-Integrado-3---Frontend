@@ -198,7 +198,7 @@ const GestaoEmpresas = () => {
                                       <p className="proposta-category">{proposta.categoria || "Categoria da Proposta"}</p>
                                     </div>
                                     <div className="proposta-actions">
-                                      <button className="btn-ver-proposta">Ver Proposta</button>
+                                      <button className="btn-ver-proposta" href={`proposta/${proposta.id_proposta} `}>Ver Proposta</button>
                                       <button className="btn-aprovar" onClick={aprovarProposta(proposta)}>
                                         Aprovar Proposta
                                       </button>

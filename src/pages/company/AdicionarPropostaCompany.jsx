@@ -10,6 +10,8 @@ import Navbar from "../../components/navbar";
 const AdicionarPropostaCompany = () => {
   const [fotoPreview, setFotoPreview] = useState(null);
   const fileInputRef = useRef(null);
+  const userData = localStorage.getItem('userData');
+  const empresaData = userData ? JSON.parse(userData).user_id : null;
 
   const [nomeproposta, setNomeproposta] = useState("");
   const [descricao, setDescricao] = useState("");
@@ -29,6 +31,7 @@ const AdicionarPropostaCompany = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    console.log("User Data:", empresaData);
     axios.get("http://localhost:8000/tipo_contrato")
       .then(res => setTiposContrato(res.data))
       .catch(err => console.error(err));
@@ -86,7 +89,8 @@ const AdicionarPropostaCompany = () => {
         competencias_tecnicas: tecnicas,
         email,
         id_departamento: perfil,
-        id_softskill: softskillsEscolhida
+        id_softskill: softskillsEscolhida,
+        id_empresa: empresaData
       });
 
       Swal.fire({
