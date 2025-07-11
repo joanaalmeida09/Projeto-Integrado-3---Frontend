@@ -14,7 +14,7 @@ const GestaoGestores = () => {
 
   const getPropostasForGestor = (gestorId) => {
     return propostas.filter(
-      (proposta) => proposta.submetido_por === gestorId
+      (proposta) => proposta.user_id === gestorId
     );
   };
 
@@ -22,15 +22,6 @@ const GestaoGestores = () => {
     setExpandedEmpresa(expandedEmpresa === gestorId ? null : gestorId);
   };
 
-  const aprovarProposta = (proposta) => {
-    // Implement approval logic here
-    console.log("Aprovar proposta:", proposta);
-  };
-
-  const rejeitarProposta = (proposta) => {
-    // Implement rejection logic here
-    console.log("Rejeitar proposta:", proposta);
-  };
 
   // Fetch gestores
   useEffect(() => {
@@ -49,7 +40,7 @@ const GestaoGestores = () => {
 
   // Fetch propostas when gestores are loaded
   useEffect(() => {
-    if (gestores.length === 0) return;
+    if (!gestores || gestores.length === 0) return;
     
     const fetchPropostas = async () => {
       try {
@@ -57,17 +48,26 @@ const GestaoGestores = () => {
         console.log("Todas as Propostas:", res.data);
         console.log("Gestores:", gestores);
         
+        // Add null check for res.data
+        if (!res.data || !Array.isArray(res.data)) {
+          console.error("Invalid response data");
+          return;
+        }
+        
         const gestorIds = gestores.map(g => g.user_id);
         const propostasDeGestores = res.data.filter(
-          (proposta) => gestorIds.includes(proposta.submetido_por)
+          (proposta) => proposta && gestorIds.includes(proposta.user_id)
         );
         
         console.log("Propostas de Gestores:", propostasDeGestores);
         setPropostas(propostasDeGestores);
       } catch (error) {
         console.error("Erro ao buscar propostas:", error);
+        // Optional: Set error state or show user-friendly message
+        setPropostas([]); // Clear propostas on error
       }
     };
+    
     fetchPropostas();
   }, [gestores]);
 
