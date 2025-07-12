@@ -4,7 +4,7 @@ import "./gestaoempresas.css";
 import SidebarAdmin from "../../components/SidebarAdmin";
 import Navbar from "../../components/navbar";
 import axios from "axios";
-import defaultImg from "../../../public/assets/img/imagem_proposta.png"; 
+import defaultImg from "../../../public/assets/img/imagem_proposta.png"; // Importando imagem padrão
 
 const GestaoEmpresas = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -55,43 +55,43 @@ const GestaoEmpresas = () => {
     });
 
     await axios.post("http://localhost:8000/notificacoes", {
-user_id: proposta.id_empresa,
+user_id: proposta.id_empresa, // CERTO
       titulonotificacao: "Proposta Aprovada",
       descricao: `A proposta "${proposta.titulo}" foi aprovada pelo administrador.`,
       alvo_notificacao: "Empresa"
     });
 
-    setPropostasPorAceitar((prev) =>
-      prev.filter((p) => p.id_proposta !== proposta.id_proposta)
-    );
-    alert("Proposta aprovada com sucesso!");
-  } catch (error) {
-    console.error("Erro ao aprovar proposta:", error);
-    alert("Erro ao aprovar proposta. Tente novamente.");
-  }
-};
+      setPropostasPorAceitar((prev) =>
+        prev.filter((p) => p.id_proposta !== proposta.id_proposta)
+      );
+      alert("Proposta aprovada com sucesso!");
+    } catch (error) {
+      console.error("Erro ao aprovar proposta:", error);
+      alert("Erro ao aprovar proposta. Tente novamente.");
+    }
+  };
 
 const rejeitarProposta = (proposta) => async () => {
   try {
     await axios.post("http://localhost:8000/notificacoes", {
-user_id: proposta.id_empresa, 
+user_id: proposta.id_empresa, // CERTO
       titulonotificacao: "Proposta Rejeitada",
       descricao: `A proposta "${proposta.titulo}" foi rejeitada pelo administrador.`,
       alvo_notificacao: "Empresa"
     });
 
-    await axios.delete(`http://localhost:8000/propostaCompetenciasRoute/${proposta.id_proposta}`);
-    await axios.delete(`http://localhost:8000/propostas/${proposta.id_proposta}`);
+      await axios.delete(`http://localhost:8000/propostaCompetenciasRoute/${proposta.id_proposta}`);
+      await axios.delete(`http://localhost:8000/propostas/${proposta.id_proposta}`);
 
-    setPropostasPorAceitar((prev) =>
-      prev.filter((p) => p.id_proposta !== proposta.id_proposta)
-    );
-    alert("Proposta rejeitada com sucesso!");
-  } catch (error) {
-    console.error("Erro ao rejeitar proposta:", error);
-    alert("Erro ao rejeitar proposta. Tente novamente.");
-  }
-};
+      setPropostasPorAceitar((prev) =>
+        prev.filter((p) => p.id_proposta !== proposta.id_proposta)
+      );
+      alert("Proposta rejeitada com sucesso!");
+    } catch (error) {
+      console.error("Erro ao rejeitar proposta:", error);
+      alert("Erro ao rejeitar proposta. Tente novamente.");
+    }
+  };
 
   
   const getPropostasForEmpresa = (empresaId) => {
@@ -103,6 +103,11 @@ user_id: proposta.id_empresa,
   
   const toggleDropdown = (empresaId) => {
     setExpandedEmpresa(expandedEmpresa === empresaId ? null : empresaId);
+  };
+
+  // Function to handle navigation
+  const handleVerProposta = (propostaId) => {
+    window.location.href = `/proposta/${propostaId}`;
   };
 
 
@@ -260,20 +265,20 @@ user_id: proposta.id_empresa,
                                       <button
                                         className="btn-ver-proposta"
                                         onClick={() =>
-                                          (window.location.href = `/proposta/${proposta.id_proposta} `)
+                                          handleVerProposta(proposta.id_proposta)
                                         }
                                       >
                                         Ver Proposta
                                       </button>
                                       <button
                                         className="btn-aprovar"
-                                        onClick={aprovarProposta(proposta)}
+                                        onClick={() => aprovarProposta(proposta)}
                                       >
                                         Aprovar Proposta
                                       </button>
                                       <button
                                         className="btn-rejeitar"
-                                        onClick={rejeitarProposta(proposta)}
+                                        onClick={() => rejeitarProposta(proposta)}
                                       >
                                         Rejeitar Proposta
                                       </button>
