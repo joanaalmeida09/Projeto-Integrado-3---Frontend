@@ -6,12 +6,12 @@ import {
   useLocation
 } from 'react-router-dom';
 
-// Bootstrap e ícones
+
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
-// Páginas
+
 import PaginaInicial from './pages/PaginaInicial';
 import Login from './pages/Login';
 import PaginaAdministrador from './pages/admin/PaginaAdministrador';

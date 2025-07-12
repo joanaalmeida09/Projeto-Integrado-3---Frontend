@@ -1,11 +1,11 @@
-/* Fundo geral da página */
+
 body {
   background-color: #F6F7F9;
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
 }
 
-/* Container da proposta */
+
 .verproposta-detalhes {
   background-color: #ffffff;
   padding: 2.5rem 3rem;
@@ -18,7 +18,7 @@ body {
   gap: 1.4rem;
 }
 
-/* Título principal */
+
 .verproposta-titulo {
   color: #3d5278;
   font-size: 1.8rem;
@@ -27,7 +27,7 @@ body {
   text-align: left;
 }
 
-/* Subtítulo da secção */
+
 .verproposta-subtitulo {
   color: #3d5278;
   font-size: 1.3rem;
@@ -37,7 +37,7 @@ body {
   text-align: left;
 }
 
-/* Linha de informação */
+
 .verproposta-linha {
   display: flex;
   justify-content: space-between;
@@ -46,7 +46,7 @@ body {
   flex-wrap: wrap;
 }
 
-/* Label */
+
 .verproposta-linha strong {
   color: #3d5278;
   font-weight: 600;
@@ -56,7 +56,7 @@ body {
   text-align: left;
 }
 
-/* Valor da informação */
+
 .verproposta-linha span {
   font-size: 1rem;
   color: #1a1a1a;
@@ -69,7 +69,7 @@ body {
   text-align: left;
 }
 
-/* Imagem de preview */
+
 .foto-preview {
   width: 100%;
   max-height: 300px;
@@ -94,7 +94,7 @@ body {
   border-radius: 0;
 }
 
-/* Placeholder da imagem */
+
 .foto-placeholder {
   color: #1a3365;
   text-align: center;
@@ -107,7 +107,7 @@ body {
   margin-bottom: 6px;
 }
 
-/* Botão flutuante de editar */
+
 .editar-proposta-botao {
   position: fixed;
   bottom: 30px;
@@ -129,7 +129,7 @@ body {
   transform: scale(1.03);
 }
 
-/* Formulário */
+
 .formulario-proposta {
   background-color: #ffffff;
   padding: 2.5rem 3rem;

@@ -1,4 +1,4 @@
-/* Reset e fonte global */
+
 * {
   margin: 0;
   padding: 0;
@@ -13,7 +13,7 @@ html, body {
   scroll-behavior: smooth;
 }
 
-/* Navbar fixa */
+
 nav, .navbar-wrapper {
   position: fixed;
   top: 0;
@@ -25,14 +25,13 @@ nav, .navbar-wrapper {
   width: 100%;
 }
 
-/* Espaço para compensar altura da navbar */
+
 .home-container {
   width: 100vw;
   overflow-x: hidden;
   padding-top: 80px;
 }
 
-/* Banner */
 .banner-container {
   max-height: 400px;
   overflow: hidden;
@@ -44,9 +43,9 @@ nav, .navbar-wrapper {
   object-fit: cover;
 }
 
-/* Indicadores do carousel (bolinhas) */
+
 .carousel-indicators {
-  bottom: 20px; /* Ajustado para ficar mais acima */
+  bottom: 20px; 
 }
 
 .carousel-indicators [data-bs-target] {
@@ -65,7 +64,7 @@ nav, .navbar-wrapper {
   opacity: 1;
 }
 
-/* Cartões */
+
 .card {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   border: none;
@@ -83,12 +82,12 @@ nav, .navbar-wrapper {
   color: #3D5278;
 }
 
-/* Texto */
+
 h2, p, nav span {
   color: #3D5278;
 }
 
-/* Botões */
+
 .btn-primary {
   background-color: #3D5278;
   border-color: #3D5278;
@@ -99,7 +98,6 @@ h2, p, nav span {
   border-color: #2f3e5c;
 }
 
-/* Footer */
 footer {
   background-color: #3D5278;
   color: #ffffff;
@@ -127,13 +125,13 @@ footer strong {
   color: white !important;
 }
 
-/* Logo */
+
 .logo-img {
   height: 70px;
   margin-left: -16px;
 }
 
-/* Botão de voltar ao topo */
+
 .scroll-to-top {
   position: fixed;
   bottom: 30px;
@@ -159,7 +157,7 @@ footer strong {
   color: white;
 }
 
-/* Responsivo */
+
 @media (max-width: 768px) {
   .banner-container img {
     max-height: 250px;

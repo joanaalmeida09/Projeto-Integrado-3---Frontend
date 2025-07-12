@@ -107,7 +107,7 @@ function PropostasDesativadas() {
                                 photoUrl={p.photo_path}
                                 title={p.titulo}
                                 description={p.descricao}
-                                mostrarChildren={true} // garante que o botão aparece
+                                mostrarChildren={true} 
                             >
                                 <button
                                     onClick={() => reativarProposta(p.id_proposta)}

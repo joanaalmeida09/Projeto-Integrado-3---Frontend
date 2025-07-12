@@ -44,7 +44,7 @@ const AdicionarProposta = () => {
       .catch(err => console.error(err));
   }, []);
 
-  // Validações em tempo real
+  
   useEffect(() => {
     const novoErros = { ...errors };
 

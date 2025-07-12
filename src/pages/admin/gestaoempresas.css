@@ -1,4 +1,4 @@
-/* Título da página */
+
 .titulo-empresas {
   color: #3D5278;
   font-weight: 600;
@@ -8,7 +8,7 @@
   margin-top: 50px;
 }
 
-/* Container de tabs e botão */
+
 .header-empresas {
   display: flex;
   justify-content: space-between;
@@ -18,7 +18,7 @@
   padding: 0 30px;
 }
 
-/* Tabs container */
+
 .tabs-empresas-container {
   display: flex;
   position: relative;
@@ -27,7 +27,7 @@
   margin-top: 20px;
 }
 
-/* Cada item da tab */
+
 .tab-empresas-item {
   padding: 10px 20px;
   color: #90A3BF;
@@ -41,7 +41,7 @@
   font-weight: 600;
 }
 
-/* Indicador com animação */
+
 .tab-empresas-indicator {
   position: absolute;
   bottom: 0;
@@ -51,7 +51,7 @@
   transition: left 0.3s ease;
 }
 
-/* Botão "Criar Conta Empresa" */
+
 .btn-criar-conta-empresa {
   background-color: transparent;
   border: none;
@@ -72,17 +72,17 @@
   opacity: 0.7;
 }
 
-/* Área do conteúdo que muda por tab */
+
 .conteudo-empresas {
   padding: 0px;
-  padding-top:40px; /* ou 40px, conforme o espaço que quiseres acima da tabela */
+  padding-top:40px; 
   background-color: #F6F7F9;
   min-height: 100vh;
   margin-top: 0;
 }
 
 
-/* Gestão de Empresas Styles */
+
 .titulo-empresas {
   margin-bottom: 24px;
   font-size: 1.5rem;
@@ -205,7 +205,7 @@
   box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
 }
 
-/* Responsive adjustments */
+
 @media (max-width: 768px) {
   .empresas-header,
   .empresa-row {
@@ -219,7 +219,7 @@
   }
 }
 
-/* Dropdown Content Styles */
+
 .dropdown-content {
   background: #ffffff;
   border: 1px solid #e1e5e9;
@@ -360,7 +360,7 @@
   padding: 20px;
 }
 
-/* Responsive adjustments */
+
 @media (max-width: 768px) {
   .proposta-card {
     flex-direction: column;

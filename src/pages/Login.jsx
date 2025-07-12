@@ -5,7 +5,7 @@ import axios from "axios";
 
 const Login = () => {
   const [roles, setRoles] = useState([]);
-  const [selectedRole, setSelectedRole] = useState(""); // roleid do dropdown
+  const [selectedRole, setSelectedRole] = useState(""); 
   const [user, setUser] = useState("");
   const [passwd, setPasswd] = useState("");
   const navigate = useNavigate();
@@ -23,7 +23,7 @@ const Login = () => {
   }, []);
 
   async function login(e) {
-    e.preventDefault(); // Impede o refresh da página
+    e.preventDefault(); 
 
     try {
       const res = await axios.post("http://localhost:8000/users/login", {
@@ -53,7 +53,7 @@ const Login = () => {
 
         localStorage.setItem("userData", JSON.stringify(userData));
 
-        // Redirecionar com base no nome_role
+      
         if (roleName === "administrador") {
           navigate("/admin");
         } else if (roleName === "aluno/ex-aluno") {

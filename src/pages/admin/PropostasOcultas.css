@@ -28,7 +28,7 @@
   margin-top: 10px;
 }
 
-/* GRID ajustado */
+
 .grid-ocultas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -36,14 +36,14 @@
   padding: 0 10px 20px 10px;
 }
 
-/* Card Wrapper com posicionamento relativo */
+
 .card-oculta-wrapper {
   position: relative;
   display: flex;
   justify-content: center;
 }
 
-/* Card em si */
+
 .card-oculta-wrapper .card {
   position: relative;
   max-width: 320px;
@@ -52,7 +52,7 @@
   overflow: hidden;
 }
 
-/* Botão "Mostrar" fixado no topo direito */
+
 .btn-mostrar {
   position: absolute;
   top: 10px;
@@ -70,7 +70,7 @@
   background-color: #2b3c65;
 }
 
-/* Garantir imagem bem colocada se existir */
+
 .card-oculta-wrapper .card img {
   width: 100%;
   height: 180px;

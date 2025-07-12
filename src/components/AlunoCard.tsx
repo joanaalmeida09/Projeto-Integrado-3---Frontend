@@ -18,7 +18,7 @@ const AlunoCard: React.FC<AlunoCardProps> = ({
   onEditar,
   onVisualizar,
 }) => {
-  // Function to determine the edit button text based on the role
+  
   const getEditButtonText = () => {
     if (papel === "Estudante") {
       return "Editar Aluno";

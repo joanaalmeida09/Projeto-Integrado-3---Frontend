@@ -24,7 +24,7 @@ const VerProposta = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   
-  // Fixed: Added null check and fallback for userData
+  
   const userData = JSON.parse(localStorage.getItem("userData") || "{}");
   const role = userData?.nome_role?.toLowerCase() || "";
 

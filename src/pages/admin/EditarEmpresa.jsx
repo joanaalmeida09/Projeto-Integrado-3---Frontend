@@ -37,7 +37,7 @@ const EditarEmpresa = () => {
     fetchEmpresa();
   }, [id]);
 
-  // Validações
+ 
   const validarNome = (valor) => {
     setNome(valor);
     const regex = /^[A-Za-zÀ-ÿ\s]+$/;

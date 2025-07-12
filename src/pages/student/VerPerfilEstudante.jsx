@@ -50,7 +50,7 @@ const VisualizarPerfil = () => {
   const [previewUrl, setPreviewUrl] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
 
-  // Fetch student data
+ 
   useEffect(() => {
     const fetchEstudante = async () => {
       try {
@@ -72,7 +72,7 @@ const VisualizarPerfil = () => {
 
         console.log("Dados do estudante:", estudanteData);
 
-        // Set edit data
+        
         setEditData({
           nomeCompleto: estudanteData.nome_user || "",
           idade: estudanteData.Idade || "",
@@ -94,7 +94,7 @@ const VisualizarPerfil = () => {
     fetchEstudante();
   }, [id]);
 
-  // Fetch courses
+  
   useEffect(() => {
     const fetchCursos = async () => {
       try {
@@ -113,7 +113,7 @@ const VisualizarPerfil = () => {
     fetchCursos();
   }, []);
 
-  // Fetch student's course
+ 
   useEffect(() => {
     const fetchCurso = async () => {
       try {
@@ -145,7 +145,7 @@ const VisualizarPerfil = () => {
     fetchCurso();
   }, [id]);
 
-  // Handle profile removal
+  
   const handleRemoverPerfil = async (userId) => {
     try {
       const verificacao = await axios.get(
@@ -187,21 +187,21 @@ const VisualizarPerfil = () => {
     }
   };
 
-  // Function to get course name by ID
+ 
   const getCursoNome = (cursoId) => {
     const cursoEncontrado = cursos.find((c) => c.id_curso === cursoId);
     return cursoEncontrado ? cursoEncontrado.nome_curso : "";
   };
 
-  // Handle edit mode toggle
+  
   const handleEditClick = () => {
     setIsEditMode(true);
   };
 
-  // Handle cancel edit
+  
   const handleCancelEdit = () => {
     setIsEditMode(false);
-    // Reset edit data to original values
+    
     setEditData({
       nomeCompleto: nomeCompleto,
       idade: idade,
@@ -210,22 +210,22 @@ const VisualizarPerfil = () => {
       curso: curso,
       removeProfilePic: false,
     });
-    // Reset profile picture states
+    
     setSelectedFile(null);
     setPreviewUrl(null);
   };
 
-  // Handle input changes
+  
   const handleInputChange = (field, value) => {
     setEditData((prev) => ({ ...prev, [field]: value }));
     validateField(field, value);
   };
 
-  // Handle file selection
+ 
   const handleFileSelect = (event) => {
     const file = event.target.files[0];
     if (file) {
-      // Validate file type
+      
       if (!file.type.startsWith("image/")) {
         Swal.fire({
           icon: "error",
@@ -235,7 +235,7 @@ const VisualizarPerfil = () => {
         return;
       }
 
-      // Validate file size (max 5MB)
+      
       if (file.size > 5 * 1024 * 1024) {
         Swal.fire({
           icon: "error",
@@ -248,7 +248,7 @@ const VisualizarPerfil = () => {
       setSelectedFile(file);
       setEditData(prev => ({ ...prev, removeProfilePic: false }));
 
-      // Create preview URL
+     
       const reader = new FileReader();
       reader.onload = (e) => {
         setPreviewUrl(e.target.result);
@@ -257,26 +257,26 @@ const VisualizarPerfil = () => {
     }
   };
 
-  // Handle remove profile picture
+  
   const handleRemoveProfilePicture = () => {
     setSelectedFile(null);
     setPreviewUrl(null);
     
-    // If we're removing an existing profile picture, mark it for deletion
+    
     if (profile_pic && !selectedFile) {
       setEditData(prev => ({ ...prev, removeProfilePic: true }));
     }
     
-    // Reset file input
+    
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
   };
 
-  // Handle save changes
+  
   const handleSaveChanges = async () => {
     try {
-      // Validate required fields
+      
       if (!editData.nomeCompleto || !editData.email) {
         Swal.fire({
           icon: "error",
@@ -290,11 +290,11 @@ const VisualizarPerfil = () => {
 
       let profilePicFilename = profile_pic;
 
-      // Handle profile picture removal
+      
       if (editData.removeProfilePic) {
         profilePicFilename = "";
       }
-      // Upload new profile picture if selected
+      
       else if (selectedFile) {
         const photoFormData = new FormData();
         photoFormData.append("image", selectedFile);
@@ -327,7 +327,7 @@ const VisualizarPerfil = () => {
 
       console.log("User update response:", updateUserResponse.data);
 
-      // Update course if changed
+      
       if (editData.curso !== curso) {
         try {
           await axios.delete(`http://localhost:8000/aluno_curso/${id}`);
@@ -338,7 +338,7 @@ const VisualizarPerfil = () => {
           }
         }
 
-        // Then add new course association if a course is selected
+        
         if (editData.curso) {
           await axios.post(`http://localhost:8000/aluno_curso/`, {
             ID_CURSO: editData.curso,
@@ -347,7 +347,7 @@ const VisualizarPerfil = () => {
         }
       }
 
-      // Update local state - this will immediately show the new image
+      
       setNomeCompleto(editData.nomeCompleto);
       setIdade(editData.idade);
       setEmail(editData.email);
@@ -355,7 +355,7 @@ const VisualizarPerfil = () => {
       setCurso(editData.curso);
       setProfilePic(profilePicFilename);
 
-      // Reset edit states
+      
       setIsEditMode(false);
       setSelectedFile(null);
       setPreviewUrl(null);
@@ -412,7 +412,7 @@ const VisualizarPerfil = () => {
     return Object.values(errors).some((e) => e !== "");
   };
 
-  // Don't render if no user ID is available
+ 
   if (!id) {
     return (
       <div className="admin-page" style={{ backgroundColor: "#F6F7F9" }}>
@@ -437,7 +437,7 @@ const VisualizarPerfil = () => {
 
       {/* Conteúdo principal */}
       <div className="main-content full-height">
-        {/* Profile content */}
+        
         <div className="perfil-container">
           <div className="perfil-wrapper">
             <div className="perfil-lado-esquerdo">
@@ -455,7 +455,7 @@ const VisualizarPerfil = () => {
               </button>
 
               <div className="profile-picture-container">
-                {/* Show preview if available (during edit), otherwise show current profile pic */}
+                
                 {previewUrl ? (
                   <img
                     src={previewUrl}

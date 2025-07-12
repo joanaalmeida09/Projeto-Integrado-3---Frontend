@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { FiSearch, FiBell, FiUser, FiLogOut } from 'react-icons/fi';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import './navbar.css';
 
 const Navbar = ({ onSearch }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [showDropdown, setShowDropdown] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [query, setQuery] = useState('');
@@ -15,7 +16,7 @@ const Navbar = ({ onSearch }) => {
 
   const userData = JSON.parse(localStorage.getItem('userData'));
   const userId = userData?.user_id;
-  const nomeRole = userData?.roleid;
+  const nomeRole = userData?.nome_role; 
   const roleId = userData?.roleid;
 
   const handleLogoClick = () => {
@@ -66,7 +67,6 @@ const Navbar = ({ onSearch }) => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // 🔔 Buscar notificações do utilizador
   useEffect(() => {
     if (!userId || (roleId !== 1 && roleId !== 2)) return;
 
@@ -107,7 +107,6 @@ const Navbar = ({ onSearch }) => {
       </div>
 
       <div className="admin-navbar-right">
-        {/* 🔔 Ícone de Notificação com dropdown */}
         {(roleId === 1 || roleId === 2) && (
           <div className="notification-wrapper" ref={notificationDropdownRef}>
             <button className="icon-button" onClick={toggleNotificationDropdown}>
@@ -142,7 +141,7 @@ const Navbar = ({ onSearch }) => {
 
           {showDropdown && (
             <div className="dropdown-menu">
-              {nomeRole === "Aluno/Ex-Aluno" && (
+              {location.pathname === "/estudante" && (
                 <div className="dropdown-item" onClick={() => navigate("/verPerfilEstudante")}>
                   <FiUser />
                   <span>Informação Pessoal</span>

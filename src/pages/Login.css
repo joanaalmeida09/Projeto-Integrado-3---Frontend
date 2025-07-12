@@ -1,9 +1,8 @@
-/* Fonte base */
-* {
+/* Fonte base */* {
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-/* Overlay escuro por trás do modal */
+
 .login-overlay {
   position: fixed;
   top: 0;
@@ -17,7 +16,7 @@
   z-index: 9999;
 }
 
-/* Modal de login */
+
 .login-modal {
   background-color: white;
   padding: 2rem;
@@ -27,7 +26,7 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
-/* Botão azul personalizado */
+
 .btn-primary-custom {
   background-color: #3D5278;
   border-color: #3D5278;
@@ -40,7 +39,7 @@
   color: white;
 }
 
-/* Cor do link "Repor Senha" */
+
 .text-blue {
   color: #3D5278;
 }
@@ -50,19 +49,19 @@
   color: #2f3e5c;
 }
 
-/* Placeholder cinzento */
+
 .input-gray::placeholder {
   color: #6c757d;
 }
 
-/* Aplica azul do site a todos os textos do modal */
+
 .login-modal h5,
 .login-modal p,
 .login-modal label {
   color: #3D5278;
 }
 
-/* Dropdown de Perfil - visual moderno */
+
 .form-select {
   border-radius: 0.5rem;
   border: 1px solid #ccc;
@@ -86,14 +85,13 @@
   background-color: white;
 }
 
-/* Opcional: estiliza as opções (depende do sistema) */
+
 select option {
   color: #3D5278;
   font-weight: 500;
 }
 
-/* Botão estilizado para voltar */
-/* Botão bonito e coerente com o tema do site */
+
 .btn-voltar-custom {
   background-color: #3D5278;
   color: white;

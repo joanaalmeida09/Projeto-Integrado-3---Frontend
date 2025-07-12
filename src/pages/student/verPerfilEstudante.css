@@ -1,21 +1,21 @@
-/* Página base */
+
 .company-page {
   display: flex;
   flex-direction: column;
   height: 100vh;
 }
 
-/* Conteúdo principal sem padding */
+
 .main-content.no-padding {
-  margin-left: 280px; /* largura da sidebar */
-  margin-top: 80px; /* altura da navbar */
+  margin-left: 280px; 
+  margin-top: 80px; 
   padding: 0;
   background-color: #ffffff;
   height: calc(100vh - 80px);
   overflow-y: auto;
 }
 
-/* Imagem de topo */
+
 .foto-preview {
   width: 100%;
   height: 250px;
@@ -39,7 +39,7 @@
   display: block;
 }
 
-/* Formulário */
+
 .formulario-proposta {
   padding: 30px;
   background-color: #F6F7F9;
@@ -70,7 +70,7 @@
   color: #495057;
 }
 
-/* Título extra */
+
 .formulario-proposta h5 {
   margin-top: 40px;
   font-size: 1.2rem;
@@ -101,7 +101,7 @@
   background-color: #f0f0f0;
   color: #333;
   border: none;
-  border-radius: 6px; /* menos arredondado */
+  border-radius: 6px; 
   cursor: pointer;
   transition: background-color 0.3s ease;
   font-weight: 500;
@@ -120,7 +120,7 @@
 }
 
 .menu-btn.active {
-  background-color: #1e3a8a; /* azul escuro */
+  background-color: #1e3a8a; 
   color: white;
 }
 
@@ -136,12 +136,12 @@
 .perfil-lado-direito {
   display: flex;
   flex-direction: column;
-  gap: 20px; /* espaçamento entre os blocos */
+  gap: 20px; 
   padding: 40px;
   border-radius: 8px;
 }
 
-/* Espaço entre cada linha */
+
 .info-linha {
   display: flex;
   flex-direction: column;

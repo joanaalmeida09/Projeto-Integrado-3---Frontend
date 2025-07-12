@@ -6,7 +6,7 @@ const SidebarCompany = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Verifica em que página estamos
+  
   const isOnDesativadas = location.pathname.startsWith("/propostas-desativadas");
   const isOnAtivas = location.pathname === "/empresa";
 
@@ -18,13 +18,13 @@ const SidebarCompany = () => {
     }
   }, [location.pathname]);
 
-  // Lógica para navegar para a página de propostas
+  
   const handlePropostasClick = () => {
     navigate("/empresa");
     setMostrarDesativadas((prev) => !isOnAtivas || !prev);
   };
 
-  // Determina qual botão deve estar com a classe "active"
+ 
   const getActivePage = () => {
     if (isOnDesativadas) return "propostas-desativadas";
     if (location.pathname === "/historico-visualizacoes") return "historico";
@@ -36,7 +36,7 @@ const SidebarCompany = () => {
 
   return (
     <div className="sidebar-static-buttons">
-      {/* Botão principal de Propostas */}
+      
       <div
         className={`btn ${
           isActive("propostas-ativas") || isActive("propostas-desativadas") ? "active" : ""
@@ -57,7 +57,7 @@ const SidebarCompany = () => {
         </div>
       </div>
 
-      {/* Submenu visível se estiver expandido */}
+      
       {mostrarDesativadas && (
         <button
           className={`btn ${isActive("propostas-desativadas") ? "active" : ""}`}

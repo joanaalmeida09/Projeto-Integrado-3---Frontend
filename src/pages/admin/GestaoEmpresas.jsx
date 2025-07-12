@@ -4,7 +4,7 @@ import "./gestaoempresas.css";
 import SidebarAdmin from "../../components/SidebarAdmin";
 import Navbar from "../../components/navbar";
 import axios from "axios";
-import defaultImg from "../../../public/assets/img/imagem_proposta.png"; // Importando imagem padrão
+import defaultImg from "../../../public/assets/img/imagem_proposta.png"; 
 
 const GestaoEmpresas = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -55,7 +55,7 @@ const GestaoEmpresas = () => {
     });
 
     await axios.post("http://localhost:8000/notificacoes", {
-user_id: proposta.id_empresa, // CERTO
+user_id: proposta.id_empresa,
       titulonotificacao: "Proposta Aprovada",
       descricao: `A proposta "${proposta.titulo}" foi aprovada pelo administrador.`,
       alvo_notificacao: "Empresa"
@@ -74,7 +74,7 @@ user_id: proposta.id_empresa, // CERTO
 const rejeitarProposta = (proposta) => async () => {
   try {
     await axios.post("http://localhost:8000/notificacoes", {
-user_id: proposta.id_empresa, // CERTO
+user_id: proposta.id_empresa, 
       titulonotificacao: "Proposta Rejeitada",
       descricao: `A proposta "${proposta.titulo}" foi rejeitada pelo administrador.`,
       alvo_notificacao: "Empresa"
@@ -93,19 +93,19 @@ user_id: proposta.id_empresa, // CERTO
   }
 };
 
-  // Function to get proposals for a specific company
+  
   const getPropostasForEmpresa = (empresaId) => {
     return propostasporaceitar.filter(
       (proposta) => proposta.id_empresa === empresaId
     );
   };
 
-  // Function to toggle dropdown
+  
   const toggleDropdown = (empresaId) => {
     setExpandedEmpresa(expandedEmpresa === empresaId ? null : empresaId);
   };
 
-  // Filter empresas based on search term
+
   const filteredEmpresas = empresas.filter(
     (empresa) =>
       empresa.nome_user.toLowerCase().includes(searchTerm.toLowerCase()) ||

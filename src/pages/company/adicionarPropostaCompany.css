@@ -43,6 +43,7 @@
   margin-bottom: 20px;
   width: 100%;
   max-width: 1400px;
+  align-items: flex-start; 
 }
 
 .form-linha label {
@@ -55,16 +56,22 @@
 }
 
 .form-linha input,
-.form-linha select,
-.form-linha textarea {
+.form-linha textarea,
+.form-linha select {
   width: 100%;
-  padding: 10px 12px;
-  background-color: #e6e6e6;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 14px;
-  outline: none;
+  max-width: 1400px;
+  padding: 12px;
+  font-size: 1rem;
+  border: none;
+  background-color: #e4e4e4;
+  border-radius: 4px;
+  box-sizing: border-box;
 }
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(23%) sepia(92%) saturate(2000%) hue-rotate(180deg) brightness(0.9) contrast(1.2);
+}
+
 
 .form-linha textarea {
   resize: vertical;
@@ -108,3 +115,4 @@ h4 {
   font-size: 0.85rem;
   margin-top: 4px;
 }
+

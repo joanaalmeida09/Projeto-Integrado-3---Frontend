@@ -12,7 +12,7 @@ const PaginaInicial = () => {
       try {
         const parsedUserData = JSON.parse(userData);
         if (parsedUserData && parsedUserData.nome_user && parsedUserData.roleid && parsedUserData.user_id) {
-          // Utilizador válido, não redireciona
+          
         }
       } catch (error) {
         console.error('Erro ao ler dados do utilizador:', error);
@@ -31,6 +31,7 @@ const PaginaInicial = () => {
 
   return (
     <div id="top" className="home-container">
+
       {/* Navbar */}
       <div className="navbar-wrapper">
         <div className="container-fluid d-flex justify-content-between align-items-center py-3 px-5">
@@ -73,7 +74,7 @@ const PaginaInicial = () => {
         </div>
       </div>
 
-      {/* Mensagem de boas-vindas */}
+      
       <div className="container my-5 px-4 text-start">
         <h2 className="fw-bold mb-4" style={{ fontSize: '2rem', color: '#3D5278' }}>
           Bem Vindo…

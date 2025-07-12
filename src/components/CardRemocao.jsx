@@ -3,7 +3,7 @@ import './CardRemocao.css';
 
 const CardRemocao = ({ nome, curso, papel, imagem, onRemover }) => {
   return (
-    <div className="aluno-card"> {/* Reutilizamos a mesma classe */}
+    <div className="aluno-card"> 
       <img src={imagem} alt="Foto de perfil" className="aluno-foto" />
 
       <div className="aluno-info">

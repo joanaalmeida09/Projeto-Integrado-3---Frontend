@@ -1,4 +1,4 @@
-/* Título da página */
+
 .titulo-empresas {
   color: #3D5278;
   font-weight: 600;
@@ -8,7 +8,7 @@
   margin-top: 50px;
 }
 
-/* Container de tabs e botão */
+
 .header-empresas {
   display: flex;
   justify-content: space-between;
@@ -18,7 +18,7 @@
   padding: 0 30px;
 }
 
-/* Tabs container */
+
 .tabs-empresas-container {
   display: flex;
   position: relative;
@@ -27,7 +27,7 @@
   margin-top: 20px;
 }
 
-/* Cada item da tab */
+
 .tab-empresas-item {
   padding: 10px 20px;
   color: #90A3BF;
@@ -41,7 +41,7 @@
   font-weight: 600;
 }
 
-/* Indicador com animação */
+
 .tab-empresas-indicator {
   position: absolute;
   bottom: 0;
@@ -51,7 +51,7 @@
   transition: left 0.3s ease;
 }
 
-/* Botão "Criar Conta Empresa" */
+
 .btn-criar-conta-empresa {
   background-color: transparent;
   border: none;
@@ -72,14 +72,14 @@
   opacity: 0.7;
 }
 
-/* Área do conteúdo que muda por tab */
+
 .conteudo-empresas {
   padding: 30px;
   background-color: #F6F7F9;
   min-height: 400px;
 }
 
-/* Título da página */
+
 .titulo-gestores {
   color: #3D5278;
   font-weight: 600;
@@ -89,7 +89,7 @@
   margin-top: 50px;
 }
 
-/* Conteúdo da página */
+
 .conteudo-gestores {
   padding: 30px;
   background-color: #F6F7F9;

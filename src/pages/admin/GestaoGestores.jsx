@@ -23,7 +23,7 @@ const GestaoGestores = () => {
   };
 
 
-  // Fetch gestores
+  
   useEffect(() => {
     const fetchGestores = async () => {
       try {
@@ -38,7 +38,7 @@ const GestaoGestores = () => {
     fetchGestores();
   }, []);
 
-  // Fetch propostas when gestores are loaded
+  
   useEffect(() => {
     if (!gestores || gestores.length === 0) return;
     
@@ -48,7 +48,7 @@ const GestaoGestores = () => {
         console.log("Todas as Propostas:", res.data);
         console.log("Gestores:", gestores);
         
-        // Add null check for res.data
+        
         if (!res.data || !Array.isArray(res.data)) {
           console.error("Invalid response data");
           return;
@@ -63,15 +63,15 @@ const GestaoGestores = () => {
         setPropostas(propostasDeGestores);
       } catch (error) {
         console.error("Erro ao buscar propostas:", error);
-        // Optional: Set error state or show user-friendly message
-        setPropostas([]); // Clear propostas on error
+        
+        setPropostas([]); 
       }
     };
     
     fetchPropostas();
   }, [gestores]);
 
-  // Filter gestores based on search term
+  
   const filteredGestores = gestores.filter((gestor) =>
     gestor.nome_user.toLowerCase().includes(searchTerm.toLowerCase()) ||
     gestor.email.toLowerCase().includes(searchTerm.toLowerCase())

@@ -4,7 +4,7 @@
   display: flex;
 }
 
-/* Navbar fixa no topo */
+
 .admin-navbar {
   position: fixed;
   top: 0;
@@ -98,7 +98,7 @@
   object-fit: cover;
 }
 
-/* Sidebar (usada pelo SidebarEstudante) */
+
 .sidebar-static-buttons {
   width: 254px;
   background-color: white;
@@ -128,13 +128,13 @@
   gap: 0.5rem;
 }
 
-/* Botões inativos */
+
 .sidebar-static-buttons .btn:not(.active) {
   background-color: rgba(61, 82, 120, 0.2);
   color: #90A3BF;
 }
 
-/* Botão ativo */
+
 .sidebar-static-buttons .btn.active {
   background-color: #3D5278;
   color: white;
@@ -150,7 +150,7 @@
   z-index: 1;
 }
 
-/* Título */
+
 .topo-propostas {
   display: flex;
   justify-content: space-between;
@@ -169,7 +169,7 @@
 
 .cards-container {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 colunas iguais */
+  grid-template-columns: repeat(4, 1fr);
   gap: 2rem;
   width: 100%;
 }

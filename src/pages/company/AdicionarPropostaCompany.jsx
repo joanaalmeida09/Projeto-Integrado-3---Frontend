@@ -153,6 +153,8 @@ const AdicionarPropostaCompany = () => {
         hideClass: {
           popup: "animate__animated animate__fadeOutDown animate__faster"
         }
+      }).then(() => {
+        window.location.href = "/PaginaCompany"; 
       });
 
     } catch (err) {

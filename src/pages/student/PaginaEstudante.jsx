@@ -89,7 +89,7 @@ const PaginaEstudante = () => {
 
   return (
     <div className="student-page">
-      <Navbar onSearch={setSearchTerm} />
+      <Navbar onSearch={setSearchTerm} showPerfilLink={true} />
       <SidebarEstudante activePage="propostas" />
       <div className="main-content">
         <div className="topo-propostas">

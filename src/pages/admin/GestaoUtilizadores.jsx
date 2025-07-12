@@ -69,7 +69,7 @@ const GestaoUtilizadores = () => {
   };
 
 
-  // Function to get course name for a user
+  
   const getCursoNome = (userId) => {
     const alunoCurso = AlunosCursos.find(ac => ac.user_id === userId);
     if (alunoCurso) {

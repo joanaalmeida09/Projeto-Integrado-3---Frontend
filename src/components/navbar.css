@@ -1,9 +1,9 @@
-/* Basic navbar styling */
+
 .admin-navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0; /* <- Corrigido aqui */
+  padding: 0; 
   background-color: #fff;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   height: 100px;
@@ -73,25 +73,25 @@
   color: #333;
 }
 
-/* CRITICAL: Navbar right container */
+
 .admin-navbar-right {
   position: relative;
 }
 
-/* Profile icon styling */
+
 .profile-icon {
   font-size: 1.6rem;
   color: #3D5278;
   cursor: pointer;
 }
 
-/* CRITICAL: Profile dropdown container */
+
 .profile-dropdown {
   position: relative;
   display: inline-block;
 }
 
-/* CRITICAL: Dropdown menu positioning and visibility */
+
 .dropdown-menu {
   position: absolute;
   top: 50px;
@@ -104,7 +104,7 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   min-width: 200px;
   
-  /* Ensure visibility */
+  
   display: block;
   visibility: visible;
   opacity: 1;
@@ -135,7 +135,7 @@
   font-size: 14px;
 }
 
-/* Toggle switch styling */
+
 .switch {
   margin-left: auto;
   position: relative;

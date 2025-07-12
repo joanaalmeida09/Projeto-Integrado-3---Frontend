@@ -37,7 +37,7 @@ const PerfilAluno = () => {
   }, []);
 
   const AdicionarAluno = async () => {
-    // Validações
+  
     const nomeRegex = /^[A-Za-zÀ-ÿ\s]+$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const contactoRegex = /^(9|2)\d{8}$/;

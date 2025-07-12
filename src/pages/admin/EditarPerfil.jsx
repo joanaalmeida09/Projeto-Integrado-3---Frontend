@@ -6,7 +6,7 @@ import { FiSearch, FiBell, FiPlus } from "react-icons/fi";
 import axios from "axios";
 import SidebarAdmin from "../../components/SidebarAdmin";
 import Navbar from "../../components/navbar";
-import VisualizarPerfilAluno from './VerPerfilAluno'; // Fixed import name
+import VisualizarPerfilAluno from './VerPerfilAluno'; 
 
 const VisualizarPerfil = () => {
     const { id } = useParams();
@@ -18,7 +18,7 @@ const VisualizarPerfil = () => {
 
       {/* Conteúdo principal */}
       <div className="main-content full-height">
-        {/* Profile component taking full area */}
+      
         <VisualizarPerfilAluno id={id} edit={true} />
 
       </div>
