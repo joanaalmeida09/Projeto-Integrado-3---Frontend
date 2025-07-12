@@ -4,7 +4,7 @@ import "./gestaoempresas.css";
 import SidebarAdmin from "../../components/SidebarAdmin";
 import Navbar from "../../components/navbar";
 import axios from "axios";
-import defaultImg from "../../../public/assets/img/imagem_proposta.png"; // Importando imagem padrão
+import defaultImg from "../../../public/assets/img/imagem_proposta.png"; 
 
 const GestaoEmpresas = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -272,13 +272,13 @@ user_id: proposta.id_empresa, // CERTO
                                       </button>
                                       <button
                                         className="btn-aprovar"
-                                        onClick={() => aprovarProposta(proposta)}
+                                        onClick={aprovarProposta(proposta)}
                                       >
                                         Aprovar Proposta
                                       </button>
                                       <button
                                         className="btn-rejeitar"
-                                        onClick={() => rejeitarProposta(proposta)}
+                                        onClick={rejeitarProposta(proposta)}
                                       >
                                         Rejeitar Proposta
                                       </button>

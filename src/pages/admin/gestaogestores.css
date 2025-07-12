@@ -72,14 +72,6 @@
   opacity: 0.7;
 }
 
-
-.conteudo-empresas {
-  padding: 30px;
-  background-color: #F6F7F9;
-  min-height: 400px;
-}
-
-
 .titulo-gestores {
   color: #3D5278;
   font-weight: 600;
@@ -92,6 +84,6 @@
 
 .conteudo-gestores {
   padding: 30px;
-  background-color: #F6F7F9;
+    background-color:transparent !important;
   min-height: 400px;
 }

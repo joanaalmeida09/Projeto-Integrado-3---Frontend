@@ -464,7 +464,7 @@ const VisualizarPerfil = () => {
                   />
                 ) : editData.removeProfilePic ? (
                   <img
-                    src={"https://openclipart.org/image/800px/346569"}
+                    src={""}
                     alt="Foto de Perfil Padrão"
                     className="perfil-foto"
                   />
@@ -476,7 +476,7 @@ const VisualizarPerfil = () => {
                   />
                 ) : (
                   <img
-                    src={"https://openclipart.org/image/800px/346569"}
+                    src={"https://i.pinimg.com/736x/1a/a8/d7/1aa8d75f3498784bcd2617b3e3d1e0c4.jpg"}
                     alt="Foto de Perfil Padrão"
                     className="perfil-foto"
                   />

@@ -1,26 +1,23 @@
-
 .perfil-container {
   display: flex;
   justify-content: center;
+  align-items: flex-start;
   background-color: #f6f7f9;
-  padding: 40px 50px;
-  width: 100%;
-  height: calc(100vh - 80px);
+  padding: 40px;
+  padding-top: 120px; 
   box-sizing: border-box;
+  min-height: 100vh;
 }
-
 
 .perfil-wrapper {
-  max-width: 1200px;
-  width: 100%;
   display: flex;
-  gap: 40px;
+  width: 100%;
+  gap: 30px;
 }
 
-
 .perfil-lado-esquerdo {
-  width: 320px;
-  text-align: center;
+  width: 300px; 
+  min-width: 220px;
   background-color: #ffffff;
   border-radius: 16px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
@@ -29,6 +26,15 @@
   flex-direction: column;
   align-items: center;
   position: relative;
+}
+
+.foto-perfil {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .voltar-button {
@@ -40,8 +46,8 @@
   cursor: pointer;
   padding: 8px;
   border-radius: 6px;
-  transition: background-color 0.2s, transform 0.2s;
   color: #1d3e81;
+  transition: background-color 0.2s, transform 0.2s;
 }
 
 .voltar-button:hover {
@@ -49,32 +55,24 @@
   transform: scale(1.05);
 }
 
-.perfil-foto {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-top: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
 .nome {
   font-size: clamp(18px, 2vw, 22px);
   margin-top: 15px;
   font-weight: bold;
   color: #2c3e50;
+  text-align: center;
 }
 
 .funcao {
   color: #555;
   font-size: clamp(13px, 1.3vw, 16px);
+  text-align: center;
+  margin-top: 5px;
 }
-
 
 .perfil-lado-direito {
   flex: 1;
-  padding-top: 10px;
-  padding-right: 30px;
+  padding-right: 20px;
   background-color: #f6f7f9;
 }
 
@@ -88,10 +86,10 @@
 }
 
 .form-linha {
-  margin-bottom: 25px;
-  display: flex;
-  flex-direction: column;
+  width: 100%;
+  max-width: 1000px; 
 }
+
 
 .form-linha label {
   font-size: 16px;
@@ -100,15 +98,19 @@
   font-weight: 600;
 }
 
-.form-linha input {
-  padding: 10px;
-  font-size: 15px;
+.form-linha input,
+.form-linha select {
+  padding: 16px 14px;
+  font-size: 16px;
   border: 1px solid #ccc;
   border-radius: 6px;
-  max-width: 700px;
+  background-color: #e9e9e9;
+  max-width: 100%;
   width: 100%;
   box-sizing: border-box;
+  height: 50px; 
 }
+
 
 .botoes-form {
   display: flex;
@@ -117,7 +119,7 @@
 }
 
 .botoes-form button {
-  padding: 10px 20px;
+  padding: 10px 24px;
   font-size: 15px;
   font-weight: 600;
   border-radius: 6px;
@@ -140,51 +142,31 @@
   opacity: 0.9;
 }
 
-
-.erro {
-  border: 1px solid red !important;
-  background-color: #fff0f0;
-}
-
-
-.erro-msg {
-  color: red;
-  font-size: 0.85rem;
-  margin-top: 4px;
-}
-
-
-.space {
-  margin: 20px 0;
-}
-
-
+/* Responsividade */
 @media (max-width: 768px) {
   .perfil-container {
     padding: 20px;
-    height: auto;
+    padding-top: 100px;
+    flex-direction: column;
   }
 
   .perfil-wrapper {
     flex-direction: column;
+    gap: 40px;
   }
 
-  .perfil-lado-esquerdo {
+  .perfil-lado-esquerdo,
+  .perfil-lado-direito {
     width: 100%;
+    padding: 20px;
   }
 
-  .perfil-foto {
+  .form-linha {
+    max-width: 100%;
+  }
+
+  .foto-perfil {
     width: 100px;
     height: 100px;
   }
-
-  .perfil-lado-direito {
-    padding: 0;
-  }
-
-  .form-linha input {
-    width: 100%;
-  }
 }
-
-
