@@ -1,11 +1,13 @@
-// src/pages/company/PaginaCompany.jsx
+import React, { useEffect } from 'react';
 
-import React from 'react';
+export default function VerPropostaCompany() {
+  useEffect(() => {
+    console.log("ESTOU EM VerPropostaCompany.jsx");
+  }, []);
 
-export default function PaginaCompany() {
   return (
-    <div>
-      <h1>Empresa</h1>
+    <div style={{ padding: "2rem" }}>
+      <h1 style={{ color: "red" }}>TESTE - ESTA É A VER PROPOSTA</h1>
     </div>
   );
 }

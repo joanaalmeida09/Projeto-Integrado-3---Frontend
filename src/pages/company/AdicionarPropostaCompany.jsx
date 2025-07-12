@@ -27,11 +27,17 @@ const AdicionarPropostaCompany = () => {
 
   const [tiposContrato, setTiposContrato] = useState([]);
   const [departamentos, setDepartamentos] = useState([]);
+  const [errors, setErrors] = useState({
+    nomeproposta: "",
+    localtrabalho: "",
+    prazo: "",
+    nomeEntrevista: "",
+    email: ""
+  });
 
   const navigate = useNavigate();
 
   useEffect(() => {
-    console.log("User Data:", empresaData);
     axios.get("http://localhost:8000/tipo_contrato")
       .then(res => setTiposContrato(res.data))
       .catch(err => console.error(err));
@@ -45,6 +51,44 @@ const AdicionarPropostaCompany = () => {
       .catch(err => console.error(err));
   }, []);
 
+  useEffect(() => {
+    const novoErros = { ...errors };
+
+    if (nomeproposta && !/^[A-Za-zÀ-ÿ\s]+$/.test(nomeproposta)) {
+      novoErros.nomeproposta = "O nome da proposta deve conter apenas letras.";
+    } else {
+      novoErros.nomeproposta = "";
+    }
+
+    if (localtrabalho && !/^[A-Za-zÀ-ÿ\s]+$/.test(localtrabalho)) {
+      novoErros.localtrabalho = "O local de trabalho deve conter apenas letras.";
+    } else {
+      novoErros.localtrabalho = "";
+    }
+
+    const hoje = new Date();
+    const prazoData = new Date(prazo);
+    if (prazo && prazoData <= hoje) {
+      novoErros.prazo = "A data deve ser posterior à data atual.";
+    } else {
+      novoErros.prazo = "";
+    }
+
+    if (nomeEntrevista && !/^[A-Za-zÀ-ÿ\s]+$/.test(nomeEntrevista)) {
+      novoErros.nomeEntrevista = "O nome do contacto deve conter apenas letras.";
+    } else {
+      novoErros.nomeEntrevista = "";
+    }
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      novoErros.email = "Email inválido.";
+    } else {
+      novoErros.email = "";
+    }
+
+    setErrors(novoErros);
+  }, [nomeproposta, localtrabalho, prazo, nomeEntrevista, email]);
+
   const handleFotoChange = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -55,6 +99,12 @@ const AdicionarPropostaCompany = () => {
   };
 
   const handleAdicionarProposta = async () => {
+    const temErros = Object.values(errors).some(msg => msg !== "");
+    if (temErros) {
+      alert("Por favor corrija os erros antes de continuar.");
+      return;
+    }
+
     if (!nomeproposta || !descricao || !tipocontrato || !localtrabalho || !nomeEntrevista) {
       alert("Por favor, preencha todos os campos obrigatórios.");
       return;
@@ -114,9 +164,7 @@ const AdicionarPropostaCompany = () => {
   return (
     <div className="company-page">
       <Navbar />
-
       <SidebarCompany activePage="adicionar-proposta" />
-
       <div className="main-content no-padding">
         <div
           className="foto-preview"
@@ -142,6 +190,7 @@ const AdicionarPropostaCompany = () => {
           <div className="form-linha">
             <label>Nome da Proposta</label>
             <input type="text" value={nomeproposta} onChange={(e) => setNomeproposta(e.target.value)} />
+            {errors.nomeproposta && <p className="erro-campo">{errors.nomeproposta}</p>}
           </div>
 
           <div className="form-linha">
@@ -176,11 +225,13 @@ const AdicionarPropostaCompany = () => {
           <div className="form-linha">
             <label>Local de Trabalho</label>
             <input type="text" value={localtrabalho} onChange={(e) => setLocaltrabalho(e.target.value)} />
+            {errors.localtrabalho && <p className="erro-campo">{errors.localtrabalho}</p>}
           </div>
 
           <div className="form-linha">
             <label>Prazo para Candidaturas</label>
             <input type="date" value={prazo} onChange={(e) => setPrazo(e.target.value)} />
+            {errors.prazo && <p className="erro-campo">{errors.prazo}</p>}
           </div>
 
           <div className="form-linha">
@@ -205,11 +256,13 @@ const AdicionarPropostaCompany = () => {
           <div className="form-linha">
             <label>Nome</label>
             <input type="text" value={nomeEntrevista} onChange={(e) => setNomeEntrevista(e.target.value)} />
+            {errors.nomeEntrevista && <p className="erro-campo">{errors.nomeEntrevista}</p>}
           </div>
 
           <div className="form-linha">
             <label>Email</label>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            {errors.email && <p className="erro-campo">{errors.email}</p>}
           </div>
 
           <div className="botoes-form">

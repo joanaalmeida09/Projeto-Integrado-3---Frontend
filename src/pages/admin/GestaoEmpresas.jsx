@@ -48,39 +48,50 @@ const GestaoEmpresas = () => {
     fetchPropostasPorAceitar();
   }, []);
 
-  const aprovarProposta = (proposta) => async () => {
-    try {
-      await axios.put(
-        `http://localhost:8000/propostas/${proposta.id_proposta}`,
-        { validada: true }
-      );
-      setPropostasPorAceitar((prev) =>
-        prev.filter((p) => p.id_proposta !== proposta.id_proposta)
-      );
-      alert("Proposta aprovada com sucesso!");
-    } catch (error) {
-      console.error("Erro ao aprovar proposta:", error);
-      alert("Erro ao aprovar proposta. Tente novamente.");
-    }
-  };
+ const aprovarProposta = (proposta) => async () => {
+  try {
+    await axios.put(`http://localhost:8000/propostas/${proposta.id_proposta}`, {
+      validada: true
+    });
 
-  const rejeitarProposta = (proposta) => async () => {
-    try {
-      await axios.delete(
-        `http://localhost:8000/propostaCompetenciasRoute/${proposta.id_proposta}`
-      );
-      await axios.delete(
-        `http://localhost:8000/propostas/${proposta.id_proposta}`
-      );
-      setPropostasPorAceitar((prev) =>
-        prev.filter((p) => p.id_proposta !== proposta.id_proposta)
-      );
-      alert("Proposta rejeitada com sucesso!");
-    } catch (error) {
-      console.error("Erro ao rejeitar proposta:", error);
-      alert("Erro ao rejeitar proposta. Tente novamente.");
-    }
-  };
+    await axios.post("http://localhost:8000/notificacoes", {
+user_id: proposta.id_empresa, // CERTO
+      titulonotificacao: "Proposta Aprovada",
+      descricao: `A proposta "${proposta.titulo}" foi aprovada pelo administrador.`,
+      alvo_notificacao: "Empresa"
+    });
+
+    setPropostasPorAceitar((prev) =>
+      prev.filter((p) => p.id_proposta !== proposta.id_proposta)
+    );
+    alert("Proposta aprovada com sucesso!");
+  } catch (error) {
+    console.error("Erro ao aprovar proposta:", error);
+    alert("Erro ao aprovar proposta. Tente novamente.");
+  }
+};
+
+const rejeitarProposta = (proposta) => async () => {
+  try {
+    await axios.post("http://localhost:8000/notificacoes", {
+user_id: proposta.id_empresa, // CERTO
+      titulonotificacao: "Proposta Rejeitada",
+      descricao: `A proposta "${proposta.titulo}" foi rejeitada pelo administrador.`,
+      alvo_notificacao: "Empresa"
+    });
+
+    await axios.delete(`http://localhost:8000/propostaCompetenciasRoute/${proposta.id_proposta}`);
+    await axios.delete(`http://localhost:8000/propostas/${proposta.id_proposta}`);
+
+    setPropostasPorAceitar((prev) =>
+      prev.filter((p) => p.id_proposta !== proposta.id_proposta)
+    );
+    alert("Proposta rejeitada com sucesso!");
+  } catch (error) {
+    console.error("Erro ao rejeitar proposta:", error);
+    alert("Erro ao rejeitar proposta. Tente novamente.");
+  }
+};
 
   // Function to get proposals for a specific company
   const getPropostasForEmpresa = (empresaId) => {

@@ -66,14 +66,6 @@ const SidebarCompany = () => {
           Propostas Desativadas
         </button>
       )}
-
-      {/* Histórico de Visualizações */}
-      <button
-        className={`btn ${isActive("historico") ? "active" : ""}`}
-        onClick={() => navigate("/historico-visualizacoes")}
-      >
-        Histórico de Visualizações
-      </button>
     </div>
   );
 };

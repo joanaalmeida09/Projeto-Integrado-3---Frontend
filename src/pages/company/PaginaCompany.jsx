@@ -97,7 +97,7 @@ function PaginaCompany() {
               className="admin-btn"
               onClick={() => navigate("/empresa/adicionar-proposta")}
             >
-              + Adicionar Proposta
+              + Submeter Proposta
             </button>
 
           </div>

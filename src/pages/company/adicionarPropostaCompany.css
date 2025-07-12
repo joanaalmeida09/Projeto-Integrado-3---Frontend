@@ -32,32 +32,34 @@
 
 .formulario-proposta {
   background-color: white;
-  padding: 40px;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 40px 20px;
+  border-radius: 0px;
+  padding: 20px 40px 40px 40px; 
 }
 
 .form-linha {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   margin-bottom: 20px;
-  gap: 20px;
+  width: 100%;
+  max-width: 1400px;
 }
 
 .form-linha label {
-  width: 240px;
+  width: 260px;
   font-weight: 600;
   font-size: 16px;
   color: #3d5278;
-  text-align: right;
+  text-align: left;
+  margin-right: 20px;
 }
 
 .form-linha input,
 .form-linha select,
 .form-linha textarea {
-  flex: 1;
+  width: 100%;
   padding: 10px 12px;
-  background-color: #f2f4f7;
+  background-color: #e6e6e6;
   border: 1px solid #ccc;
   border-radius: 6px;
   font-size: 14px;
@@ -75,7 +77,7 @@ h4 {
   color: #3d5278;
   font-size: 18px;
   text-align: left;
-  padding-left: 260px;
+  
 }
 
 .botoes-form {
@@ -99,4 +101,10 @@ h4 {
 .botoes-form button:hover {
   background-color: white;
   color: #3d5278;
+}
+
+.erro-campo {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 4px;
 }

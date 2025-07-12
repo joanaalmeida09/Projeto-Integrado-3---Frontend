@@ -1,11 +1,18 @@
+/* Fundo geral da página */
+body {
+  background-color: #F6F7F9;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
 /* Container da proposta */
 .verproposta-detalhes {
-  background-color: white;
+  background-color: #ffffff;
   padding: 2.5rem 3rem;
-  border-radius: 12px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
-  margin: 2rem auto;
-  max-width: 950px;
+  margin: 0;
+  width: 100%;
+  border: none;
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   gap: 1.4rem;
@@ -14,50 +21,59 @@
 /* Título principal */
 .verproposta-titulo {
   color: #3d5278;
-  font-size: 1.6rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
   text-align: left;
 }
 
 /* Subtítulo da secção */
 .verproposta-subtitulo {
   color: #3d5278;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 600;
   margin-top: 2rem;
-  margin-bottom: 0.8rem;
+  margin-bottom: 1rem;
+  text-align: left;
 }
 
 /* Linha de informação */
 .verproposta-linha {
   display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 /* Label */
 .verproposta-linha strong {
   color: #3d5278;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  width: 25%;
+  min-width: 150px;
+  text-align: left;
 }
 
 /* Valor da informação */
 .verproposta-linha span {
   font-size: 1rem;
   color: #1a1a1a;
-  background-color: #f4f6f9;
+  background-color: #d0e1f2;
   padding: 0.75rem 1rem;
-  border-radius: 6px;
+  border-radius: 0;
   line-height: 1.4;
+  width: 70%;
+  border: none;
+  text-align: left;
 }
 
 /* Imagem de preview */
 .foto-preview {
   width: 100%;
   max-height: 300px;
-  background-color: #b3b3b3;
+  background-color: #c8d9ec;
   background-size: cover;
   background-position: center;
   display: flex;
@@ -66,13 +82,16 @@
   cursor: pointer;
   border: none;
   object-fit: cover;
+  border-radius: 0;
+  overflow: hidden;
+  margin-bottom: 2rem;
 }
 
 .foto-preview img {
-  max-height: 100%;
   width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 /* Placeholder da imagem */
@@ -110,28 +129,27 @@
   transform: scale(1.03);
 }
 
-/* Container do formulário */
+/* Formulário */
 .formulario-proposta {
-  background-color: white;
+  background-color: #ffffff;
   padding: 2.5rem 3rem;
-  border-radius: 12px;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
-  margin: 2rem auto;
-  max-width: 950px;
+  margin: 0;
+  width: 100%;
+  border: none;
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   gap: 1.4rem;
 }
 
-/* Título de secção (ex: contacto) */
 .formulario-proposta h4 {
   color: #3d5278;
   font-size: 1.2rem;
   margin-top: 2rem;
   margin-bottom: 0.8rem;
+  text-align: left;
 }
 
-/* Linha do formulário */
 .form-linha {
   display: flex;
   flex-direction: column;
@@ -142,6 +160,7 @@
   font-weight: 600;
   color: #3d5278;
   font-size: 0.95rem;
+  text-align: left;
 }
 
 .form-linha input,
@@ -149,63 +168,24 @@
 .form-linha select {
   padding: 0.75rem 1rem;
   font-size: 1rem;
-  background-color: #f4f6f9;
-  border: 1px solid #d0d7e2;
-  border-radius: 8px;
+  background-color: #d0e1f2;
+  border: none;
+  border-radius: 0;
   color: #1a1a1a;
   outline: none;
-  transition: border 0.2s ease;
 }
 
 .form-linha input:focus,
 .form-linha textarea:focus,
 .form-linha select:focus {
-  border-color: #3d5278;
+  outline: 2px solid #3d5278;
 }
 
-/* Textarea */
 .form-linha textarea {
   min-height: 100px;
   resize: vertical;
 }
 
-/* Foto */
-.foto-preview {
-  width: 100%;
-  max-height: 300px;
-  background-color: #b3b3b3;
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border: none;
-  margin: 0 auto 2rem auto;
-  object-fit: cover;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.foto-preview img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.foto-placeholder {
-  color: #1a3365;
-  text-align: center;
-  font-size: 15px;
-}
-
-.foto-placeholder i {
-  font-size: 32px;
-  display: block;
-  margin-bottom: 6px;
-}
-
-/* Botões do formulário */
 .botoes-form {
   display: flex;
   justify-content: flex-end;
@@ -233,4 +213,3 @@
   font-size: 0.85rem;
   margin-top: 4px;
 }
-

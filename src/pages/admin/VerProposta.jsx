@@ -115,8 +115,6 @@ const VerProposta = () => {
         </div>
 
         <div className="verproposta-detalhes">
-          <h2 className="verproposta-titulo">Ver Proposta</h2>
-
           <div className="verproposta-linha">
             <strong>Nome da Proposta</strong>
             <span>{nomeproposta}</span>
