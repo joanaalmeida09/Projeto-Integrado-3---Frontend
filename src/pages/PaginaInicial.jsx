@@ -63,13 +63,13 @@ const PaginaInicial = () => {
 
         <div className="carousel-inner banner-container">
           <div className="carousel-item active">
-            <img src="" className="d-block w-100" alt="Slide 1" />
+            <img src="https://viseunow.pt/eertenas/2024/10/IPV_Instituto_Politecnico_Viseu.jpg" className="d-block w-100" alt="Slide 1" />
           </div>
           <div className="carousel-item">
-            <img src="" className="d-block w-100" alt="Slide 2" />
+            <img src="https://apoiodi.estgv.ipv.pt/apoiodi/upload/fotografias/albuns/DiasAbertos2016/DSC_0470.JPG" className="d-block w-100" alt="Slide 2" />
           </div>
           <div className="carousel-item">
-            <img src="" className="d-block w-100" alt="Slide 3" />
+            <img src="https://dep.estgv.ipv.pt/departamentos/dgest/wp-content/uploads/sites/6/2016/06/foto-pag1-2.png" className="d-block w-100" alt="Slide 3" />
           </div>
         </div>
       </div>
