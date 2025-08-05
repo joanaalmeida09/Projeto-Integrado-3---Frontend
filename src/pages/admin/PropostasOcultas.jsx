@@ -11,39 +11,34 @@ const PropostasOcultas = () => {
   const [pesquisa, setPesquisa] = useState("");
   const navigate = useNavigate();
   const userData = JSON.parse(localStorage.getItem("userData"));
-  const adminId = userData?.user_id;
 
   useEffect(() => {
     if (!userData || userData.nome_role !== "Administrador") {
       navigate("/login");
-      return;
     }
+  }, [navigate, userData]);
 
-    const fetchOcultas = async () => {
-      try {
-        const res = await axios.get(`http://localhost:8000/propostas-ocultas/admin/${adminId}`);
-        const idsOcultos = res.data.map((p) => p.id_proposta);
+  const fetchOcultas = async () => {
+    try {
+      const res = await axios.get("http://localhost:8000/propostas/propostas-todas");
+      const ocultas = res.data.filter((p) => p.is_hidden === true);
+      setPropostasOcultas(ocultas);
+    } catch (err) {
+      console.error("Erro ao buscar propostas ocultas:", err);
+    }
+  };
 
-        const todasPropostas = await axios.get("http://localhost:8000/propostas");
-        const propostasFiltradas = todasPropostas.data.filter((p) =>
-          idsOcultos.includes(p.id_proposta)
-        );
-
-        setPropostasOcultas(propostasFiltradas);
-      } catch (err) {
-        console.error("Erro ao buscar propostas ocultas:", err);
-      }
-    };
-
+  useEffect(() => {
     fetchOcultas();
-  }, [navigate, adminId]);
+  }, []);
 
   const mostrarProposta = async (id) => {
     try {
-      await axios.delete(`http://localhost:8000/propostas-ocultas/${id}`);
-      setPropostasOcultas((prev) => prev.filter((p) => p.id_proposta !== id));
+      await axios.put(`http://localhost:8000/propostas/${id}/reativar`);
+      alert("Proposta reativada com sucesso");
+      fetchOcultas();
     } catch (error) {
-      console.error("Erro ao mostrar proposta:", error);
+      console.error("Erro ao reativar proposta:", error);
     }
   };
 
@@ -68,12 +63,18 @@ const PropostasOcultas = () => {
                 photoUrl={p.photo_path}
               >
                 <button
-                  className="btn-mostrar"
                   onClick={(e) => {
                     e.stopPropagation();
                     mostrarProposta(p.id_proposta);
                   }}
-                  title="Mostrar Proposta"
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    color: "green",
+                    fontSize: "1.2rem",
+                    cursor: "pointer",
+                  }}
+                  title="Reativar Proposta"
                 >
                   <FiEye size={20} />
                 </button>

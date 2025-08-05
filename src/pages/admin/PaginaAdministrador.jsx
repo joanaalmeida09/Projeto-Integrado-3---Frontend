@@ -6,90 +6,79 @@ import Navbar from "../../components/navbar";
 import BootstrapCard from "../../components/card";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import PropostasDashboard from "../../components/PropostasDashboard";
 
 const PaginaAdministrador = () => {
   const [propostas, setPropostas] = useState([]);
-  const [propostasOcultas, setPropostasOcultas] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [modoOcultar, setModoOcultar] = useState(false);
   const navigate = useNavigate();
   const userData = JSON.parse(localStorage.getItem("userData"));
-  const adminId = userData?.user_id;
 
   useEffect(() => {
     if (!userData?.nome_role || userData.nome_role !== "Administrador") {
       navigate("/login");
     }
-  }, []);
+  }, [navigate, userData]);
+
+  const fetchData = async () => {
+    try {
+      const res = await axios.get("http://localhost:8000/propostas");
+      const propostasAtivas = res.data.filter((p) => p.validada === true);
+      setPropostas(propostasAtivas);
+    } catch (error) {
+      console.error("Erro ao buscar propostas:", error);
+    }
+  };
 
   useEffect(() => {
-    if (!adminId) return;
-
-    const fetchData = async () => {
-      try {
-        const [resPropostas, resOcultas] = await Promise.all([
-          axios.get("http://localhost:8000/propostas"),
-          axios.get(`http://localhost:8000/propostas-ocultas/admin/${adminId}`)
-        ]);
-        const newPropostas  = resPropostas.data.filter(p => p.validada === true);
-        setPropostas(newPropostas);
-        setPropostasOcultas(resOcultas.data.map(p => p.id_proposta));
-      } catch (error) {
-        console.error("Erro ao buscar dados:", error);
-      }
-    };
-
     fetchData();
-  }, [adminId]);
+  }, []);
 
   const handleOcultar = async (id) => {
     try {
-      await axios.post("http://localhost:8000/propostas-ocultas", {
-        id_proposta: id,
-        id_admin: adminId,
-      });
-
-      setPropostasOcultas((prev) => [...prev, id]);
+      await axios.put(`http://localhost:8000/propostas/${id}/ocultar`);
+      alert("Proposta ocultada com sucesso");
+      fetchData();
     } catch (error) {
       console.error("Erro ao ocultar proposta:", error);
     }
   };
 
-  const propostasFiltradas = propostas
-    .filter((p) => !propostasOcultas.includes(p.id_proposta))
-    .filter(
-      (p) =>
-        p.titulo?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        p.descricao?.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+  const propostasFiltradas = propostas.filter(
+    (p) =>
+      p.titulo?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      p.descricao?.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
     <div className="admin-page">
       <Navbar onSearch={setSearchTerm} />
       <SidebarAdmin activePage="admin" />
 
-      <div className="action-buttons">
-        <button
-          className="action-btn"
-          onClick={() => setModoOcultar((prev) => !prev)}
-        >
-          <FiEyeOff color={modoOcultar ? "red" : "#3D5278"} />
-          Ocultar Propostas
-        </button>
-        <button
-          className="action-btn"
-          onClick={() => navigate("/adicionar-proposta")}
-        >
-          <FiPlus />
-          Adicionar Proposta
-        </button>
-      </div>
-
       <div className="main-content">
-        <div className="topo-propostas">
-          <h3 className="titulo-propostas">Gestão de Propostas</h3>
+        {/* ✅ Dashboard de Propostas + Card de Estudantes */}
+        <div className="dashboard-flex">
+          <PropostasDashboard />
+          
         </div>
 
+        {/* ✅ Cabeçalho com Título e Botões */}
+        <div className="header-propostas">
+          <h3 className="titulo-propostas">Gestão de Propostas</h3>
+          <div className="action-buttons">
+            <button className="action-btn" onClick={() => setModoOcultar((prev) => !prev)}>
+              <FiEyeOff color={modoOcultar ? "red" : "#3D5278"} />
+              Ocultar Propostas
+            </button>
+            <button className="action-btn" onClick={() => navigate("/adicionar-proposta")}>
+              <FiPlus />
+              Adicionar Proposta
+            </button>
+          </div>
+        </div>
+
+        {/* ✅ Lista de Propostas */}
         <div className="cards-container">
           {propostasFiltradas.map((p) => (
             <BootstrapCard

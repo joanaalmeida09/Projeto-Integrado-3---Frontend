@@ -1,19 +1,30 @@
-
 .company-page {
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /* mantém sidebar e navbar */
   height: 100vh;
-}
-
-
-.main-content.no-padding {
-  margin-left: 280px; 
-  margin-top: 80px; 
+  margin: 0;
   padding: 0;
-  background-color: #ffffff;
-  height: calc(100vh - 80px);
-  overflow-y: auto;
 }
+
+.main-content.full-height {
+  margin-left: 280px;   
+  margin-top: 1px;     
+  padding: 0;
+  background-color: #f6f7f9;
+  min-height: 100vh; /* ⬅️ usa min-height em vez de height fixa */
+  height: auto;       /* ⬅️ permite expandir naturalmente */
+  overflow: visible;  /* ⬅️ impede scroll interno */
+  box-sizing: border-box;
+}
+
+
+.navbar {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 60px !important; /* define altura controlada */
+  line-height: 60px !important;
+}
+
 
 .perfil-foto {
   width: 180px;

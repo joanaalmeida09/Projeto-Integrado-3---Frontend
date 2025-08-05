@@ -11,36 +11,24 @@ import "animate.css";
 
 function PaginaCompany() {
   const [propostas, setPropostas] = useState([]);
-  const [propostasDesativadas, setPropostasDesativadas] = useState([]);
   const [query, setQuery] = useState("");
   const [modoDesativar, setModoDesativar] = useState(false);
   const navigate = useNavigate();
-
   const userData = JSON.parse(localStorage.getItem("userData"));
-  const empresaId = userData?.user_id;
+
+  const fetchPropostas = async () => {
+    try {
+      const res = await axios.get("http://localhost:8000/propostas");
+      const propostasAtivas = res.data.filter((p) => p.validada === true);
+      setPropostas(propostasAtivas);
+    } catch (err) {
+      console.error("Erro ao buscar propostas:", err);
+    }
+  };
 
   useEffect(() => {
-    axios
-      .get("http://localhost:8000/propostas")
-
-      .then((res) => {
-        const PropostasValidadas = res.data.filter(
-          (p) => p.validada === true
-        );
-        setPropostas(PropostasValidadas);
-      })
-      .catch((err) => console.error("Erro ao buscar propostas:", err));
-
-    if (empresaId) {
-      axios
-        .get(`http://localhost:8000/propostas-desativadas/empresa/${empresaId}`)
-        .then((res) => {
-          const ids = res.data.map((p) => p.id_proposta);
-          setPropostasDesativadas(ids);
-        })
-        .catch((err) => console.error("Erro ao buscar desativadas:", err));
-    }
-  }, [empresaId]);
+    fetchPropostas();
+  }, []);
 
   const desativarProposta = async (id) => {
     const confirm = await Swal.fire({
@@ -48,34 +36,26 @@ function PaginaCompany() {
       showCancelButton: true,
       confirmButtonText: "Sim",
       cancelButtonText: "Cancelar",
-      showClass: {
-        popup: "animate__animated animate__fadeInUp animate__faster",
-      },
-      hideClass: {
-        popup: "animate__animated animate__fadeOutDown animate__faster",
-      },
+      showClass: { popup: "animate__animated animate__fadeInUp animate__faster" },
+      hideClass: { popup: "animate__animated animate__fadeOutDown animate__faster" }
     });
 
     if (confirm.isConfirmed) {
       try {
-        await axios.post("http://localhost:8000/propostas-desativadas", {
-          id_proposta: id,
-          id_empresa: empresaId,
-        });
-        setPropostasDesativadas((prev) => [...prev, id]);
+        await axios.put(`http://localhost:8000/propostas/${id}/ocultar`);
+        Swal.fire("Proposta ocultada!", "", "success");
+        fetchPropostas();
       } catch (error) {
-        console.error("Erro ao desativar proposta:", error);
+        console.error("Erro ao ocultar proposta:", error);
       }
     }
   };
 
-  const propostasFiltradas = propostas
-    .filter((p) => !propostasDesativadas.includes(p.id_proposta))
-    .filter(
-      (p) =>
-        p.titulo?.toLowerCase().includes(query.toLowerCase()) ||
-        p.descricao?.toLowerCase().includes(query.toLowerCase())
-    );
+  const propostasFiltradas = propostas.filter(
+    (p) =>
+      p.titulo?.toLowerCase().includes(query.toLowerCase()) ||
+      p.descricao?.toLowerCase().includes(query.toLowerCase())
+  );
 
   return (
     <div className="pagina-company-conteudo">
@@ -86,20 +66,13 @@ function PaginaCompany() {
         <div className="topo-company">
           <h2 className="titulo-company">Propostas</h2>
           <div className="botoes-company-topo">
-            <button
-              className="admin-btn"
-              onClick={() => setModoDesativar((prev) => !prev)}
-            >
+            <button className="admin-btn" onClick={() => setModoDesativar((prev) => !prev)}>
               <FiEyeOff color={modoDesativar ? "red" : "#3D5278"} />
               {modoDesativar ? "Cancelar" : "Desativar Propostas"}
             </button>
-            <button
-              className="admin-btn"
-              onClick={() => navigate("/empresa/adicionar-proposta")}
-            >
+            <button className="admin-btn" onClick={() => navigate("/empresa/adicionar-proposta")}>
               + Submeter Proposta
             </button>
-
           </div>
         </div>
 
@@ -113,13 +86,15 @@ function PaginaCompany() {
               description={proposta.descricao}
               mostrarChildren={modoDesativar}
             >
-              <button
-                className="btn-circulo-desativar"
-                onClick={() => desativarProposta(proposta.id_proposta)}
-                title="Desativar Proposta"
-              >
-                <FiEyeOff />
-              </button>
+              {modoDesativar && (
+                <button
+                  className="btn-circulo-desativar"
+                  onClick={() => desativarProposta(proposta.id_proposta)}
+                  title="Desativar Proposta"
+                >
+                  <FiEyeOff />
+                </button>
+              )}
             </Card>
           ))}
         </div>
