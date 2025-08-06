@@ -58,3 +58,24 @@
 .btn-circulo-desativar:hover {
   background-color: #f5e6a5;
 }
+
+.admin-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: transparent; /* fundo branco */
+  color: #3D5278;                /* texto azul */
+  border: 1px solid #3D5278;     /* contorno azul */
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hover → mantém o estilo do admin */
+.admin-btn:hover {
+  background-color: rgba(61, 82, 120, 0.08);
+  color: #3D5278;
+}

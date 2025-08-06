@@ -1,0 +1,69 @@
+.scroll-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: white;
+  border: 2px solid #3D5278;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 9999;
+}
+
+/* ✅ Linha do corpo da seta */
+.arrow-line {
+  width: 3px;                 /* linha mais grossa */
+  height: 20px;               /* altura visível */
+  background: #3D5278;        /* cor azul */
+  position: relative;
+  top: 4px;                   /* baixa ligeiramente */
+  transition: background 0.3s ease;
+}
+
+/* ✅ Ponta triangular da seta */
+.arrow-line::before {
+  content: "";
+  position: absolute;
+  top: -8px;                  /* ajusta posição */
+  left: -5px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 8px solid #3D5278;  /* cor igual à linha */
+  transition: border-bottom-color 0.3s ease;
+}
+
+/* ✅ Hover → fundo azul, seta branca */
+.scroll-to-top:hover {
+  background: #3D5278;
+  border-color: #3D5278;
+}
+
+.scroll-to-top:hover .arrow-line {
+  background: white;
+}
+
+.scroll-to-top:hover .arrow-line::before {
+  border-bottom-color: white;
+}
+
+/* ✅ Clique → fundo azul escuro */
+.scroll-to-top:active {
+  background: #2b3c5a;
+  border-color: #2b3c5a;
+}
+
+.scroll-to-top:active .arrow-line {
+  background: white;
+}
+
+.scroll-to-top:active .arrow-line::before {
+  border-bottom-color: white;
+}
