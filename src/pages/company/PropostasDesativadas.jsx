@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Navbar from "../../components/navbar";
 import SidebarCompany from "./SidebarCompany";
 import "./PaginaCompany.css";
-import Card from "../../components/card";
+import Card from "../../components/card"; // <- o teu BootstrapCard
 import axios from "axios";
 import { FiEye } from "react-icons/fi";
 import Swal from "sweetalert2";
@@ -15,7 +15,7 @@ function PropostasDesativadas() {
   const fetchOcultas = async () => {
     try {
       const res = await axios.get("http://localhost:8000/propostas/propostas-todas");
-      const ocultas = res.data.filter((p) => p.is_hidden === true);
+      const ocultas = (res.data || []).filter((p) => p.is_hidden === true);
       setPropostas(ocultas);
     } catch (err) {
       console.error("Erro ao buscar propostas desativadas:", err);
@@ -32,23 +32,30 @@ function PropostasDesativadas() {
       icon: "question",
       showCancelButton: true,
       confirmButtonText: "Sim, reativar",
-      cancelButtonText: "Cancelar"
+      cancelButtonText: "Cancelar",
+      confirmButtonColor: "#16a34a",
+      cancelButtonColor: "#9aa3b2",
     });
 
-    if (confirmacao.isConfirmed) {
-      try {
-        await axios.put(`http://localhost:8000/propostas/${id}/reativar`);
-        Swal.fire("Proposta reativada!", "", "success");
-        fetchOcultas();
-      } catch (err) {
-        console.error("Erro ao reativar proposta:", err);
-        Swal.fire("Erro", "Não foi possível reativar a proposta.", "error");
-      }
+    if (!confirmacao.isConfirmed) return;
+
+    try {
+      await axios.put(`http://localhost:8000/propostas/${id}/reativar`);
+      await Swal.fire({
+        icon: "success",
+        title: "Proposta reativada!",
+        timer: 1200,
+        showConfirmButton: false,
+      });
+      fetchOcultas(); // mantém na mesma página e atualiza a lista
+    } catch (err) {
+      console.error("Erro ao reativar proposta:", err);
+      Swal.fire("Erro", "Não foi possível reativar a proposta.", "error");
     }
   };
 
   const propostasFiltradas = propostas.filter((p) =>
-    p.titulo?.toLowerCase().includes(pesquisa.toLowerCase())
+    (p.titulo || "").toLowerCase().includes(pesquisa.toLowerCase())
   );
 
   return (
@@ -70,24 +77,21 @@ function PropostasDesativadas() {
                 photoUrl={p.photo_path}
                 title={p.titulo}
                 description={p.descricao}
-                mostrarChildren={true}
+                context="company"
+                showSave={false}
+                companyPathFn={(id) => `/proposta/${id}`}
               >
+                {/* Botão verde “Reativar” ao lado do título */}
                 <button
-                  onClick={() => reativarProposta(p.id_proposta)}
-                  title="Reativar Proposta"
-                  style={{
-                    backgroundColor: "#334878",
-                    border: "none",
-                    borderRadius: "6px",
-                    padding: "8px 10px",
-                    color: "white",
-                    position: "absolute",
-                    top: "10px",
-                    right: "10px",
-                    cursor: "pointer"
+                  className="btn-reativar-inline"
+                  onClick={(e) => {
+                    e.stopPropagation(); // não abre a proposta
+                    reativarProposta(p.id_proposta);
                   }}
+                  title="Reativar Proposta"
                 >
-                  <FiEye size={20} />
+                  <FiEye />
+                  Reativar
                 </button>
               </Card>
             ))

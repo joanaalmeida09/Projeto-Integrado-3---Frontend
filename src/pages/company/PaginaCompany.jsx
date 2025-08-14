@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./PaginaCompany.css";
-import Card from "../../components/card";
+import Card from "../../components/card"; // teu BootstrapCard
 import Navbar from "../../components/navbar";
 import SidebarCompany from "./SidebarCompany";
 import axios from "axios";
@@ -14,12 +14,11 @@ function PaginaCompany() {
   const [query, setQuery] = useState("");
   const [modoDesativar, setModoDesativar] = useState(false);
   const navigate = useNavigate();
-  const userData = JSON.parse(localStorage.getItem("userData"));
 
   const fetchPropostas = async () => {
     try {
       const res = await axios.get("http://localhost:8000/propostas");
-      const propostasAtivas = res.data.filter((p) => p.validada === true);
+      const propostasAtivas = (res.data || []).filter((p) => p.validada === true);
       setPropostas(propostasAtivas);
     } catch (err) {
       console.error("Erro ao buscar propostas:", err);
@@ -30,24 +29,33 @@ function PaginaCompany() {
     fetchPropostas();
   }, []);
 
-  const desativarProposta = async (id) => {
+  const ocultarProposta = async (id) => {
     const confirm = await Swal.fire({
-      title: "Queres mesmo ocultar esta proposta?",
+      title: "Ocultar esta proposta?",
+      text: "Ela deixará de aparecer na listagem principal.",
+      icon: "warning",
       showCancelButton: true,
-      confirmButtonText: "Sim",
+      confirmButtonText: "Sim, ocultar",
       cancelButtonText: "Cancelar",
+      confirmButtonColor: "#B91C1C",
+      cancelButtonColor: "#9aa3b2",
       showClass: { popup: "animate__animated animate__fadeInUp animate__faster" },
-      hideClass: { popup: "animate__animated animate__fadeOutDown animate__faster" }
+      hideClass: { popup: "animate__animated animate__fadeOutDown animate__faster" },
     });
+    if (!confirm.isConfirmed) return;
 
-    if (confirm.isConfirmed) {
-      try {
-        await axios.put(`http://localhost:8000/propostas/${id}/ocultar`);
-        Swal.fire("Proposta ocultada!", "", "success");
-        fetchPropostas();
-      } catch (error) {
-        console.error("Erro ao ocultar proposta:", error);
-      }
+    try {
+      await axios.put(`http://localhost:8000/propostas/${id}/ocultar`);
+      await Swal.fire({
+        icon: "success",
+        title: "Proposta ocultada!",
+        timer: 1200,
+        showConfirmButton: false,
+      });
+      await fetchPropostas();
+    } catch (error) {
+      console.error("Erro ao ocultar proposta:", error);
+      Swal.fire({ icon: "error", title: "Não foi possível ocultar a proposta." });
     }
   };
 
@@ -66,11 +74,18 @@ function PaginaCompany() {
         <div className="topo-company">
           <h2 className="titulo-company">Propostas</h2>
           <div className="botoes-company-topo">
-            <button className="admin-btn" onClick={() => setModoDesativar((prev) => !prev)}>
-              <FiEyeOff color={modoDesativar ? "red" : "#3D5278"} />
-              {modoDesativar ? "Cancelar" : "Desativar Propostas"}
+            <button
+              className={`admin-btn ${modoDesativar ? "danger" : ""}`}
+              onClick={() => setModoDesativar((prev) => !prev)}
+              title={modoDesativar ? "Cancelar" : "Ocultar propostas"}
+            >
+              <FiEyeOff />
+              {modoDesativar ? "Cancelar" : "Ocultar"}
             </button>
-            <button className="admin-btn" onClick={() => navigate("/empresa/adicionar-proposta")}>
+            <button
+              className="admin-btn"
+              onClick={() => navigate("/empresa/adicionar-proposta")}
+            >
               + Submeter Proposta
             </button>
           </div>
@@ -84,15 +99,22 @@ function PaginaCompany() {
               photoUrl={proposta.photo_path}
               title={proposta.titulo}
               description={proposta.descricao}
-              mostrarChildren={modoDesativar}
+              deadline={proposta.prazo_candidatura}
+              context="company"
+              showSave={false}
+              companyPathFn={(id) => `/proposta/${id}`}
             >
               {modoDesativar && (
                 <button
-                  className="btn-circulo-desativar"
-                  onClick={() => desativarProposta(proposta.id_proposta)}
-                  title="Desativar Proposta"
+                  className="btn-ocultar-inline"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    ocultarProposta(proposta.id_proposta);
+                  }}
+                  title="Ocultar esta proposta"
                 >
                   <FiEyeOff />
+                  Ocultar
                 </button>
               )}
             </Card>

@@ -143,7 +143,7 @@ const AdicionarPropostaCompany = () => {
         id_empresa: empresaData
       });
 
-      Swal.fire({
+      await Swal.fire({
         title: "Proposta enviada!",
         text: "A sua proposta foi enviada para o administrador. Aguarde até ser aceite.",
         icon: "success",
@@ -153,9 +153,9 @@ const AdicionarPropostaCompany = () => {
         hideClass: {
           popup: "animate__animated animate__fadeOutDown animate__faster"
         }
-      }).then(() => {
-        window.location.href = "/PaginaCompany"; 
       });
+
+      navigate("/empresa", { replace: true });
 
     } catch (err) {
       console.error("Erro ao adicionar proposta:", err);

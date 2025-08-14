@@ -79,3 +79,108 @@
   background-color: rgba(61, 82, 120, 0.08);
   color: #3D5278;
 }
+
+/* container da imagem dentro do Card deve ser relative;
+   se o teu <Card> não tiver, adiciona:
+   .card-media-wrapper { position: relative; } */
+
+.status-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;                /* 👈 garante que fica acima da imagem */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e2e8f0;
+  border: 1px solid rgba(0,0,0,.06);
+  color: #0f172a;
+}
+.status-badge .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  display: inline-block;
+}
+
+.status-badge.green   { background: #e6f6ee; color: #0a3d2e; }
+.status-badge.green .dot   { background: #16a34a; }
+
+.status-badge.yellow  { background: #fff7e6; color: #7a4b00; }
+.status-badge.yellow .dot  { background: #f59e0b; }
+
+.status-badge.red     { background: #ffe6e6; color: #8a1f1f; }
+.status-badge.red .dot     { background: #ef4444; }
+
+/* Botões do topo */
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  color: #3D5278;
+  border: 1px solid #3D5278;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.admin-btn:hover { background: rgba(61,82,120, .06); }
+
+.admin-btn.danger {
+  color: #B91C1C;
+  border-color: #B91C1C;
+}
+.admin-btn.danger:hover {
+  background: rgba(185, 28, 28, .06);
+}
+
+/* Wrapper de cada card para posicionar o overlay */
+.card-wrapper {
+  position: relative;
+}
+
+/* Ícone vermelho de ocultar no canto superior direito do card */
+.btn-ocultar-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #fee2e2;           /* vermelho suave */
+  color: #b91c1c;                /* vermelho forte */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  transition: transform .05s ease, background-color .15s ease;
+}
+.btn-ocultar-overlay:hover {
+  background: #fecaca;
+}
+.btn-ocultar-overlay:active {
+  transform: translateY(1px);
+}
+
+.views-link {
+  margin-top: auto; /* empurra para baixo na área branca */
+  padding-top: 8px;
+  font-size: 0.9rem;
+  color: #3D5278;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.views-link:hover {
+  color: #2a3b5f;
+}
+
