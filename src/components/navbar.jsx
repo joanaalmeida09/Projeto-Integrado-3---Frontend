@@ -4,13 +4,21 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import './navbar.css';
 
+const API_URL = 'http://localhost:8000';
+
 const Navbar = ({ onSearch }) => {
   const navigate = useNavigate();
   const location = useLocation();
+
   const [showDropdown, setShowDropdown] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [query, setQuery] = useState('');
+
+  // ---- Notificações
   const [notificacoes, setNotificacoes] = useState([]);
+  const [unreadTotal, setUnreadTotal] = useState(0);
+  const [loadingNotifs, setLoadingNotifs] = useState(false);
+
   const profileDropdownRef = useRef(null);
   const notificationDropdownRef = useRef(null);
 
@@ -49,6 +57,10 @@ const Navbar = ({ onSearch }) => {
   const toggleNotificationDropdown = () => {
     setShowNotifications(prev => !prev);
     setShowDropdown(false);
+    if (!showNotifications) {
+      // quando abrir, força refresh
+      refreshNotifications();
+    }
   };
 
   // fechar quando clica fora
@@ -68,29 +80,11 @@ const Navbar = ({ onSearch }) => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Notificações
-  useEffect(() => {
-    if (!userId || (roleId !== 1 && roleId !== 2)) return;
-    axios
-      .get('http://localhost:8000/notificacoes')
-      .then((res) => {
-        const notificacoesFiltradas = res.data.filter(
-          (n) =>
-            n.USER_ID === userId &&
-            (roleId === 1
-              ? n.ALVO_NOTIFICACAO === 'Empresa'
-              : n.ALVO_NOTIFICACAO === 'Aluno/Ex-Aluno')
-        );
-        setNotificacoes(notificacoesFiltradas);
-      })
-      .catch((err) => console.error('Erro ao buscar notificações:', err));
-  }, [userId, roleId]);
-
   // ---- Carregar status + nome do aluno
   const loadAlunoInfo = async () => {
     try {
       if (!userId || roleId !== 2) return;
-      const resp = await axios.get(`http://localhost:8000/users/${userId}`);
+      const resp = await axios.get(`${API_URL}/users/${userId}`);
       let data = resp.data || {};
       if (Array.isArray(data)) data = data[0] || {};
       if (data?.user && typeof data.user === 'object') data = data.user;
@@ -139,6 +133,59 @@ const Navbar = ({ onSearch }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roleId, userId]);
 
+  // ---- Funções de Notificações (NOVO)
+  const loadNotifications = async () => {
+    if (!userId) return;
+    setLoadingNotifs(true);
+    try {
+      const [listRes, countRes] = await Promise.all([
+        axios.get(`${API_URL}/notificacoes/user/${userId}`),
+        axios.get(`${API_URL}/notificacoes/user/${userId}/unread-count`)
+      ]);
+      const list = Array.isArray(listRes.data) ? listRes.data : [];
+      const total = Number(countRes?.data?.total ?? 0);
+      setNotificacoes(list);
+      setUnreadTotal(total);
+    } catch (e) {
+      console.error('Erro ao buscar notificações:', e);
+    } finally {
+      setLoadingNotifs(false);
+    }
+  };
+
+  const refreshNotifications = () => loadNotifications();
+
+  // Polling leve a cada 20s
+  useEffect(() => {
+    if (!userId) return;
+    loadNotifications();
+    const t = setInterval(loadNotifications, 20000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId]);
+
+  const marcarUmaComoLida = async (id_notificacao) => {
+    try {
+      await axios.patch(`${API_URL}/notificacoes/${id_notificacao}/read`);
+      setNotificacoes(prev =>
+        prev.map(n => n.id_notificacao === id_notificacao ? { ...n, status: 'READ', lida_em: new Date().toISOString() } : n)
+      );
+      setUnreadTotal(t => Math.max(0, t - 1));
+    } catch (e) {
+      console.error('Erro ao marcar como lida:', e);
+    }
+  };
+
+  const marcarTodasComoLidas = async () => {
+    try {
+      await axios.patch(`${API_URL}/notificacoes/user/${userId}/read-all`);
+      setNotificacoes(prev => prev.map(n => ({ ...n, status: 'READ', lida_em: n.lida_em || new Date().toISOString() })));
+      setUnreadTotal(0);
+    } catch (e) {
+      console.error('Erro ao marcar todas:', e);
+    }
+  };
+
   return (
     <nav className="admin-navbar">
       <div className="admin-navbar-left">
@@ -167,34 +214,73 @@ const Navbar = ({ onSearch }) => {
         {roleId === 2 && (
           <div className="student-badge" aria-label="estado e nome do aluno">
             <div className="student-badge-top">
-              {statusAluno === 'EX_ALUNO' ? 'Ex‑aluno' : 'Aluno'}
+              {statusAluno === 'EX_ALUNO' ? 'Ex-aluno' : 'Aluno'}
             </div>
             {nomeAluno && <div className="student-badge-bottom">{nomeAluno}</div>}
           </div>
         )}
 
-        {(roleId === 1 || roleId === 2) && (
+        {/* Sininho de notificações: mostra para qualquer utilizador autenticado */}
+        {userId && (
           <div className="notification-wrapper" ref={notificationDropdownRef}>
             <button className="icon-button" onClick={toggleNotificationDropdown} aria-label="notificações">
               <div className="notification-container">
                 <FiBell className="notification-icon" />
-                {notificacoes.length > 0 && (
-                  <span className="notification-badge">{notificacoes.length}</span>
+                {unreadTotal > 0 && (
+                  <span className="notification-badge">{unreadTotal}</span>
                 )}
               </div>
             </button>
             {showNotifications && (
               <div className="notification-dropdown">
-                {notificacoes.length > 0 ? (
-                  notificacoes.map((noti, index) => (
-                    <div key={index} className="notification-item">
-                      <strong>{noti.TITULONOTIFICACAO}</strong>
-                      <p>{noti.DESCRICAO}</p>
-                    </div>
-                  ))
-                ) : (
+                <div className="notification-header">
+                  <strong>Notificações</strong>
+                  <div className="notification-actions">
+                    <button
+                      className="notif-action"
+                      onClick={marcarTodasComoLidas}
+                      disabled={unreadTotal === 0}
+                      title="Marcar todas como lidas"
+                    >
+                      Marcar todas
+                    </button>
+                    <button className="notif-action" onClick={refreshNotifications} title="Atualizar">
+                      Atualizar
+                    </button>
+                  </div>
+                </div>
+
+                {loadingNotifs && (
+                  <div className="notification-item">A carregar…</div>
+                )}
+
+                {!loadingNotifs && notificacoes.length === 0 && (
                   <div className="notification-item">Sem notificações</div>
                 )}
+
+                {!loadingNotifs && notificacoes.map((noti) => (
+                  <div
+                    key={noti.id_notificacao}
+                    className={`notification-item ${noti.status === 'UNREAD' ? 'unread' : ''}`}
+                  >
+                    <div className="notification-item-main">
+                      <strong>{noti.titulonotificacao}</strong>
+                      <p>{noti.descricao}</p>
+                      <div className="notification-meta">
+                        {new Date(noti.createdAt).toLocaleString()}
+                      </div>
+                    </div>
+                    {noti.status === 'UNREAD' && (
+                      <button
+                        className="notif-mark-read"
+                        onClick={() => marcarUmaComoLida(noti.id_notificacao)}
+                        title="Marcar como lida"
+                      >
+                        Lida
+                      </button>
+                    )}
+                  </div>
+                ))}
               </div>
             )}
           </div>
@@ -206,7 +292,7 @@ const Navbar = ({ onSearch }) => {
           </button>
 
           {showDropdown && (
-            <div className="profile-menu">{/* <- renomeado para evitar conflito com Bootstrap */}
+            <div className="profile-menu">
               {location.pathname === '/estudante' && (
                 <div className="dropdown-item" onClick={() => navigate('/verPerfilEstudante')}>
                   <FiUser />

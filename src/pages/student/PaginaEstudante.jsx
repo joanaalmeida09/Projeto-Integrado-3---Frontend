@@ -201,17 +201,7 @@ const PaginaEstudante = () => {
                 title={p.titulo}
                 description={p.descricao}
                 deadline={p.prazo_candidatura}   // ✅ novo campo para o status
-              >
-                <div
-                  className="circle-favorito"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleFavorito(p.id_proposta);
-                  }}
-                >
-                  {favoritosIds.includes(p.id_proposta) ? "★" : "☆"}
-                </div>
-              </BootstrapCard>
+              />
             ))
           ) : (
             <p style={{ marginTop: '1rem', color: '#888' }}>

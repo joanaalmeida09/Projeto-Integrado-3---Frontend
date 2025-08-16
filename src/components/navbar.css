@@ -1,176 +1,222 @@
-/* --- LAYOUT BASE --- */
+/* =========================
+   Paleta (FinderJob)
+   ========================= */
+:root {
+  --blue-950: #06294f;
+  --blue-900: #0b3b73;  /* azul escuro principal */
+  --blue-700: #104c96;
+  --blue-600: #1f6fd6;  /* primário */
+  --blue-300: #cdddfb;
+  --blue-100: #eaf2ff;
+  --blue-050: #f7faff;
+
+  --gray-900: #0f172a;
+  --gray-700: #334155;
+  --gray-600: #475569;
+  --gray-500: #64748b;
+  --gray-300: #e5e7eb;
+  --gray-100: #f3f4f6;
+
+  --danger-500: #e53935;
+}
+
+/* =========================
+   NAVBAR BASE
+   ========================= */
 .admin-navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0;
-  background-color: #fff;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   height: 100px;
   width: 100%;
-  box-sizing: border-box;
+  padding: 0;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,.08);
   position: relative;
   z-index: 1000;
+  box-sizing: border-box;
 }
+.admin-navbar-left { display: flex; align-items: center; gap: 20px; }
+.admin-navbar-right { display: flex; align-items: center; gap: 15px; position: relative; }
 
-.admin-navbar-left {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
+/* Logo */
+.admin-logo { height: 40px; width: auto; cursor: pointer; }
 
-.admin-navbar-right {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  position: relative;           /* ancorar dropdowns */
-  overflow: visible !important; /* não cortar menus */
+/* =========================
+   Pesquisa
+   ========================= */
+.search-bar { position: relative; display: flex; align-items: center; }
+.search-bar input{
+  width: 250px; padding: 8px 12px 8px 35px;
+  border: 1px solid var(--gray-300); border-radius: 20px; outline: none;
 }
+.search-icon { position: absolute; left: 12px; color: #666; z-index: 1; }
 
-.admin-logo {
-  height: 40px;
-  width: auto;
+/* =========================
+   Botões de Ícone
+   ========================= */
+.icon-button{
+  background: none; border: none; cursor: pointer; padding: 8px;
+  border-radius: 999px; display: grid; place-items: center;
+  transition: background .2s ease;
 }
+.icon-button:hover{ background: #f5f5f5; }
+.icon-button:focus-visible{ outline: 2px solid var(--blue-700); outline-offset: 2px; }
 
-/* --- SEARCH --- */
-.search-bar {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-.search-bar input {
-  padding: 8px 12px 8px 35px;
-  border: 1px solid #ddd;
-  border-radius: 20px;
-  width: 250px;
-  outline: none;
-}
-.search-icon {
-  position: absolute;
-  left: 12px;
-  color: #666;
-  z-index: 1;
-}
+.notification-icon, .profile-icon{ font-size: 20px; color: var(--blue-900); }
 
-/* --- ÍCONES --- */
-.icon-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s;
+/* =========================
+   Dropdown do Perfil
+   ========================= */
+.profile-dropdown { position: relative; z-index: 1001; }
+.profile-dropdown .profile-menu{
+  position: absolute; top: 48px; right: 0; min-width: 220px;
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.10);
 }
-.icon-button:hover { background-color: #f5f5f5; }
-.icon-button:focus-visible { outline: 2px solid #3D5278; outline-offset: 2px; }
-
-.notification-icon, .profile-icon {
-  font-size: 20px;
-  color: #3D5278;
-}
-
-/* --- DROPDOWN PERFIL --- */
-.profile-dropdown {
-  position: relative;
-  display: inline-block;
-  z-index: 1001;
-}
-
-/* RENOMEADO: .profile-menu (evita conflito com .dropdown-menu do Bootstrap) */
-.profile-dropdown .profile-menu {
-  display: block;               /* visível quando renderizado */
-  position: absolute;
-  top: 48px;
-  right: 0;
-  background-color: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 10px;
-  min-width: 220px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-  z-index: 1002;
-}
-
-.dropdown-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  color: #3D5278;
-  cursor: pointer;
-  font-weight: 500;
-  border-radius: 8px;
-  transition: background-color .2s;
+.dropdown-item{
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px; color: var(--blue-900); font-weight: 500;
+  border-radius: 8px; cursor: pointer; transition: background .15s ease;
   white-space: nowrap;
 }
-.dropdown-item:hover { background-color: #f3f6fb; }
-.dropdown-item svg { font-size: 16px; color: #3D5278; }
-.dropdown-item span { font-size: 14px; }
+.dropdown-item:hover{ background: var(--blue-050); }
+.dropdown-item svg{ font-size: 16px; color: var(--blue-900); }
+.dropdown-item span{ font-size: 14px; }
 
-/* --- NOTIFICAÇÕES --- */
-.notification-wrapper { position: relative; overflow: visible !important; }
-.notification-container { position: relative; }
-
-.notification-dropdown {
-  position: absolute;
-  top: 40px;
-  right: 0;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  width: 320px;
-  max-height: 320px;
-  overflow-y: auto;
-  z-index: 1002;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-}
-.notification-item { padding: 12px 14px; border-bottom: 1px solid #f3f4f6; }
-.notification-item:last-child { border-bottom: none; }
-
-.notification-badge {
-  background: #ef4444;
-  color: #fff;
-  border-radius: 9999px;
-  font-size: 12px;
-  line-height: 1;
-  padding: 3px 7px;
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  box-shadow: 0 1px 0 rgba(0,0,0,0.08);
-}
-
-/* --- BADGE ALUNO (texto à esquerda + barrinha azul) --- */
+/* =========================
+   Badge do Aluno (linha azul)
+   ========================= */
 .student-badge {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; margin-right: 10px; padding-left: 8px; line-height: 1.2;
+}
+.student-badge-top{ font-weight: 700; font-size: 13px; color: #1f2937; }
+.student-badge-bottom{
+  font-size: 12px; font-weight: 500; color: #374151;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;
+}
+.student-badge::before{
+  content: ""; position: absolute; left: 0; top: 15%; width: 3px; height: 70%;
+  background: var(--blue-900); border-radius: 2px;
+}
+
+/* =========================
+   Notificações (sino + badge)
+   ========================= */
+.notification-wrapper { position: relative; }
+.notification-container { position: relative; display: grid; place-items: center; }
+.notification-icon{ font-size: 1.6rem; color: var(--blue-900); transition: color .2s; }
+.notification-icon:hover{ color: var(--blue-600); }
+
+.notification-badge{
+  position: absolute; top: -6px; right: -6px;
+  min-width: 18px; height: 18px; padding: 0 6px;
+  background: var(--danger-500); color: #fff; border-radius: 999px;
+  font-size: 12px; font-weight: 700; display: grid; place-items: center;
+  box-shadow: 0 1px 0 rgba(0,0,0,.08);
+}
+
+/* =========================
+   Dropdown de Notificações
+   ========================= */
+.notification-dropdown{
+  position: absolute; top: 42px; right: 0;
+  width: 360px; max-height: 460px; overflow: auto;
+  background: var(--blue-050);
+  border: 1px solid #dbe7ff; border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(10, 38, 71, .18);
+  padding: 10px; z-index: 1002; backdrop-filter: blur(2px);
+}
+
+/* Cabeçalho do dropdown */
+.notification-header{
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 8px 10px; margin-bottom: 6px;
+}
+.notification-header strong{ color: var(--blue-900); font-size: 1.05rem; }
+
+.notification-actions{ display: flex; gap: 8px; }
+.notif-action{
+  background: var(--blue-900); color: #fff; border: 0;
+  padding: 6px 12px; border-radius: 10px; font-size: .84rem; line-height: 1;
+  cursor: pointer; transition: transform .15s ease, background .15s ease;
+}
+.notif-action[disabled]{ opacity: .45; cursor: default; }
+.notif-action:not([disabled]):hover{ background: var(--blue-600); transform: translateY(-1px); }
+
+/* =========================
+   Cards de Notificação
+   ========================= */
+.notification-item{
   position: relative;
-  margin-right: 10px;
-  padding-left: 8px;   /* espaço para a barrinha azul */
-  text-align: left;
-  line-height: 1.2;
+  display: grid;
+  grid-template-columns: 1fr auto; /* texto | botão */
+  gap: 10px;
+  align-items: start;              /* conteúdo alinha pelo topo */
+  background: #fff;
+  border: 1px solid #e9efff;
+  border-radius: 12px;
+  padding: 12px 12px 10px;
+  margin: 10px 4px;
+  box-shadow: 0 2px 10px rgba(16, 76, 150, .06);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
-.student-badge-top { font-weight: 700; font-size: 13px; color: #1f2937; }
-.student-badge-bottom {
-  font-size: 12px;
-  font-weight: 500;
-  color: #374151;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 220px;
+.notification-item:hover{ transform: translateY(-1px); box-shadow: 0 8px 20px rgba(16,76,150,.10); }
+
+/* Destaque p/ NÃO lidas */
+.notification-item.unread{
+  border-left: 5px solid var(--blue-600);
+  background:
+    linear-gradient(0deg, #fff, #fff) padding-box,
+    linear-gradient(90deg, rgba(31,111,214,.16), rgba(31,111,214,0)) border-box;
 }
-.student-badge::before {
-  content: "";
+/* Selo NOVO (no topo à direita) */
+.notification-item.unread::after{
+  content: "NOVO";
   position: absolute;
-  left: 0;
-  top: 15%;
-  height: 70%;
-  width: 3px;
-  background-color: #3D5278;
-  border-radius: 2px;
+  top: 10px; right: 12px;
+  background: var(--blue-600); color: #fff;
+  font-size: 10px; letter-spacing: .4px; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px;
+}
+
+/* Conteúdo principal (texto) */
+.notification-item-main{ display: grid; gap: 4px; }
+.notification-item strong{
+  color: var(--blue-900); font-weight: 700; font-size: .98rem; margin-bottom: 2px;
+}
+.notification-item p{ margin: 0; color: var(--gray-700); font-size: .9rem; line-height: 1.35; }
+.notification-meta{ margin-top: 6px; font-size: .78rem; color: var(--gray-500); }
+
+/* Botão "Lida" (forçado mais em baixo) */
+.notif-mark-read{
+  align-self: end;              /* fica em baixo da coluna da direita */
+  margin-top: auto;
+  margin-bottom: 2px;
+  height: 32px;
+
+  background: transparent; color: var(--blue-900);
+  border: 1px solid var(--blue-300);
+  padding: 0 14px; border-radius: 999px; font-size: .82rem; font-weight: 600;
+  cursor: pointer; transition: all .2s ease;
+}
+.notif-mark-read:hover{
+  background: var(--blue-600); border-color: var(--blue-600);
+  color: #fff; transform: translateY(-1px);
+}
+.notif-mark-read:active{ transform: translateY(0); }
+
+/* Scrollbar discreta */
+.notification-dropdown::-webkit-scrollbar{ width: 8px; }
+.notification-dropdown::-webkit-scrollbar-track{ background: transparent; }
+.notification-dropdown::-webkit-scrollbar-thumb{ background: #c9d7f7; border-radius: 10px; }
+.notification-dropdown::-webkit-scrollbar-thumb:hover{ background: #b4c7f5; }
+
+/* =========================
+   Responsivo
+   ========================= */
+@media (max-width: 480px){
+  .notification-dropdown{ width: calc(100vw - 24px); right: 12px; }
+  .student-badge-bottom{ max-width: 140px; }
 }

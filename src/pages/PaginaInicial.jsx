@@ -103,7 +103,7 @@ const PaginaInicial = () => {
             <div className="card shadow-sm h-100">
               <div className="card-body">
                 <i className="bi bi-briefcase-fill fs-2 mb-2"></i>
-                <p className="mb-0 fw-bold">Cerca de 400 Empresas</p>
+                <p className="mb-0 fw-bold">Cerca de 10 Empresas</p>
               </div>
             </div>
           </div>
@@ -111,7 +111,7 @@ const PaginaInicial = () => {
             <div className="card shadow-sm h-100">
               <div className="card-body">
                 <i className="bi bi-folder2-open fs-2 mb-2"></i>
-                <p className="mb-0 fw-bold">Cerca de 200 propostas</p>
+                <p className="mb-0 fw-bold">Cerca de 10 propostas</p>
               </div>
             </div>
           </div>

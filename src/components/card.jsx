@@ -20,7 +20,7 @@ const BootstrapCard = ({
   showSave,                 // override do botão Guardar
   companyPathFn,            // (id) => string -> rota de detalhes para empresa/admin
 
-  children                  // 👉 volta a aparecer ao lado do título (ex.: botão Ocultar)
+  children                  // aparece ao lado do título (ex.: botão Ocultar)
 }) => {
   const navigate = useNavigate();
 
@@ -156,33 +156,19 @@ const BootstrapCard = ({
           <h5 className="card-title mb-1">{title}</h5>
 
           <div className="right-actions">
-            {/* children volta para aqui (ex.: botão Ocultar) */}
+            {/* children (ex.: botão Ocultar) */}
             {children}
 
             {canShowSave && (
               <button
                 type="button"
-                className={`save-btn ${isSaved ? 'active' : ''}`}
+                className={`save-btn save-btn--textonly ${isSaved ? 'active' : ''}`}
                 onClick={toggleSave}
                 aria-pressed={isSaved}
                 aria-label={aria}
                 title={aria}
                 disabled={saving}
               >
-                <svg
-                  className="save-icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-                </svg>
                 <span className="save-label">{label}</span>
               </button>
             )}
