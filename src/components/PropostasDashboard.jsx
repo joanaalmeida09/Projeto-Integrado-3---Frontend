@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import CountUp from "react-countup";
 import "./DashboardCards.css";
-import { FiBarChart2, FiUsers } from "react-icons/fi";
 
 const PropostasDashboard = () => {
   const [stats, setStats] = useState({ total: 0, ativas: 0, ocultas: 0 });
@@ -49,7 +48,6 @@ const PropostasDashboard = () => {
             <CountUp end={parseInt(stats.total) || 0} duration={1.5} />
           </h1>
         </div>
-        <FiBarChart2 className="card-icon" />
       </div>
 
       {/* ✅ Card Propostas Ativas vs Ocultas */}
@@ -84,7 +82,6 @@ const PropostasDashboard = () => {
             />
           </h1>
         </div>
-        <FiUsers className="card-icon" />
       </div>
 
       {/* ✅ Card Total de Estudantes */}
@@ -95,7 +92,6 @@ const PropostasDashboard = () => {
             <CountUp end={parseInt(students) || 0} duration={1.5} />
           </h1>
         </div>
-        <FiUsers className="card-icon" />
       </div>
 
     </div>

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import ReactDOM from "react-dom"; // ✅ necessário para usar o Portal
 import "./PaginaAdministrador.css";
 import { FiEyeOff, FiPlus } from "react-icons/fi";
 import SidebarAdmin from "../../components/SidebarAdmin";
@@ -8,7 +7,6 @@ import BootstrapCard from "../../components/card";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import PropostasDashboard from "../../components/PropostasDashboard";
-import ScrollToTopButton from "../../components/ScrollToTopButton"; // ✅ Botão com portal
 
 const PaginaAdministrador = () => {
   const [propostas, setPropostas] = useState([]);
@@ -64,7 +62,7 @@ const PaginaAdministrador = () => {
       <SidebarAdmin activePage="admin" />
 
       <div className="main-content">
-        {/* ✅ Dashboard de Propostas + Card de Estudantes */}
+        {/* ✅ Dashboard de Propostas */}
         <div className="dashboard-flex">
           <PropostasDashboard />
         </div>
@@ -99,6 +97,14 @@ const PaginaAdministrador = () => {
               title={p.titulo}
               description={p.descricao}
               photoUrl={p.photo_path}
+              deadline={
+                p.prazo_candidatura ||
+                p.deadline ||
+                p.prazo ||
+                p.data_limite ||
+                null
+              }
+              ativo={p.ativo} // ✅ mantém estado ativo/inativo
             >
               {modoOcultar && (
                 <button
@@ -119,9 +125,6 @@ const PaginaAdministrador = () => {
           ))}
         </div>
       </div>
-
-      {/* ✅ Botão Scroll para o Topo montado fora do layout */}
-      {ReactDOM.createPortal(<ScrollToTopButton />, document.body)}
     </div>
   );
 };

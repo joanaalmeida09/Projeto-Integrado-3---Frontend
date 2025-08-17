@@ -1,11 +1,6 @@
-* {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
+/* ========================= BASE / LAYOUT ========================= */
+* { font-family: 'Plus Jakarta Sans', sans-serif; box-sizing: border-box; }
+body { margin: 0; }
 
 .admin-page {
   background-color: #f6f7f9;
@@ -14,59 +9,30 @@ body {
 }
 
 /* ========================= NAVBAR ========================= */
+/* (mantém se a tua navbar estiver noutro ficheiro, sem stress) */
 .admin-navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  background-color: white;
-  z-index: 1000;
-  padding: 1.2rem 2rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  position: fixed; top: 0; left: 0; width: 100%;
+  background-color: white; z-index: 1000; padding: 1.2rem 2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+  display: flex; justify-content: space-between; align-items: center;
 }
 
 /* ========================= SIDEBAR ========================= */
 .sidebar-static-buttons {
-  width: 254px;
-  background-color: white;
-  padding: 1.5rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  width: 254px; background-color: white; padding: 1.5rem 1rem;
+  display: flex; flex-direction: column; gap: 0.75rem;
   box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
-  position: fixed;
-  top: 90px;
-  bottom: 0;
-  left: 0;
+  position: fixed; top: 90px; bottom: 0; left: 0;
 }
 
 .sidebar-static-buttons .btn {
-  width: 100%;
-  height: 56px;
-  text-align: left;
-  font-weight: 500;
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  font-size: 0.95rem;
-  border: none;
-  transition: background 0.2s ease;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  width: 100%; height: 56px; text-align: left; font-weight: 500;
+  border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.95rem; border: none;
+  transition: background 0.2s ease; display: flex; align-items: center; gap: 0.5rem;
 }
 
-.sidebar-static-buttons .btn:not(.active) {
-  background-color: rgba(61, 82, 120, 0.2);
-  color: #90A3BF;
-}
-
-.sidebar-static-buttons .btn.active {
-  background-color: #3D5278;
-  color: white;
-}
+.sidebar-static-buttons .btn:not(.active) { background-color: rgba(61, 82, 120, 0.2); color: #90A3BF; }
+.sidebar-static-buttons .btn.active { background-color: #3D5278; color: white; }
 
 /* ========================= CONTEÚDO PRINCIPAL ========================= */
 .main-content {
@@ -76,55 +42,136 @@ body {
   flex: 1;
 }
 
-/* ========================= DASHBOARD CARDS ========================= */
+/* ========================= DASHBOARD — Tema A (refinado) ========================= */
+/* Linha única horizontal com scroll se faltar espaço */
 .dashboard-flex {
   display: flex;
-  gap: 20px;
-  margin-bottom: 25px;
-  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 26px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 2px 10px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.dashboard-flex::-webkit-scrollbar { height: 8px; }
+.dashboard-flex::-webkit-scrollbar-track { background: transparent; }
+.dashboard-flex::-webkit-scrollbar-thumb { background: #dfe4ee; border-radius: 8px; }
+@supports (scrollbar-color: auto) {
+  .dashboard-flex { scrollbar-color: #dfe4ee transparent; scrollbar-width: thin; }
 }
 
+/* Card base — sólido, sombras suaves */
 .dashboard-card {
-  background: rgba(61, 82, 120, 0.08);
-  border-radius: 14px;
-  padding: 15px 20px;
-  flex: 1;
-  min-width: 230px;
-  max-width: 260px;
-  height: 150px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  --accent: #2563EB;
+  --accent-20: rgba(37, 99, 235, .20);
+
   position: relative;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease;
-}
+  flex: 0 0 260px;   /* largura do card (ajusta aqui) */
+  height: 116px;
+  scroll-snap-align: start;
 
+  background: #ffffff;
+  border: 1px solid #e9eef6;
+  border-radius: 16px;
+  box-shadow:
+    0 2px 4px rgba(16, 24, 40, .05),
+    0 10px 18px rgba(16, 24, 40, .06);
+
+  /* espaço para o ícone circular à esquerda */
+  padding: 16px 18px 16px 92px;
+
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
 .dashboard-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 12px rgba(16, 24, 40, .08),
+    0 18px 32px rgba(16, 24, 40, .10);
+  border-color: #dde5f1;
 }
 
+/* Risca colorida à direita — centrada, pill */
+.dashboard-card::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 1px 4px var(--accent-20);
+  opacity: .95;
+}
+
+/* Tipografia do KPI */
 .card-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: #3D5278;
-}
-
-.card-number {
-  font-size: 28px;
+  font-size: .86rem;
   font-weight: 700;
-  color: #3D5278;
-  margin-top: 8px;
+  color: #2a3343;
+  margin: 0;
+  letter-spacing: .2px;
+}
+.card-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.05;
+  margin-top: 6px;
 }
 
+/* Ícone circular — perfeitamente centrado */
 .card-icon {
   position: absolute;
-  bottom: 10px;
-  right: 15px;
-  font-size: 28px;
-  color: #3D5278;
-  opacity: 0.8;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 56px;
+  width: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 24px;
+  box-shadow:
+    inset 0 0 0 2px rgba(255,255,255,.18),
+    0 8px 16px var(--accent-20);
+}
+.card-icon svg { transform: translateY(1px); } /* micro-ajuste para alguns SVGs */
+
+/* Paleta por posição (alinha com a ordem dos teus KPIs) */
+.dashboard-flex .dashboard-card:nth-child(1) {
+  --accent: #2563EB; /* Azul — Total de Propostas */
+  --accent-20: rgba(37, 99, 235, .20);
+}
+.dashboard-flex .dashboard-card:nth-child(2) {
+  --accent: #2563EB; /* Verde — Propostas Ativas vs Ocultas */
+  --accent-20: rgba(16, 185, 129, .20);
+}
+.dashboard-flex .dashboard-card:nth-child(3) {
+  --accent: #2563EB; /* Âmbar — Submetidas por Empresas */
+  --accent-20: rgba(245, 158, 11, .22);
+}
+.dashboard-flex .dashboard-card:nth-child(4) {
+  --accent: #2563EB; /* Vermelho — Total de Estudantes */
+  --accent-20: rgba(239, 68, 68, .22);
+}
+
+/* Estado pressed */
+.dashboard-card:active { transform: translateY(-1px) scale(.998); }
+
+/* Responsivo — compacta em ecrãs menores */
+@media (max-width: 1280px) {
+  .dashboard-card { flex: 0 0 240px; height: 112px; }
+  .card-number { font-size: 1.9rem; }
+}
+@media (max-width: 992px) {
+  .dashboard-card { flex: 0 0 220px; height: 108px; padding-left: 88px; }
+  .card-icon { height: 52px; width: 52px; font-size: 22px; left: 20px; }
 }
 
 /* ========================= CABEÇALHO DE PROPOSTAS ========================= */
@@ -134,36 +181,22 @@ body {
   align-items: center;
   margin: 20px 0 15px 0;
 }
-
-.titulo-propostas {
-  color: #3D5278;
-  font-weight: 600;
-  font-size: 1.5rem;
-}
+.titulo-propostas { color: #3D5278; font-weight: 600; font-size: 1.5rem; }
 
 /* ========================= BOTÕES DE AÇÃO ========================= */
-.action-buttons {
-  display: flex;
-  gap: 12px;
-}
-
+.action-buttons { display: flex; gap: 10px; }
 .action-btn {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  background-color: transparent;
-  color: #3D5278;
-  border: 1px solid #3D5278;
-  font-size: 0.9rem;
-  font-weight: 500;
-  padding: 6px 12px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background 0.2s ease;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #ffffff; color: #111827;
+  border: 1px solid #e6e9f0; font-size: .92rem; font-weight: 600;
+  padding: 9px 14px; border-radius: 10px; cursor: pointer;
+  transition: border-color .16s, box-shadow .16s, transform .16s;
+  box-shadow: 0 2px 8px rgba(15,23,42,.06);
 }
-
 .action-btn:hover {
-  background-color: rgba(61, 82, 120, 0.08);
+  border-color: #d6dbe6;
+  box-shadow: 0 6px 16px rgba(15,23,42,.10);
+  transform: translateY(-1px);
 }
 
 /* ========================= LISTA DE PROPOSTAS ========================= */

@@ -1,15 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
+import { FiChevronUp } from "react-icons/fi"; // Ícone seta up
 import "./ScrollToTopButton.css";
 
 const ScrollToTopButton = () => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsVisible(window.scrollY > 80);
+    const toggleVisibility = () => {
+      setVisible(window.scrollY > 300);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", toggleVisibility);
+    return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
   const scrollToTop = () => {
@@ -17,9 +18,9 @@ const ScrollToTopButton = () => {
   };
 
   return (
-    isVisible && (
+    visible && (
       <button className="scroll-to-top" onClick={scrollToTop}>
-        <span className="arrow-line"></span>
+        <FiChevronUp size={28} />
       </button>
     )
   );
