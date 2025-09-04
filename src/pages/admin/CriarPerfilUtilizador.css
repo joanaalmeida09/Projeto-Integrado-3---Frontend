@@ -1,172 +1,246 @@
+/* ===== Escopo apenas desta página ===== */
 .perfil-container {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  background-color: #f6f7f9;
+  background: linear-gradient(180deg, #f2f5fb 0%, #f6f7f9 100%);
   padding: 40px;
-  padding-top: 120px; 
+  padding-top: 120px; /* espaço para navbar */
   box-sizing: border-box;
   min-height: 100vh;
 }
 
-.perfil-wrapper {
-  display: flex;
+/* Wrapper ocupa a largura toda (sem max-width) */
+.perfil-container .perfil-wrapper {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 28px;
   width: 100%;
-  gap: 30px;
 }
 
-.perfil-lado-esquerdo {
-  width: 300px; 
-  min-width: 220px;
-  background-color: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-  padding: 30px 20px;
+/* ===== Cartão lateral ===== */
+.perfil-container .perfil-lado-esquerdo {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(25, 41, 98, 0.10);
+  padding: 40px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  position: relative;
+  position: sticky;
+  top: 100px;
+  min-height: 460px; /* altura combinada com a direita */
 }
 
-.foto-perfil {
-  width: 130px;
-  height: 130px;
+.perfil-container .foto-perfil {
+  width: 128px;
+  height: 128px;
   border-radius: 50%;
   object-fit: cover;
-  margin-top: 30px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 8px;
+  background: #f4f6fb;
+  border: 6px solid #fff;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.12);
 }
 
-.voltar-button {
+.perfil-container .voltar-button {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  background: none;
-  border: none;
-  cursor: pointer;
+  top: 14px;
+  left: 14px;
+  background: rgba(29,62,129,.08);
+  border: 1px solid rgba(29,62,129,.15);
   padding: 8px;
-  border-radius: 6px;
+  border-radius: 10px;
   color: #1d3e81;
-  transition: background-color 0.2s, transform 0.2s;
-}
-
-.voltar-button:hover {
-  background-color: #e8ecf4;
-  transform: scale(1.05);
-}
-
-.nome {
-  font-size: clamp(18px, 2vw, 22px);
-  margin-top: 15px;
-  font-weight: bold;
-  color: #2c3e50;
-  text-align: center;
-}
-
-.funcao {
-  color: #555;
-  font-size: clamp(13px, 1.3vw, 16px);
-  text-align: center;
-  margin-top: 5px;
-}
-
-.perfil-lado-direito {
-  flex: 1;
-  padding-right: 20px;
-  background-color: #f6f7f9;
-}
-
-.perfil-lado-direito h2 {
-  font-size: clamp(20px, 2vw, 24px);
-  font-weight: 700;
-  color: #1d3e81;
-  border-bottom: 2px solid #1d3e81;
-  padding-bottom: 10px;
-  margin-bottom: 30px;
-}
-
-.form-linha {
-  width: 100%;
-  max-width: 1000px; 
-}
-
-
-.form-linha label {
-  font-size: 16px;
-  color: #1d3e81;
-  margin-bottom: 6px;
-  font-weight: 600;
-}
-
-.form-linha input,
-.form-linha select {
-  padding: 16px 14px;
-  font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  background-color: #e9e9e9;
-  max-width: 100%;
-  width: 100%;
-  box-sizing: border-box;
-  height: 50px; 
-}
-
-
-.botoes-form {
-  display: flex;
-  gap: 16px;
-  margin-top: 30px;
-}
-
-.botoes-form button {
-  padding: 10px 24px;
-  font-size: 15px;
-  font-weight: 600;
-  border-radius: 6px;
-  border: none;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color .2s, transform .15s, box-shadow .2s;
+}
+.perfil-container .voltar-button:hover {
+  background: rgba(29,62,129,.14);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(29,62,129,.18);
 }
 
-.botoes-form button:first-child {
-  background-color: #ccc;
-  color: #333;
+.perfil-container .nome {
+  font-size: clamp(18px, 2.2vw, 22px);
+  margin-top: 16px;
+  font-weight: 800;
+  color: #22324d;
+  text-align: center;
+}
+.perfil-container .funcao {
+  margin-top: 6px;
+  color: #1d3e81;
+  background: #ecf2ff;
+  border: 1px solid #d9e4ff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
 }
 
-.botoes-form button:last-child {
+/* ===== Conteúdo à direita (visualizar e editar) ===== */
+.perfil-container .perfil-lado-direito {
+  background: transparent;
+  display: grid;
+  grid-template-columns: 1fr;   /* tudo vertical */
+  gap: 22px;
+  align-content: start;
+  padding-right: 0;
+  min-height: 460px;            /* igual à esquerda */
+}
+
+/* Título */
+.perfil-container .perfil-lado-direito h2 {
+  font-size: clamp(22px, 2.3vw, 28px);
+  font-weight: 800;
+  color: #1d3e81;
+  border-bottom: 3px solid #1d3e81;
+  padding-bottom: 12px;
+  margin: 0 0 8px 0;
+  letter-spacing: .2px;
+}
+
+/* ===== VISUALIZAR: cartões (info-linha) ===== */
+.perfil-container .info-linha {
+  background: #ffffff;
+  border: 1px solid #e7ecf5;
+  border-radius: 14px;
+  box-shadow: 0 10px 22px rgba(27, 59, 119, .07);
+  padding: 20px 20px;
+  min-height: 80px;
+  display: grid;
+  grid-template-columns: 220px 1fr;  /* label | valor */
+  align-items: center;
+  gap: 10px 16px;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s;
+  width: 100%;
+}
+.perfil-container .info-linha:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(27, 59, 119, .1);
+  border-color: #dbe6ff;
+}
+
+/* Label (view) */
+.perfil-container .info-linha strong {
+  font-size: 12.5px;
+  letter-spacing: .4px;
+  color: #6c7ea3;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: 800;
+}
+
+/* Valor (view) */
+.perfil-container .info-linha p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #263752;
+  font-weight: 600;
+  word-break: break-word;
+}
+.perfil-container .info-linha p a {
+  color: #223b8f;
+  text-decoration: none;
+  border-bottom: 1px dashed transparent;
+}
+.perfil-container .info-linha p a:hover { border-bottom-color: #b5c6ff; }
+
+/* ===== EDITAR: fazer o formulário parecer os cartões de visualização ===== */
+/* Usa as tuas .form-linha existentes */
+.perfil-container .form-linha {
+  background: #ffffff;                 /* igual aos cartões */
+  border: 1px solid #e7ecf5;
+  border-radius: 14px;
+  box-shadow: 0 10px 22px rgba(27, 59, 119, .07);
+  padding: 20px 20px;
+  min-height: 80px;                    /* mesma altura mínima */
+  display: grid;
+  grid-template-columns: 220px 1fr;    /* label | input */
+  align-items: center;
+  gap: 10px 16px;
+  width: 100%;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s;
+}
+.perfil-container .form-linha:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(27, 59, 119, .1);
+  border-color: #dbe6ff;
+}
+
+/* Label (edit) */
+.perfil-container .form-linha label {
+  font-size: 12.5px;
+  color: #6c7ea3;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+/* Inputs/Select/Textarea (edit) com look limpo e tipografia de valor */
+.perfil-container .form-linha input,
+.perfil-container .form-linha select,
+.perfil-container .form-linha textarea {
+  padding: 14px 14px;
+  font-size: 1.05rem;                  /* igual ao valor do view */
+  font-weight: 600;
+  color: #263752;
+  border: 1px solid #dfe4ee;
+  border-radius: 10px;
+  background-color: #f7f9fd;
+  width: 100%;
+  min-height: 48px;
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.perfil-container .form-linha textarea { min-height: 110px; resize: vertical; }
+
+.perfil-container .form-linha input:focus,
+.perfil-container .form-linha select:focus,
+.perfil-container .form-linha textarea:focus {
+  outline: none;
+  border-color: #b7c6ff;
+  box-shadow: 0 0 0 4px rgba(58,102,255,.12);
+  background-color: #fff;
+}
+
+/* Ações (guardar/cancelar) com o mesmo estilo dos botões já usados */
+.perfil-container .botoes-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+.perfil-container .botoes-form button {
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .1s ease, box-shadow .15s ease, background-color .2s;
+}
+.perfil-container .botoes-form button:first-child {
+  background-color: #eef2f9;
+  color: #314157;
+  border-color: #e1e7f3;
+}
+.perfil-container .botoes-form button:last-child {
   background-color: #1d3e81;
-  color: white;
+  color: #fff;
+}
+.perfil-container .botoes-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(26,45,93,.18);
 }
 
-.botoes-form button:hover {
-  opacity: 0.9;
-}
-
-/* Responsividade */
-@media (max-width: 768px) {
-  .perfil-container {
-    padding: 20px;
-    padding-top: 100px;
-    flex-direction: column;
-  }
-
-  .perfil-wrapper {
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .perfil-lado-esquerdo,
-  .perfil-lado-direito {
-    width: 100%;
-    padding: 20px;
-  }
-
-  .form-linha {
-    max-width: 100%;
-  }
-
-  .foto-perfil {
-    width: 100px;
-    height: 100px;
-  }
+/* ===== Responsivo ===== */
+@media (max-width: 900px) {
+  .perfil-container { padding: 20px; padding-top: 100px; }
+  .perfil-container .perfil-wrapper { grid-template-columns: 1fr; }
+  .perfil-container .perfil-lado-esquerdo { position: relative; top: 0; min-height: auto; }
+  .perfil-container .perfil-lado-direito { min-height: auto; }
+  .perfil-container .info-linha,
+  .perfil-container .form-linha { grid-template-columns: 1fr; min-height: 70px; }
 }

@@ -1,0 +1,205 @@
+/* ========= PÁGINA VER PROPOSTA (GESTOR) ========= */
+
+.gestor-proposta-page {
+  --sidebar-w: 240px;
+  --pad-x: 3rem;
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --line: #e5e7eb;
+  --muted: #6b7280;
+  --heading: #344767;
+  --text: #0f172a;
+  --primary: #3d5278;
+  --primary-dark: #2f4164;
+
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.gestor-proposta-main {
+  margin-left: var(--sidebar-w);
+  width: calc(100vw - var(--sidebar-w));
+  padding: 0 var(--pad-x) 2rem;
+  box-sizing: border-box;
+}
+
+/* ===== Banner / foto ===== */
+.gestor-foto-preview {
+  width: 100%;
+  height: 320px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  margin-top: 1rem;
+  position: relative;
+  background-color: #e5e7eb;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+  overflow: hidden;
+}
+
+.gestor-foto-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ===== Cartão / bloco de campos ===== */
+.gestor-formulario-proposta {
+  background: var(--card);
+  margin-top: 1.2rem;
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 1fr));
+  gap: 16px 20px;
+}
+
+.gestor-form-linha {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gestor-form-linha--full { grid-column: 1 / -1; }
+
+/* Forçar algumas linhas a ocupar full width (se quiseres manter) */
+.gestor-formulario-proposta .gestor-form-linha:nth-child(2),
+.gestor-formulario-proposta .gestor-form-linha:nth-child(7) {
+  grid-column: 1 / -1;
+}
+
+.gestor-form-linha label {
+  font-weight: 700;
+  color: var(--heading);
+  margin-bottom: .4rem;
+  font-size: .95rem;
+}
+
+.gestor-form-linha input,
+.gestor-form-linha textarea,
+.gestor-input,
+.gestor-textarea {
+  background: #f9fafb;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .65rem .9rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+  line-height: 1.5;
+}
+
+.gestor-form-linha textarea { min-height: 110px; resize: vertical; }
+
+.gestor-form-linha input:focus,
+.gestor-form-linha textarea:focus,
+.gestor-input:focus,
+.gestor-textarea:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, .35);
+}
+
+/* ===== Barra de ações (topo/fora do form) ===== */
+.gestor-proposta-actionsbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+.gestor-voltar-btn {
+  background-color: var(--primary);
+  color: #fff;
+  padding: .65rem 1.2rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .06s ease, box-shadow .2s ease;
+  box-shadow: 0 2px 6px rgba(61, 82, 120, 0.25);
+}
+.gestor-voltar-btn:hover { background-color: var(--primary-dark); }
+.gestor-voltar-btn:active { transform: translateY(1px); }
+
+.gestor-edit-btn {
+  background-color: var(--primary);
+  color: #fff;
+  padding: .65rem 1.2rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .06s ease, box-shadow .2s ease;
+  box-shadow: 0 2px 6px rgba(61, 82, 120, 0.25);
+  margin-left: 8px;
+}
+.gestor-edit-btn:hover { background-color: var(--primary-dark); }
+.gestor-edit-btn:active { transform: translateY(1px); }
+
+/* ===== Botões pequenos no fim do formulário ===== */
+.g-actions-bottom-right{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:12px;
+}
+
+.gestor-btn-small{
+  padding:8px 14px;
+  font-weight:700;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  transition:background-color .2s ease, transform .06s ease, box-shadow .2s ease;
+  box-shadow:0 2px 6px rgba(16,24,40,.12);
+  font-size:.95rem;
+  width:auto;
+}
+
+.gestor-btn-small.btn-primary{
+  background-color:var(--primary);
+  color:#fff;
+}
+.gestor-btn-small.btn-primary:hover{
+  background-color:var(--primary-dark);
+}
+.gestor-btn-small.btn-secondary{
+  background-color:#e5e7eb;
+  color:#111827;
+}
+.gestor-btn-small.btn-secondary:hover{
+  background-color:#d7dbe2;
+}
+
+/* Botão customizado de upload (azul) */
+.gestor-btn-upload{
+  background-color: var(--primary);
+  color: #fff;
+  padding: .65rem 1.2rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .06s ease, box-shadow .2s ease;
+  box-shadow: 0 2px 6px rgba(61, 82, 120, 0.25);
+  display:inline-block;
+}
+.gestor-btn-upload:hover{ background-color:var(--primary-dark); }
+.gestor-btn-upload:active{ transform:translateY(1px); }
+
+/* ===== Responsivo ===== */
+@media (max-width: 1200px){
+  .gestor-formulario-proposta{ grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 992px){
+  .gestor-proposta-main{ margin-left:0; width:100vw; padding:0 1rem 1.5rem; }
+  .gestor-foto-preview{ height:240px; }
+  .gestor-formulario-proposta{ grid-template-columns:1fr; }
+}

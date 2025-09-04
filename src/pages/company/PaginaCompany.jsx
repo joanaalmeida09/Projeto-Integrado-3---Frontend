@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import "./PaginaCompany.css";
-import Card from "../../components/card"; // teu BootstrapCard
+import Card from "../../components/card"; // BootstrapCard
 import Navbar from "../../components/navbar";
 import SidebarCompany from "./SidebarCompany";
 import axios from "axios";
@@ -14,6 +14,22 @@ function PaginaCompany() {
   const [query, setQuery] = useState("");
   const [modoDesativar, setModoDesativar] = useState(false);
   const navigate = useNavigate();
+  const guardRan = useRef(false); // evita duplo disparo em dev/StrictMode
+
+  // ✅ Guard: aceita roleid=1 OU nome da role que contenha "empresa"
+  useEffect(() => {
+    if (guardRan.current) return;
+    guardRan.current = true;
+
+    const userData = JSON.parse(localStorage.getItem("userData"));
+    const roleId   = Number(userData?.roleid);
+    const roleName = (userData?.nome_role || "").toLowerCase();
+
+    const isEmpresa = roleId === 1 || roleName.includes("empresa");
+    if (!isEmpresa) {
+      navigate("/login", { replace: true });
+    }
+  }, [navigate]);
 
   const fetchPropostas = async () => {
     try {
@@ -46,12 +62,7 @@ function PaginaCompany() {
 
     try {
       await axios.put(`http://localhost:8000/propostas/${id}/ocultar`);
-      await Swal.fire({
-        icon: "success",
-        title: "Proposta ocultada!",
-        timer: 1200,
-        showConfirmButton: false,
-      });
+      await Swal.fire({ icon: "success", title: "Proposta ocultada!", timer: 1200, showConfirmButton: false });
       await fetchPropostas();
     } catch (error) {
       console.error("Erro ao ocultar proposta:", error);
@@ -82,10 +93,7 @@ function PaginaCompany() {
               <FiEyeOff />
               {modoDesativar ? "Cancelar" : "Ocultar"}
             </button>
-            <button
-              className="admin-btn"
-              onClick={() => navigate("/empresa/adicionar-proposta")}
-            >
+            <button className="admin-btn" onClick={() => navigate("/empresa/adicionar-proposta")}>
               + Submeter Proposta
             </button>
           </div>
@@ -101,8 +109,8 @@ function PaginaCompany() {
               description={proposta.descricao}
               deadline={proposta.prazo_candidatura}
               context="company"
-              showSave={false}
-              companyPathFn={(id) => `/proposta/${id}`}
+              showSave={false} // nunca mostrar Guardar no perfil empresa
+              companyPathFn={(id) => `/ver-proposta-company/${id}`} // rota própria da empresa
             >
               {modoDesativar && (
                 <button

@@ -16,6 +16,9 @@ import { CiLogout } from "react-icons/ci";
 import SidebarEstudante from "./SidebarEstudante";
 import Navbar from "../../components/navbar";
 
+// 🔔 NOVO: criar notificação para o admin
+import { createNotification } from "../../components/notificationsService";
+
 const VisualizarPerfil = () => {
   const navigate = useNavigate();
   const userData = localStorage.getItem("userData");
@@ -216,6 +219,19 @@ const VisualizarPerfil = () => {
         );
 
         if (response.status === 201) {
+          // 🔔 NOVO: criar uma notificação para o admin (user_id = 1)
+          try {
+            await createNotification({
+              userId: 1,
+              title: "Pedido de remoção",
+              description: `O aluno ${nomeCompleto || "Utilizador"} (ID: ${userId}) pediu remoção da plataforma.`,
+              target: "PEDIDO_REMOCAO", // mapeia para 'alvo_notificacao' no backend
+            });
+          } catch (notifyErr) {
+            console.error("Falha ao criar notificação para admin:", notifyErr);
+            // não bloqueia o fluxo do utilizador
+          }
+
           Swal.fire({
             icon: "success",
             title: "Sucesso",
@@ -551,7 +567,7 @@ const VisualizarPerfil = () => {
               <h2 className="nome" id="nome">
                 {isEditMode ? editData.nomeCompleto : nomeCompleto}
               </h2>
-              <p className="funcao">{statusAluno === "EX_ALUNO" ? "Ex‑aluno" : "Aluno"}</p>
+              <p className="funcao">{statusAluno === "EX_ALUNO" ? "Ex-aluno" : "Aluno"}</p>
 
               <div className="menu-buttons">
                 <button className={`menu-btn ${!isEditMode ? "active" : ""}`}>
@@ -735,10 +751,10 @@ const VisualizarPerfil = () => {
                     className="edit-input"
                   >
                     <option value="ALUNO">Aluno</option>
-                    <option value="EX_ALUNO">Ex‑aluno</option>
+                    <option value="EX_ALUNO">Ex-aluno</option>
                   </select>
                 ) : (
-                  <p>{statusAluno === "EX_ALUNO" ? "Ex‑aluno" : "Aluno"}</p>
+                  <p>{statusAluno === "EX_ALUNO" ? "Ex-aluno" : "Aluno"}</p>
                 )}
               </div>
 

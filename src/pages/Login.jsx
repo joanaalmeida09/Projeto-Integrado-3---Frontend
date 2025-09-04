@@ -5,7 +5,7 @@ import axios from "axios";
 
 const Login = () => {
   const [roles, setRoles] = useState([]);
-  const [selectedRole, setSelectedRole] = useState(""); 
+  const [selectedRole, setSelectedRole] = useState("");
   const [user, setUser] = useState("");
   const [passwd, setPasswd] = useState("");
   const navigate = useNavigate();
@@ -14,7 +14,7 @@ const Login = () => {
     const fetchRoles = async () => {
       try {
         const res = await axios.get("http://localhost:8000/roles");
-        setRoles(res.data);
+        setRoles(res.data || []);
       } catch (error) {
         console.error("Erro ao buscar roles:", error);
       }
@@ -23,56 +23,58 @@ const Login = () => {
   }, []);
 
   async function login(e) {
-    e.preventDefault(); 
+    e.preventDefault();
 
     try {
       const res = await axios.post("http://localhost:8000/users/login", {
-        email: user.trim(),
+        email: user.trim().toLowerCase(),
         password_hash: passwd.trim(),
       });
 
-      if (res.data) {
-        const userRoleId = parseInt(res.data.roleid);
-        const selectedRoleId = parseInt(selectedRole);
-
-        if (userRoleId !== selectedRoleId) {
-          alert("Perfil selecionado não corresponde ao do utilizador.");
-          return;
-        }
-
-        const roleInfo = roles.find((r) => r.roleid === selectedRoleId);
-        const roleName = roleInfo?.nome_role?.toLowerCase().trim() || "";
-        console.log("🔍 Role recebido:", roleName);
-
-        const userData = {
-          user_id: res.data.user_id,
-          roleid: userRoleId,
-          nome_user: res.data.nome_user,
-          nome_role: roleInfo?.nome_role,
-        };
-
-        localStorage.setItem("userData", JSON.stringify(userData));
-
-      
-        if (roleName === "administrador") {
-          navigate("/admin");
-        } else if (roleName === "aluno/ex-aluno") {
-          navigate("/estudante");
-        } else if (roleName === "empresas") {
-          navigate("/empresa");
-        } else if (roleName === "gestor de departamento") {
-          navigate("/gestor");
-        } else {
-          alert("Redirecionamento ainda não implementado para este perfil.");
-        }
-      } else {
+      if (!res.data) {
         alert("Login falhou - nenhum dado recebido.");
+        return;
+      }
+
+      const userRoleId = parseInt(res.data.roleid);
+      const selectedRoleId = parseInt(selectedRole);
+
+      // garantir que o perfil escolhido bate certo com o do utilizador
+      if (userRoleId !== selectedRoleId) {
+        alert("Perfil selecionado não corresponde ao do utilizador.");
+        return;
+      }
+
+      const roleInfo = roles.find((r) => r.roleid === selectedRoleId);
+      const roleName = (roleInfo?.nome_role || "").toLowerCase().trim();
+
+      const userData = {
+        user_id: res.data.user_id,
+        roleid: userRoleId,
+        nome_user: res.data.nome_user,
+        nome_role: roleInfo?.nome_role, // guardar o nome legível
+      };
+      localStorage.setItem("userData", JSON.stringify(userData));
+
+      // 🔁 REDIRECIONAMENTO CORRIGIDO (DB: Empresas = roleid 1)
+      if (userRoleId === 4 || roleName.includes("admin")) {
+        navigate("/admin", { replace: true });
+      } else if (userRoleId === 2 || roleName.includes("aluno")) {
+        navigate("/estudante", { replace: true });
+      } else if (userRoleId === 1 || roleName.includes("empresa")) {
+        navigate("/empresa", { replace: true }); // ✅ empresas é 1
+      } else if (userRoleId === 3 || roleName.includes("gestor")) {
+        navigate("/gestor", { replace: true });
+      } else {
+        alert("Redirecionamento ainda não implementado para este perfil.");
       }
     } catch (error) {
       console.error("Erro no login:", error);
       if (error.response) {
         alert(
-          `Erro: ${error.response.status} - ${error.response.data?.message || "Credenciais inválidas"}`
+          `Erro: ${error.response.status} - ${
+            error.response.data?.message || "Credenciais inválidas"
+          }`
         );
       } else {
         alert("Erro inesperado ao tentar iniciar sessão.");
@@ -109,7 +111,7 @@ const Login = () => {
             </select>
           </div>
 
-          {/* Campo de utilizador */}
+          {/* Email */}
           <div className="mb-3">
             <label className="form-label">Email</label>
             <input
@@ -122,7 +124,7 @@ const Login = () => {
             />
           </div>
 
-          {/* Campo de password */}
+          {/* Password */}
           <div className="mb-3">
             <label className="form-label">Password</label>
             <input
@@ -155,7 +157,6 @@ const Login = () => {
             Voltar à Página Inicial
           </button>
         </div>
-
       </div>
     </div>
   );

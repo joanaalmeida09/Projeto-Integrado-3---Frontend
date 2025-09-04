@@ -9,12 +9,26 @@ const VerPropostaCompany = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [proposta, setProposta] = useState(null);
+  const [role, setRole] = useState(null);
+
+  // guarda estilo partilhado dos botões
+  const btnStyle = {
+    backgroundColor: "#3d5278",
+    color: "#fff",
+    padding: "0.5rem 1.2rem",
+    fontWeight: 600,
+    border: "none",
+    borderRadius: "6px",
+    cursor: "pointer",
+    transition: "background-color 0.2s ease",
+  };
 
   // Validação simples de role
   useEffect(() => {
     const userData = JSON.parse(localStorage.getItem("userData"));
-    const role = userData?.nome_role;
-    if (!userData || (role !== "Empresas" && role !== "Administrador")) {
+    const r = userData?.nome_role;
+    setRole(r || null);
+    if (!userData || (r !== "Empresas" && r !== "Administrador")) {
       navigate("/login");
     }
   }, [navigate]);
@@ -32,6 +46,8 @@ const VerPropostaCompany = () => {
   }, [id]);
 
   if (!proposta) return <div>Carregando proposta...</div>;
+
+  const canEdit = role === "Empresas" || role === "Administrador";
 
   return (
     <div className="student-page">
@@ -84,32 +100,29 @@ const VerPropostaCompany = () => {
           </div>
         </div>
 
-        {/* AÇÕES — fora do formulário para evitar colisões de CSS */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "flex-end",
-            padding: "0 3rem 2rem",   // acompanha o padding da página
-          }}
-        >
+        {/* AÇÕES */}
+        <div style={{ display: "flex", gap: "10px", justifyContent: "flex-end", padding: "0 3rem 2rem" }}>
           <button
-            onClick={() => navigate("/empresa")} // <- Ajusta se a tua home for outra
+            onClick={() => navigate("/empresa")}
             aria-label="Voltar à Página Inicial"
-            style={{
-              backgroundColor: "#3d5278",
-              color: "#fff",
-              padding: "0.5rem 1.2rem",
-              fontWeight: 600,
-              border: "none",
-              borderRadius: "6px",
-              cursor: "pointer",
-              transition: "background-color 0.2s ease",
-            }}
+            style={btnStyle}
             onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#2f4164")}
             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#3d5278")}
           >
-            ← Voltar à Página Inicial
+            ← Voltar
           </button>
+
+          {canEdit && (
+            <button
+              onClick={() => navigate(`/empresa/editar-proposta/${id}`)}
+              aria-label="Editar Proposta"
+              style={btnStyle}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#2f4164")}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#3d5278")}
+            >
+              Editar
+            </button>
+          )}
         </div>
       </div>
     </div>

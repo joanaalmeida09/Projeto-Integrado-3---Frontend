@@ -1,0 +1,192 @@
+/* ===== largura da sidebar do gestor e altura da navbar ===== */
+:root{
+  --gestor-sidebar-w: 240px;
+  --gestor-navbar-h: 90px; /* ajusta se precisares */
+}
+
+/* ====== Título ====== */
+.gestor-title-empresas{
+  color:#3D5278;
+  font-weight:700;
+  font-size:1.6rem;
+  margin:0 0 16px 0;
+}
+
+/* ====== Wrapper do conteúdo ====== */
+.gestor-conteudo-empresas{
+  background-color: transparent !important;
+  padding: 20px 30px;
+  margin-top: calc(var(--gestor-navbar-h) + 16px); /* + afastado da navbar */
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  margin-left: var(--gestor-sidebar-w);
+  width: calc(100vw - var(--gestor-sidebar-w));
+  max-width: none;
+}
+
+/* ====== Tabela ====== */
+.gestor-empresas-table{
+  background:#fff;
+  border-radius:8px;
+  box-shadow:0 1px 3px rgba(0,0,0,.1);
+  border:1px solid #e5e7eb;
+  overflow:hidden;
+  width:100%;
+}
+
+/* Header da tabela */
+.gestor-empresas-header{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  padding:16px;
+  background-color:#f9fafb;
+  border-bottom:1px solid #e5e7eb;
+}
+.gestor-header-col{ display:flex; align-items:center; }
+.gestor-header-col span{ font-size:.875rem; font-weight:500; color:#374151; }
+
+/* Body */
+.gestor-empresas-body{ border-top:1px solid #e5e7eb; }
+
+/* Linha da tabela */
+.gestor-empresa-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  padding:16px;
+  border-bottom:1px solid #e5e7eb;
+  transition:background-color .15s ease;
+}
+.gestor-empresa-row:hover{ background-color:#f9fafb; }
+.gestor-empresa-row:last-child{ border-bottom:none; }
+
+.gestor-empresa-info{ display:flex; align-items:center; gap:12px; }
+.gestor-empresa-icon{
+  width:40px; height:40px; background-color:#d1d5db; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; color:#6b7280; flex-shrink:0;
+}
+.gestor-empresa-details{ flex:1; min-width:0; }
+.gestor-empresa-nome{ font-size:.95rem; font-weight:600; color:#111827; margin:0 0 4px 0; }
+.gestor-empresa-tipo{ font-size:.75rem; color:#6b7280; margin:0; }
+
+/* contador + toggle */
+.gestor-empresa-data{
+  display:flex; align-items:center; justify-content:space-between;
+}
+.gestor-empresa-data span{ font-size:.875rem; color:#374151; }
+
+.gestor-dropdown-btn{
+  padding:4px; border:none; background:none; cursor:pointer; border-radius:4px;
+  transition: background-color .15s ease; color:#9ca3af;
+}
+.gestor-dropdown-btn:hover{ background-color:#f3f4f6; }
+.gestor-dropdown-btn:focus{ outline:none; box-shadow:0 0 0 2px rgba(59,130,246,.5); }
+
+/* Email coluna */
+.gestor-empresa-email span{ color:#111827; font-size:.9rem; }
+
+/* ====== Dropdown/Lista ====== */
+.gestor-empresa-container{ margin-bottom:1px; }
+
+.gestor-dropdown-content{
+  background:#fff; border:1px solid #e1e5e9; border-radius:8px;
+  margin-top:8px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+.gestor-propostas-header{ margin-bottom:20px; }
+.gestor-propostas-header h4{
+  color:#2d3748; font-size:18px; font-weight:600; margin:0 0 4px 0;
+}
+.gestor-propostas-subtitle{ color:#718096; font-size:14px; margin:0; }
+
+/* Carta de proposta */
+.gestor-proposta-card{
+  display:flex; align-items:center; gap:16px;
+  padding:16px; background:#f8f9fa; border-radius:8px; margin-bottom:12px;
+}
+.gestor-proposta-card:last-child{ margin-bottom:0; }
+
+.gestor-proposta-image{ flex-shrink:0; }
+.gestor-proposta-image img{
+  width:80px; height:60px; border-radius:6px; object-fit:cover; background:#e2e8f0;
+}
+
+.gestor-proposta-details{ flex:1; min-width:0; }
+.gestor-proposta-title{
+  color:#2d3748; font-size:16px; font-weight:600; margin:0 0 4px 0;
+}
+.gestor-proposta-category{ color:#718096; font-size:14px; margin:0; }
+
+/* ====== Ações (VER / APROVAR / REJEITAR) ====== */
+.gestor-proposta-actions{
+  display:flex; gap:10px; align-items:center; justify-content:flex-end; min-width:260px;
+}
+
+.gestor-link-btn{
+  background:transparent; color:#1f2a44;
+  border:1px solid #d8deea; padding:10px 14px; font-weight:700;
+  border-radius:10px; cursor:pointer;
+  transition: background .15s ease, transform .06s ease, box-shadow .15s ease, border-color .15s ease;
+  box-shadow:0 2px 8px rgba(15,23,42,.06);
+}
+.gestor-link-btn:hover{
+  background:#ffffff; border-color:#c9d3e6; transform:translateY(-1px);
+  box-shadow:0 6px 16px rgba(15,23,42,.10);
+}
+
+/* Aprovar (verde) */
+.gestor-approve-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  background:#10b981; color:#fff; border:1px solid #0ea371;
+  padding:10px 14px; font-weight:800; border-radius:10px; cursor:pointer;
+  box-shadow:0 2px 8px rgba(16,185,129,.25);
+  transition: background .15s ease, transform .06s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.gestor-approve-btn:hover{
+  background:#0ea371; border-color:#0b8e60; transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(16,185,129,.28);
+}
+
+/* Rejeitar (vermelho #893131) */
+.gestor-reject-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  background:#893131; color:#fff; border:1px solid #6e2525;
+  padding:10px 14px; font-weight:800; border-radius:10px; cursor:pointer;
+  box-shadow:0 2px 8px rgba(137,49,49,.25);
+  transition: background .15s ease, transform .06s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.gestor-reject-btn:hover{
+  background:#6e2525; border-color:#521b1b; transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(137,49,49,.28);
+}
+
+/* Estados/empty */
+.gestor-no-propostas{
+  text-align:center; color:#718096; font-style:italic; padding:20px;
+}
+.gestor-no-empresas{ text-align:center; color:#718096; padding:20px; }
+
+/* ====== Responsivo ====== */
+@media (max-width: 900px){
+  .gestor-proposta-actions{
+    flex-direction:column; align-items:stretch; min-width:0;
+  }
+}
+
+@media (max-width: 768px){
+  .gestor-empresas-header,
+  .gestor-empresa-row{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  .gestor-empresa-data{ justify-content:flex-start; gap:12px; }
+
+  .gestor-proposta-card{ flex-direction:column; align-items:flex-start; gap:12px; }
+  .gestor-proposta-actions{ width:100%; align-items:stretch; }
+
+  .gestor-conteudo-empresas{
+    margin-left:0;
+    width:100vw;
+  }
+}

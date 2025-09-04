@@ -6,7 +6,7 @@ import './navbar.css';
 
 const API_URL = 'http://localhost:8000';
 
-const Navbar = ({ onSearch }) => {
+const Navbar = ({ onSearch, autoFocus = true }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -21,11 +21,21 @@ const Navbar = ({ onSearch }) => {
 
   const profileDropdownRef = useRef(null);
   const notificationDropdownRef = useRef(null);
+  const searchInputRef = useRef(null);   // <- ref do input de pesquisa
 
   const userData = JSON.parse(localStorage.getItem('userData'));
   const userId = userData?.user_id;
-  const nomeRole = userData?.nome_role;
+  const nomeRole = userData?.nome_role || '';
   const roleId = userData?.roleid;
+
+  // Focar o campo de pesquisa APENAS no mount (se autoFocus === true)
+  useEffect(() => {
+    if (autoFocus) {
+      searchInputRef.current?.focus();
+    }
+    // deps vazias -> só corre no mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // ---- Info só para estudante
   const [statusAluno, setStatusAluno] = useState(null); // 'ALUNO' | 'EX_ALUNO' | null
@@ -36,6 +46,7 @@ const Navbar = ({ onSearch }) => {
     if (nomeRole === 'Administrador') navigate('/admin');
     else if (nomeRole === 'Aluno/Ex-Aluno') navigate('/estudante');
     else if (nomeRole === 'Empresa') navigate('/empresa');
+    else if (nomeRole.toLowerCase().includes('gestor')) navigate('/gestor');
     else navigate('/login');
   };
 
@@ -45,8 +56,9 @@ const Navbar = ({ onSearch }) => {
   };
 
   const handleSearchChange = (e) => {
-    setQuery(e.target.value);
-    if (onSearch) onSearch(e.target.value);
+    const v = e.target.value;
+    setQuery(v);
+    onSearch?.(v);
   };
 
   const toggleProfileDropdown = () => {
@@ -58,7 +70,6 @@ const Navbar = ({ onSearch }) => {
     setShowNotifications(prev => !prev);
     setShowDropdown(false);
     if (!showNotifications) {
-      // quando abrir, força refresh
       refreshNotifications();
     }
   };
@@ -122,7 +133,6 @@ const Navbar = ({ onSearch }) => {
 
   useEffect(() => {
     loadAlunoInfo();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId, roleId, location.pathname]);
 
   useEffect(() => {
@@ -130,10 +140,9 @@ const Navbar = ({ onSearch }) => {
     const handler = () => loadAlunoInfo();
     window.addEventListener('alunoInfoUpdated', handler);
     return () => window.removeEventListener('alunoInfoUpdated', handler);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roleId, userId]);
 
-  // ---- Funções de Notificações (NOVO)
+  // ---- Funções de Notificações
   const loadNotifications = async () => {
     if (!userId) return;
     setLoadingNotifs(true);
@@ -161,7 +170,6 @@ const Navbar = ({ onSearch }) => {
     loadNotifications();
     const t = setInterval(loadNotifications, 20000);
     return () => clearInterval(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
   const marcarUmaComoLida = async (id_notificacao) => {
@@ -200,6 +208,7 @@ const Navbar = ({ onSearch }) => {
           <div className="search-bar">
             <FiSearch className="search-icon" />
             <input
+              ref={searchInputRef}
               type="text"
               placeholder="Procura algo..."
               value={query}
@@ -220,7 +229,7 @@ const Navbar = ({ onSearch }) => {
           </div>
         )}
 
-        {/* Sininho de notificações: mostra para qualquer utilizador autenticado */}
+        {/* Sininho de notificações */}
         {userId && (
           <div className="notification-wrapper" ref={notificationDropdownRef}>
             <button className="icon-button" onClick={toggleNotificationDropdown} aria-label="notificações">
@@ -311,4 +320,5 @@ const Navbar = ({ onSearch }) => {
   );
 };
 
-export default Navbar;
+// Evita rerenders desnecessários do Navbar quando o pai re-renderiza
+export default React.memo(Navbar);
